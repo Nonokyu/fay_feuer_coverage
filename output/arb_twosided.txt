@@ -1,0 +1,35 @@
+Theorem S1: infimum of the limiting two-sided coverage (Arb), Berry-Esseen ks2012: 0.33477 (beta3 + 0.429)  [Korolev & Shevtsova 2012, Theorem 1]; one-sided limits split over 4 processes
+python-flint 0.9.0, FLINT 3.6.0, Python 3.11.12 (CPython), arm64; working precision 192 bits (more where stated)
+
+== alpha = 1/100, Theta = 40369 ==
+z in [2.575829303548900, 2.575829303548901]; m* = 13 (the same for every z in the enclosure: True); top piece (1 + z, b2), b2 >= 3.712715: K = 0 and decreasing (b2^{m*-1}/(m*-1)! <= 0.0144 < 1): True
+T(z) = e^{-(1+z)} + P(Poisson(1+z) >= m*) in [0.028085880478, 0.028085880479]; infimum of the two-sided coverage 1 - T in [0.971914119521, 0.971914119522]
+1 - T to seven decimals: [0.9719141, 0.9719142]
+one-sided limits evaluated: 80738 (breakpoints <= Theta: 39854 g_lo, 40883 h_hi); largest upper bound 0.0245460 at theta = 3.7127 (K = 0, m = 13); T_lo - largest >= 3.5399e-03
+large-theta bound (Lemma S1.7, ks2012) for theta >= Theta: 0.0191261; T_lo - bound >= 8.9597e-03
+   information only: the smallest Theta for which this bound is below T_lo: 10294
+theta in (h_prev, 1 + z]: F_U + F_L <= P(Poisson(1 + zh) >= m0 = 13) <= 9.368e-05 (m0 = m*: True)
+RESULT alpha = 1/100: verified (precision of the limits 64 bits; 7.2 s)
+
+== alpha = 1/1000, Theta = 80125 ==
+z in [3.290526731491894, 3.290526731491895]; m* = 19 (the same for every z in the enclosure: True); top piece (1 + z, b2), b2 >= 4.656927: K = 0 and decreasing (b2^{m*-1}/(m*-1)! <= 0.0002 < 1): True
+T(z) = e^{-(1+z)} + P(Poisson(1+z) >= m*) in [0.013697857202, 0.013697857203]; infimum of the two-sided coverage 1 - T in [0.986302142797, 0.986302142798]
+1 - T to seven decimals: [0.9863021, 0.9863022]
+one-sided limits evaluated: 160250 (breakpoints <= Theta: 79198 g_lo, 81051 h_hi); largest upper bound 0.0098698 at theta = 6.6535 (K = 1, m = 23); T_lo - largest >= 3.8281e-03
+large-theta bound (Lemma S1.7, ks2012) for theta >= Theta: 0.0073389; T_lo - bound >= 6.3590e-03
+   information only: the smallest Theta for which this bound is below T_lo: 19975
+theta in (h_prev, 1 + z]: F_U + F_L <= P(Poisson(1 + zh) >= m0 = 19) <= 1.489e-07 (m0 = m*: True)
+RESULT alpha = 1/1000: verified (precision of the limits 64 bits; 14.2 s)
+
+== alpha = 1/20, Theta = 484931 ==
+z in [1.959963984540054, 1.959963984540055]; m* = 9 (the same for every z in the enclosure: True); top piece (1 + z, b2), b2 >= 3.120108: K = 0 and decreasing (b2^{m*-1}/(m*-1)! <= 0.2228 < 1): True
+T(z) = e^{-(1+z)} + P(Poisson(1+z) >= m*) in [0.055310081787, 0.055310081788]; infimum of the two-sided coverage 1 - T in [0.944689918212, 0.944689918213]
+1 - T to seven decimals: [0.9446899, 0.9446900]
+one-sided limits evaluated: 969863 (breakpoints <= Theta: 483568 g_lo, 486294 h_hi); largest upper bound 0.0527120 at theta = 6.3948 (K = 2, m = 14); T_lo - largest >= 2.5981e-03
+large-theta bound (Lemma S1.7, ks2012) for theta >= Theta: 0.0527246; T_lo - bound >= 2.5855e-03
+   information only: the smallest Theta for which this bound is below T_lo: 127742
+theta in (h_prev, 1 + z]: F_U + F_L <= P(Poisson(1 + zh) >= m0 = 9) <= 3.490e-03 (m0 = m*: True)
+RESULT alpha = 1/20: verified (precision of the limits 64 bits; 118.8 s)
+
+elapsed 140.2 s
+PASS

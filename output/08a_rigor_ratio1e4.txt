@@ -1,0 +1,28 @@
+assumptions: u = 2^-53; exp, log, log1p from basic operations with relative error <= 2^-47, used as eps_f = 1e-12
+   check: rig_exp, rig_log1p, rig_log against R's exp, log1p, log (60000 points each): max relative difference 8.9e-16, 7.8e-16, 6.7e-16
+
+== (1) ratio 1e4:1 configuration, lower bound: U(n1, 0) < mu for every integer n1 = 0..theta1 + 1600 ==
+brackets: 42; smallest margin (lower bound of P(G <= mu) - 0.975 over the brackets): 5.0585e-04 (> 0 suffices; brackets were chosen with margin > 5e-4)
+   check: at n1 = 1001600 the enclosure of P(G <= mu) - 0.975 is [6.13882e-04, 6.13883e-04]; pgamma gives 6.13883e-04
+P(N2 = 0) = e^-3.15 in [0.0428521268, 0.0428521269]; Cantelli P(N1 > theta1 + 1600) <= 0.2808988765
+lower bound of P(U < mu): 0.0308150 (> 0.025); one-sided coverage <= 0.9691850
+
+== (2) ratio 1e4:1 configuration, enclosure: the miss set inside the window, and the enclosure of P(U < mu) ==
+N2 = 0, n1 = 1001601..1001708: miss at every n1 (11 brackets, smallest margin 2.5268e-07)
+N2 = 0, n1 = 1001709..1009025: no miss at any n1 (21 brackets, smallest margin 5.3809e-06)
+N2 = 1..80, n1 = 990975..1009025: no miss (82 brackets in total, smallest margin 1.1293e-02)
+pointwise enclosures of P(G <= mu) - 0.975 near the boundary (check column: pgamma):
+   n1 = 1001706: [+1.1785e-05, +1.1787e-05]   check pgamma +1.1786e-05, qgamma U - mu -2.0534e-04
+   n1 = 1001707: [+6.0466e-06, +6.0471e-06]   check pgamma +6.0468e-06, qgamma U - mu -1.0534e-04
+   n1 = 1001708: [+3.0633e-07, +3.0681e-07]   check pgamma +3.0654e-07, qgamma U - mu -5.3396e-06
+   n1 = 1001709: [-5.4351e-06, -5.4345e-06]   check pgamma -5.4349e-06, qgamma U - mu +9.4661e-05
+   n1 = 1001710: [-1.1178e-05, -1.1177e-05]   check pgamma -1.1177e-05, qgamma U - mu +1.9466e-04
+   n1 = 1001711: [-1.6922e-05, -1.6920e-05]   check pgamma -1.6921e-05, qgamma U - mu +2.9466e-04
+tails: P(N1 <= 990974) <= 7.909e-20, P(N1 >= 1009026) <= 1.011e-19, P(N2 >= 81) <= 1.774e-82; total <= 1.802e-19
+P(U < mu) in [0.0409751424059, 0.0409751424065]; one-sided coverage in [0.9590248575935, 0.9590248575941]
+   check: exp(-3.15) * ppois(1001708, 1e6) = 0.0409751424061
+
+== (3) fallback: the same enclosure without deciding n1 = 1001708 and 1001709 ==
+P(U < mu) in [0.0409711668, 0.0409791112] (width about 7.94e-06); one-sided coverage in [0.9590208888, 0.9590288332]
+
+elapsed 0.2 s

@@ -1,0 +1,15 @@
+== checks ==
+OK     sup = exp(-(1+z)) (02a line 7)                                                 value 0.051820783    docs 0.051821       tol 5e-07    (recorded value: 0.051821)
+OK     sup = exp(-(1+z)) analytically                                                 value 0.051820783    docs 0.051820783    tol 1e-15    (supremum of the joint limit, closed form)
+OK     theta2 at the sup = 1 + z (02a line 7)                                         value 2.959964       docs 2.95996        tol 5e-06    (recorded value: 2.960)
+OK     peaks K = 0..6 (02a line 10)                                                   value 0.051820783,0.048858724,0.046502944,0.04473047,0.043348019,0.042232407,0.041307363 docs 0.051821,0.048859,0.046503,0.04473,0.043348,0.042232,0.041307 tol 5e-07    (recorded value)
+OK     peak positions g(K), K = 0..6 (02a line 11)                                    value 2.959964,4.7718076,6.3947572,7.919928,9.3826127,10.800912,12.185577 docs 2.96,4.7718,6.3948,7.9199,9.3826,10.8009,12.1856 tol 5e-05    (02a)
+OK     peaks decrease in K over the plotted range (02a line 12 states it for K <= 1e5) value 1              docs 1              tol 0        (recorded value)
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+FEPUWA+ArialMT                       TrueType          WinAnsi          yes yes yes      6  0
+VRWEAP+ArialMT                       CID TrueType      Identity-H       yes yes yes      7  0 
+OK     Nonomiya_Fig1.pdf: all 2 fonts embedded (pdffonts)                             value 1              docs 1              tol 0        (Stat guidelines; font check)
+OK     Nonomiya_Fig1.eps: EPSF header, 2 embedded font resources, none needed from the printer, fonts embedded after gs value 1,1,1,1        docs 1,1,1,1        tol 0        (Stat guidelines: .eps)
+
+checks: 8, all passed

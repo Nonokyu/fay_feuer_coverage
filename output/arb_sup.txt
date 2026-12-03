@@ -1,0 +1,46 @@
+Theorem 2: sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10] (Arb); Berry-Esseen variant ks2012: B = 0.33477 (rho + 0.429) (Korolev & Shevtsova 2012, Theorem 1, i.i.d.)
+python-flint 0.9.0, FLINT 3.6.0, Python 3.11.12 (CPython), arm64; working precision 192 bits (more where stated)
+z(0.10) in [1.644853626951472, 1.644853626951473], z(1e-4) in [3.890591886413093, 3.890591886413094]; verified range [z_start, z_end] = [1.644853626951472, 3.890591886413094]
+
+== K = 1 (analytic) ==
+q(z_start) in [-0.0086875, -0.0086874], q'(z_start) in [-0.1486922, -0.1486921]: both negative (True), so D_1 < 0 for all z >= z_start
+
+== K >= K_c (Berry-Esseen) ==
+f(z_start) in [0.02101574, 0.02101575], f(z_end) in [0.00746697, 0.00746698] (Mills only: >= 0.0083137, >= 0.0074640); rho = 12/e - 2 in [2.41455329, 2.41455330]; B in [0.95193633, 0.95193634]
+B/sqrt(K + 1) <= 0.00746692 < min f >= 0.00746697 for all K >= K_c = 16252 (the bound decreases in K; K_c - 1 fails: True); with Mills' inequality instead of Phi: K_c = 16265
+
+== 2 <= K <= K_c (finite computation on an adaptive z grid; K split over 4 processes) ==
+grid points: 28 (the last at z_end); every point z_i covers [z_i, z_i + h_i] with h_i <= |M_i|/(2 E_i)
+   z_i = 1.6448536270  M_i <= -1.958992e-03  (argmax K = 2)
+   z_i = 1.6586462891  M_i <= -2.155048e-03  (argmax K = 2)
+   z_i = 1.6740300430  M_i <= -2.367890e-03  (argmax K = 2)
+   z_i = 1.6911952086  M_i <= -2.598230e-03  (argmax K = 2)
+   z_i = 1.7103562373  M_i <= -2.846597e-03  (argmax K = 2)
+   z_i = 1.7317550051  M_i <= -3.113262e-03  (argmax K = 2)
+   z_i = 1.7556645768  M_i <= -3.398142e-03  (argmax K = 2)
+   z_i = 1.7823935024  M_i <= -3.700688e-03  (argmax K = 2)
+   z_i = 1.8122907100  M_i <= -4.019741e-03  (argmax K = 2)
+   z_i = 1.8457510542  M_i <= -4.353372e-03  (argmax K = 2)
+   z_i = 1.8832215756  M_i <= -4.698691e-03  (argmax K = 2)
+   z_i = 1.9252085060  M_i <= -5.051640e-03  (argmax K = 2)
+   z_i = 1.9722850214  M_i <= -5.406766e-03  (argmax K = 2)
+   z_i = 2.0250996927  M_i <= -5.757005e-03  (argmax K = 2)
+   z_i = 2.0843854938  M_i <= -6.093484e-03  (argmax K = 2)
+   z_i = 2.1509691001  M_i <= -6.405404e-03  (argmax K = 2)
+   z_i = 2.2257800207  M_i <= -6.680026e-03  (argmax K = 2)
+   z_i = 2.3098588443  M_i <= -6.902873e-03  (argmax K = 2)
+   z_i = 2.4043635310  M_i <= -7.058198e-03  (argmax K = 2)
+   z_i = 2.5105722399  M_i <= -7.129826e-03  (argmax K = 2)
+   z_i = 2.6298806641  M_i <= -7.102446e-03  (argmax K = 2)
+   z_i = 2.7637913061  M_i <= -6.963346e-03  (argmax K = 2)
+   z_i = 2.9138916769  M_i <= -6.704522e-03  (argmax K = 2)
+   z_i = 3.0818182431  M_i <= -6.324904e-03  (argmax K = 2)
+   z_i = 3.2692033637  M_i <= -5.832264e-03  (argmax K = 2)
+   z_i = 3.4776037958  M_i <= -5.244239e-03  (argmax K = 2)
+   z_i = 3.7084119113  M_i <= -4.587879e-03  (argmax K = 2)
+   z_i = 3.8905918864  M_i <= -4.088043e-03  (argmax K = 2)
+largest upper bound of max_{2<=K<=K_c} D_K(z_i)/e^{-(1+z_i)}: -0.02758 (z = 1.64485, K = 2); smallest |M_i| >= 1.958e-03
+   check: Q(K + 1, g(K)) and the ratio series in Arb overlap at z_start for K = 2, 3, 10, 100, 1000, 10000, K_c: True
+
+elapsed 20.4 s
+PASS

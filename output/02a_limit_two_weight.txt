@@ -1,0 +1,134 @@
+== 1. Upper limit in the full limit (k = 1): sup over theta2 of the miss probability ==
+alpha   z        1+z      -log(a/2)  K=0 peak exp(-(1+z))  sup      argmax K  theta2 at sup  sup/(a/2)
+0.3     1.03643  2.03643  1.89712    0.130493              0.150200 197       212.58391        1.0013
+0.25    1.15035  2.15035  2.07944    0.116443              0.127750 13        18.30421        1.0220
+0.2     1.28155  2.28155  2.30259    0.102126              0.107588 4         7.86564        1.0759
+0.1     1.64485  2.64485  2.99573    0.071016              0.071016 0         2.64485        1.4203
+0.05    1.95996  2.95996  3.68888    0.051821              0.051821 0         2.95996        2.0728
+0.01    2.57583  3.57583  5.29832    0.027992              0.027992 0         3.57583        5.5984
+0.001   3.29053  4.29053  7.60090    0.013698              0.013698 0         4.29053        27.3954
+alpha = 0.05, peaks P(Poisson(g(K)) <= K) for K = 0..6: 0.051821 0.048859 0.046503 0.044730 0.043348 0.042232 0.041307 
+alpha = 0.05, peak positions g(K), K = 0..6: 2.9600 4.7718 6.3948 7.9199 9.3826 10.8009 12.1856 
+alpha = 0.05, check that the peaks decrease in K for K <= 1e5: TRUE 
+alpha solving 1 + z = -log(alpha/2): 0.21011 (the K = 0 peak exceeds alpha/2 iff alpha < this)
+largest alpha on the grid 0.001..0.300 (step 0.001) where the K = 0 peak is the sup (K <= 2000): 0.112
+z = 1 at alpha = 2(1 - Phi(1)) = 0.31731
+alpha   sup over K<=1e5 minus alpha/2   argmax K   (positive = below nominal somewhere)
+0.25    +2.750e-03                       13
+0.3     +1.998e-04                       197
+0.31    +3.631e-05                       1101
+0.32    -3.232e-06                       100000
+0.33    -1.375e-05                       100000
+0.35    -3.472e-05                       100000
+0.4     -8.632e-05                       100000
+0.5     -1.827e-04                       100000
+
+large-K check of the peak expansion, sqrt(K+1) * (peak - alpha/2) vs phi(z)(z^2/3 + 2/3 - k):
+alpha = 0.05, k = 1: K=100: 0.05216  K=1000: 0.05436  K=10000: 0.05504  K=100000: 0.05526  K=1e+06: 0.05533   predicted 0.05536
+alpha = 0.05, k = 1.5: K=100: 0.01635  K=1000: 0.02289  K=10000: 0.02510  K=100000: 0.02580  K=1e+06: 0.02603   predicted 0.02613
+alpha = 0.01, k = 1: K=100: 0.02854  K=1000: 0.02770  K=10000: 0.02734  K=100000: 0.02722  K=1e+06: 0.02718   predicted 0.02716
+alpha = 0.01, k = 1.5: K=100: 0.01715  K=1000: 0.01915  K=10000: 0.01970  K=100000: 0.01986  K=1e+06: 0.01991   predicted 0.01993
+
+fraction of theta2 in [0.5, 12] (grid step 0.001) where the limit miss exceeds alpha/2 (alpha = 0.05): 0.429 
+
+== 2. Lower limit and two-sided coverage in the full limit (k = 1), breakpoints up to theta2 = 24000 ==
+alpha   sup lower miss (theta2)     inf two-sided coverage (theta2; upper miss, lower miss)
+0.1     0.049621 (23999.8)          0.900001 (23939.1472; 0.050379, 0.049621)
+0.05    0.024644 (23999.4)          0.944690 (2.9600; 0.051821, 0.003489)
+0.01    0.004827 (23999.6)          0.971914 (3.5758; 0.027992, 0.000094)
+0.001   0.000464 (23999.8)          0.986302 (4.2905; 0.013698, 0.000000)
+two-sided coverage by theta2 range (min over breakpoints; share of breakpoints below 1 - alpha):
+   alpha = 0.1, theta2 in (0, 10]: min 0.910342 at 2.645 (upper 0.07102, lower 0.01864); share below 0.000
+   alpha = 0.1, theta2 in (10, 30]: min 0.902894 at 22.579 (upper 0.06147, lower 0.03564); share below 0.000
+   alpha = 0.1, theta2 in (30, 100]: min 0.900515 at 71.634 (upper 0.05672, lower 0.04277); share below 0.000
+   alpha = 0.1, theta2 in (100, 300]: min 0.900107 at 221.145 (upper 0.05389, lower 0.04601); share below 0.000
+   alpha = 0.1, theta2 in (300, 1000]: min 0.900025 at 960.646 (upper 0.05188, lower 0.04809); share below 0.000
+   alpha = 0.1, theta2 in (1000, 3000]: min 0.900007 at 2829.147 (upper 0.05110, lower 0.04889); share below 0.000
+   alpha = 0.1, theta2 in (3000, 10000]: min 0.900003 at 6835.647 (upper 0.05071, lower 0.04929); share below 0.000
+   alpha = 0.1, theta2 in (10000, 24000]: min 0.900001 at 23939.147 (upper 0.05038, lower 0.04962); share below 0.000
+   alpha = 0.05, theta2 in (0, 10]: min 0.944690 at 2.960 (upper 0.05182, lower 0.00349); share below 0.250
+   alpha = 0.05, theta2 in (10, 30]: min 0.947620 at 13.544 (upper 0.04052, lower 0.01186); share below 0.250
+   alpha = 0.05, theta2 in (30, 100]: min 0.949184 at 39.555 (upper 0.03416, lower 0.01666); share below 0.114
+   alpha = 0.05, theta2 in (100, 300]: min 0.949641 at 103.070 (upper 0.03063, lower 0.01973); share below 0.048
+   alpha = 0.05, theta2 in (300, 1000]: min 0.949916 at 491.577 (upper 0.02754, lower 0.02254); share below 0.037
+   alpha = 0.05, theta2 in (1000, 3000]: min 0.949969 at 1048.575 (upper 0.02673, lower 0.02330); share below 0.020
+   alpha = 0.05, theta2 in (3000, 10000]: min 0.949986 at 3177.579 (upper 0.02599, lower 0.02403); share below 0.011
+   alpha = 0.05, theta2 in (10000, 24000]: min 0.949996 at 10885.579 (upper 0.02553, lower 0.02447); share below 0.007
+
+== 3. Increment k in the full limit ==
+k0 = -log(alpha/2)/(1+z) makes the K = 0 peak equal alpha/2; k_as = (z^2 + 2)/3 makes the large-K term vanish
+alpha = 0.1: k0 = 1.1327, k_as = 1.5685
+   k = 1.0000: max over K <= 1e5 of the peak 0.071016 (ratio to alpha/2 1.4203) at K = 0
+   k = 1.1327: max over K <= 1e5 of the peak 0.058012 (ratio to alpha/2 1.1602) at K = 5
+   k = 1.5185: max over K <= 1e5 of the peak 0.050050 (ratio to alpha/2 1.0010) at K = 2639
+   k = 1.5485: max over K <= 1e5 of the peak 0.050008 (ratio to alpha/2 1.0002) at K = 18268
+   k = 1.5685: max over K <= 1e5 of the peak 0.049999 (ratio to alpha/2 1.0000) at K = 100000
+   k = 1.5885: max over K <= 1e5 of the peak 0.049992 (ratio to alpha/2 0.9998) at K = 100000
+   smallest k with all peaks K <= 1000 at or below alpha/2: 1.5276
+   smallest k with all peaks K <= 10000 at or below alpha/2: 1.5549
+   smallest k with all peaks K <= 100000 at or below alpha/2: 1.5641
+alpha = 0.05: k0 = 1.2463, k_as = 1.9472
+   k = 1.0000: max over K <= 1e5 of the peak 0.051821 (ratio to alpha/2 2.0728) at K = 0
+   k = 1.2463: max over K <= 1e5 of the peak 0.032034 (ratio to alpha/2 1.2813) at K = 6
+   k = 1.8972: max over K <= 1e5 of the peak 0.025013 (ratio to alpha/2 1.0005) at K = 11976
+   k = 1.9272: max over K <= 1e5 of the peak 0.025002 (ratio to alpha/2 1.0001) at K = 80561
+   k = 1.9472: max over K <= 1e5 of the peak 0.024998 (ratio to alpha/2 0.9999) at K = 100000
+   k = 1.9672: max over K <= 1e5 of the peak 0.024995 (ratio to alpha/2 0.9998) at K = 100000
+   smallest k with all peaks K <= 1000 at or below alpha/2: 1.8649
+   smallest k with all peaks K <= 10000 at or below alpha/2: 1.9191
+   smallest k with all peaks K <= 100000 at or below alpha/2: 1.9381
+alpha = 0.01: k0 = 1.4817, k_as = 2.8783
+   k = 1.0000: max over K <= 1e5 of the peak 0.027992 (ratio to alpha/2 5.5984) at K = 0
+   k = 1.4817: max over K <= 1e5 of the peak 0.008383 (ratio to alpha/2 1.6766) at K = 7
+   k = 2.8283: max over K <= 1e5 of the peak 0.005001 (ratio to alpha/2 1.0002) at K = 100000
+   k = 2.8583: max over K <= 1e5 of the peak 0.005000 (ratio to alpha/2 0.9999) at K = 100000
+   k = 2.8783: max over K <= 1e5 of the peak 0.004999 (ratio to alpha/2 0.9997) at K = 100000
+   k = 2.8983: max over K <= 1e5 of the peak 0.004998 (ratio to alpha/2 0.9995) at K = 100000
+   smallest k with all peaks K <= 1000 at or below alpha/2: 2.6356
+   smallest k with all peaks K <= 10000 at or below alpha/2: 2.7906
+   smallest k with all peaks K <= 100000 at or below alpha/2: 2.8492
+alpha = 0.001: k0 = 1.7716, k_as = 4.2759
+   k = 1.0000: max over K <= 1e5 of the peak 0.013698 (ratio to alpha/2 27.3954) at K = 0
+   k = 1.7716: max over K <= 1e5 of the peak 0.001302 (ratio to alpha/2 2.6044) at K = 10
+   k = 4.2259: max over K <= 1e5 of the peak 0.000500 (ratio to alpha/2 0.9996) at K = 100000
+   k = 4.2559: max over K <= 1e5 of the peak 0.000500 (ratio to alpha/2 0.9992) at K = 100000
+   k = 4.2759: max over K <= 1e5 of the peak 0.000500 (ratio to alpha/2 0.9990) at K = 100000
+   k = 4.2959: max over K <= 1e5 of the peak 0.000499 (ratio to alpha/2 0.9988) at K = 100000
+   smallest k with all peaks K <= 1000 at or below alpha/2: 3.6482
+   smallest k with all peaks K <= 10000 at or below alpha/2: 4.0288
+   smallest k with all peaks K <= 100000 at or below alpha/2: 4.1908
+
+== 4. c-limit (r -> 0 at fixed c), alpha = 0.05 ==
+c        sup miss  argmax K  theta2 at sup  h_c(0)    h_c increasing in n  h_c(K) < Garwood(K), K<=400
+0.01     0.025120  0         3.6841         3.6841    TRUE                 TRUE
+0.1      0.026176  0         3.6429         3.6429    TRUE                 TRUE
+0.3      0.028329  0         3.5639         3.5639    TRUE                 TRUE
+1        0.033924  0         3.3836         3.3836    TRUE                 TRUE
+3        0.041376  0         3.1851         3.1851    TRUE                 TRUE
+10       0.047615  0         3.0446         3.0446    TRUE                 TRUE
+30       0.050271  0         2.9903         2.9903    TRUE                 TRUE
+100      0.051338  0         2.9693         2.9693    TRUE                 TRUE
+1000     0.051772  0         2.9609         2.9609    TRUE                 TRUE
+10000    0.051816  0         2.9601         2.9601    TRUE                 TRUE
+1e+06    0.051821  0         2.9600         2.9600    TRUE                 TRUE
+h_c(n) decreasing in c for n = 0..50 on c = 10^(-3..6 by 0.05): TRUE 
+
+== 5. tau-limit (c -> infinity at fixed r c = tau^2), alpha = 0.05 ==
+tau^2    sup miss (grid)  theta2 at sup   (theta2 grid 0.5..60 by 0.005, 60..400 by 0.1, then optimize)
+0.0001   0.050261         2.9872
+0.001    0.047625         3.0323
+0.01     0.041365         3.1389
+0.03     0.036630         5.0260
+0.1      0.031199         8.2398
+0.3      0.028416         19.0700
+0.5      0.028106         24.0973
+1        0.027773         30.8518
+2        0.027371         43.3750
+5        0.026801         77.7967
+large theta2 in the tau-limit: sqrt(theta2) (miss - 0.025) vs phi(z)(z^2/3 + 1/6 - 1) = 0.02613 
+   tau^2 = 0.5, theta2 = 1000: 0.02504
+   tau^2 = 0.5, theta2 = 10000: 0.02581
+   tau^2 = 0.5, theta2 = 100000: 0.02604
+   tau^2 = 2, theta2 = 1000: 0.02489
+   tau^2 = 2, theta2 = 10000: 0.02580
+   tau^2 = 2, theta2 = 100000: 0.02603

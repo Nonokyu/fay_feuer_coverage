@@ -1,0 +1,26 @@
+Proposition 2 (r = 1/100, theta1 = 300): Arb enclosures of P(U < mu)
+python-flint 0.9.0, FLINT 3.6.0, Python 3.11.12 (CPython), arm64; working precision 128 bits (more where stated)
+window n1 = 150..500, n2 = 0..40 (14391 lattice points)
+
+== (a) alpha = 1/20, theta2 = 69/20, mu = 129/20, p = 39/40 ==
+points: 174 verified U < mu, 14217 verified U >= mu, 0 undecided; smallest margin |P(G <= mu) - p| >= 5.2286e-05 (U < mu: >= 3.6505e-04)
+outside the window: P(N1 <= 149) <= 3.291e-22, P(N1 >= 501) <= 2.274e-26, P(N2 >= 41) <= 1.162e-29
+sum over the miss points in the window (Arb ball): [0.028931402786265241560 +/- 2.22e-22], radius 5.54e-37
+P(U < mu) in [0.0289314027862, 0.0289314027863]; one-sided coverage of the upper limit in [0.9710685972137, 0.9710685972138]
+P(U < mu) to 10 decimals: in [0.0289314027, 0.0289314028]
+lower bound of P(U < mu) - 1/40 >= 3.9314e-03
+   check: 1 - gamma_upper agrees with gamma_lower at exact corners at 36 of 36 sample points
+RESULT (a): verified (0.2 s)
+
+== (b) alpha = 1/100, theta2 = 87/20, mu = 147/20, p = 199/200 ==
+points: 179 verified U < mu, 14212 verified U >= mu, 0 undecided; smallest margin |P(G <= mu) - p| >= 2.9191e-05 (U < mu: >= 2.9191e-05)
+outside the window: P(N1 <= 149) <= 3.291e-22, P(N1 >= 501) <= 2.274e-26, P(N2 >= 41) <= 6.484e-26
+sum over the miss points in the window (Arb ball): [0.012241258981354786835 +/- 2.67e-22], radius 2.36e-37
+P(U < mu) in [0.0122412589813, 0.0122412589814]; one-sided coverage of the upper limit in [0.9877587410186, 0.9877587410187]
+P(U < mu) to 10 decimals: in [0.0122412589, 0.0122412590]
+lower bound of P(U < mu) - 1/100 >= 2.2412e-03
+   check: 1 - gamma_upper agrees with gamma_lower at exact corners at 36 of 36 sample points
+RESULT (b): verified (0.2 s)
+
+elapsed 0.3 s
+PASS

@@ -1,0 +1,10 @@
+Limiting two-sided coverage at alpha = 0.10, one-sided limits at the breakpoints up to theta2 = 24,000 (Arb)
+python-flint 0.9.0, FLINT 3.6.0, Python 3.11.12 (CPython), arm64; working precision 128 bits (more where stated)
+z = Phi^{-1}(0.95) in [1.644853626951472, 1.644853626951473]
+one-sided limits: 48000 (23746 at g(n), 24254 at h(n)); classification certified for all
+one-sided limits with coverage certified below 0.90: 0
+smallest coverage: [0.900000787407, 0.900000787408] at theta2 in [23939.147194, 23939.147195] (right limit at g(23685); K = 23685, m = 24195); excess over 0.90 in [7.8740e-07, 7.8741e-07]
+   compare R/02a (double precision): 0.900001 at theta2 = 23939.1472
+
+elapsed 10.8 s
+PASS

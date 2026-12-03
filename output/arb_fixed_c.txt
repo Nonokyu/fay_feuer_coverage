@@ -1,0 +1,27 @@
+Theorem S2 / Proposition S3.2: psi_p(a) < psi_p(1) for a > 1, alpha = 0.05, 0.01, 0.001 (Arb); Berry-Esseen ks2012: 0.33477 (beta3 + 0.429)  [Korolev & Shevtsova 2012, Theorem 1]
+python-flint 0.9.0, FLINT 3.6.0, Python 3.11.12 (CPython), arm64; working precision 128 bits (more where stated)
+B15 in [1.44017496, 1.44017497]
+
+== alpha = 1/20: u0 = log(40) in [3.688879454113, 3.688879454114], t in [2.688879454113, 2.688879454114] ==
+(i)   D in [-0.190817, -0.190816], E in [0.971652, 0.971653]; eps_1 >= 0.176744, a_1 >= 1.176744 (exact doubles, printed rounded down); eps_1 E + D <= -0.019081 < 0: True
+(iii) 1 - Phi(t) in [3.584615e-03, 3.584616e-03]; for a >= A = 4.56773e+03: 1 - Phi(t) + B15/sqrt(a) <= 0.0248938 < alpha/2: True
+(ii)  328 brackets on [a_1, a_end], a_end = 4.5880e+03 >= A; smallest relative gap (alpha/2 - upper bound)/(alpha/2) >= 3.8521e-04
+      check: every 97th bracket, 1 - gamma_lower at the exact ends of x brackets gamma_upper at 4 of 4 points (0 skipped: gamma_lower ball wider than 1e-20)
+RESULT alpha = 1/20: verified (0.0 s)
+
+== alpha = 1/100: u0 = log(200) in [5.298317366548, 5.298317366549], t in [4.298317366548, 4.298317366549] ==
+(i)   D in [-0.715815, -0.715814], E in [1.131659, 1.131660]; eps_1 >= 0.569281, a_1 >= 1.569281 (exact doubles, printed rounded down); eps_1 E + D <= -0.071581 < 0: True
+(iii) 1 - Phi(t) in [8.604981e-06, 8.604982e-06]; for a >= A = 8.40830e+04: 1 - Phi(t) + B15/sqrt(a) <= 0.0049753 < alpha/2: True
+(ii)  507 brackets on [a_1, a_end], a_end = 8.4089e+04 >= A; smallest relative gap (alpha/2 - upper bound)/(alpha/2) >= 5.8811e-04
+      check: every 97th bracket, 1 - gamma_lower at the exact ends of x brackets gamma_upper at 4 of 4 points (2 skipped: gamma_lower ball wider than 1e-20)
+RESULT alpha = 1/100: verified (1.0 s)
+
+== alpha = 1/1000: u0 = log(2000) in [7.600902459542, 7.600902459543], t in [6.600902459542, 6.600902459543] ==
+(i)   D in [-1.563406, -1.563405], E in [1.390894, 1.390895]; eps_1 >= 1.000000, a_1 >= 2.000000 (exact doubles, printed rounded down); eps_1 E + D <= -0.172510 < 0: True
+(iii) 1 - Phi(t) in [2.043311e-11, 2.043312e-11]; for a >= A = 8.37939e+06: 1 - Phi(t) + B15/sqrt(a) <= 0.0004976 < alpha/2: True
+(ii)  2464 brackets on [a_1, a_end], a_end = 8.3815e+06 >= A; smallest relative gap (alpha/2 - upper bound)/(alpha/2) >= 4.3487e-04
+      check: every 97th bracket, 1 - gamma_lower at the exact ends of x brackets gamma_upper at 18 of 18 points (8 skipped: gamma_lower ball wider than 1e-20)
+RESULT alpha = 1/1000: verified (5.6 s)
+
+elapsed 6.6 s
+PASS

@@ -1,0 +1,18 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+
+# Backups and comparison reports written by run_all.sh
+output_backup_*/
+run_all_diff_*.txt
+
+# Data files that are not distributed (see data/README.md); place them locally to run R/03, R/03b and R/05
+data/gho_lifetable_2019.csv
+data/kwt_population_2022.csv
+data/fay1997_table2.csv
+
+# Python virtual environment for py/ (README.md, "Python environment")
+.venv/
+__pycache__/

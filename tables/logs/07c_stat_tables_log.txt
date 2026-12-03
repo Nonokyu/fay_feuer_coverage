@@ -1,0 +1,18 @@
+== Two-weight table (finite configurations) ==
+OK     two-weight A: upper min on the grid                                            value 0.959,0.9695,0.9648,0.9747,0.9732,0.9775,0.9793,0.9788 docs 0.959,0.9695,0.9648,0.9747,0.9732,0.9775,0.9793,0.9788 tol 0        (recorded value)
+OK     two-weight A: theta2 at the grid min                                           value 3.15,6.75,3.25,11.25,5.3,11.45,11.5,11.5 docs 3.15,6.75,3.25,11.25,5.3,11.45,11.5,11.5 tol 0        (recorded value)
+OK     two-weight A: share below nominal                                              value 0.42,0.46,0.39,0.11,0.17,0,0,0 docs 0.42,0.46,0.39,0.11,0.17,0,0,0 tol 0        (recorded value)
+OK     two-weight A: lower min                                                        value 0.9886,0.9899,0.9874,0.9877,0.9852,0.9848,0.9838,0.9805 docs 0.9886,0.9899,0.9874,0.9877,0.9852,0.9848,0.9838,0.9805 tol 0        (recorded value)
+OK     two-weight A: refined inf (recorded value quotes rows 1, 2, 7, 8)              value 0.95902,0.96947,0.97789,0.97686 docs 0.95902,0.96947,0.97789,0.97686 tol 0        (recorded value)
+OK     two-weight B: rows (r, c, two-sided inf, theta2, upper, lower)                 value 1e-04,1e-05,1e-06,1e-07,1e-05,100,100,100,1000,10,0.95248,0.94865,0.94643,0.94608,0.94532,57.45,3.044,2.997,2.989,4.95,0.02823,0.04717,0.04979,0.05021,0.04186,0.01929,0.00417,0.00378,0.00371,0.01281 docs 1e-04,1e-05,1e-06,1e-07,1e-05,100,100,100,1000,10,0.95248,0.94865,0.94643,0.94608,0.94532,57.45,3.044,2.997,2.989,4.95,0.02823,0.04717,0.04979,0.05021,0.04186,0.01929,0.00417,0.00378,0.00371,0.01281 tol 0        (recorded value table)
+OK     two-weight B: Monte Carlo check at r = 1e-6: 0.94624 (SE 0.00016) vs exact 0.94643 value 0.94624,0.94643 docs 0.94624,0.94643 tol 0        (recorded value)
+
+== Limits table ==
+OK     limits: sup = K = 0 peak = exp(-(1+z))                                         value 0.071016,0.051821,0.027992,0.013698,0.071016,0.051821,0.027992,0.013698 docs 0.071016005,0.05182099,0.027992183,0.013697664,0.071016005,0.05182099,0.027992183,0.013697664 tol 5e-07    (supremum of the joint limit, closed form)
+OK     limits: sup                                                                    value 0.071016,0.051821,0.027992,0.013698 docs 0.071016,0.051821,0.027992,0.013698 tol 0        (recorded value table)
+OK     limits: ratio (1.42, 2.07, 5.60, 27.4)                                         value 1.42,2.07,5.6,27.4 docs 1.42,2.07,5.6,27.4 tol 0        (recorded value table)
+OK     limits: k0, k_as from output and from the formulas                             value 1.1327,1.2463,1.4817,1.7716,1.5685,1.9472,2.8783,4.2759 docs 1.1327,1.2463,1.4817,1.7716,1.5685,1.9472,2.8783,4.2759 tol 0        (recorded value)
+OK     limits: k0, k_as (recorded values)                                             value 1.1327,1.2463,1.4817,1.7716,1.5685,1.9472,2.8783,4.2759 docs 1.1327,1.2463,1.4817,1.7716,1.5685,1.9472,2.8783,4.2759 tol 0        (recorded value)
+OK     limits: two-sided inf                                                          value 0.900001,0.9446899,0.9719141,0.9863021 docs 0.900001,0.9446899,0.9719141,0.9863021 tol 0        (two-sided infimum, proved)
+
+checks: 13, all passed

@@ -1,0 +1,45 @@
+
+== alpha = 0.01 (nominal one-sided miss 0.005) ==
+U in x = r N1 on [0, 30] (step 0.001), r = 0: n=0: decreasing to x=0.265 (drop 0.0583), sign changes 1; n=1: increasing; n=2: increasing; n=3: increasing; n=4: increasing; n=5: increasing
+U in x = r N1 on [0, 30] (step 0.001), r = 0.01: n=0: decreasing to x=0.248 (drop 0.0516), sign changes 1; n=1: increasing; n=2: increasing; n=3: increasing; n=4: increasing; n=5: increasing
+U in x = r N1 on [0, 30] (step 0.001), r = 0.1: n=0: decreasing to x=0.102 (drop 0.0096), sign changes 1; n=1: increasing; n=2: increasing; n=3: increasing; n=4: increasing; n=5: increasing
+U in x = r N1 on [0, 30] (step 0.001), r = 0.3: n=0: increasing; n=1: increasing; n=2: increasing; n=3: increasing; n=4: increasing; n=5: increasing
+max |method - brute force| over 6 (r, c) x 8 theta2: 5.2e-18
+sup upper miss / (alpha/2) (rows r, columns c):
+         c=0.1  c=0.3    c=1    c=3   c=10   c=30  c=100 c=1000
+r=1e-06 1.1466 1.4295 2.2418 3.4964 4.6714 5.1767 5.3297 5.1339
+r=1e-04 1.1434 1.4276 2.2054 3.3607 4.3416 4.5973 4.3721 3.0246
+r=0.001 1.1358 1.4209 2.1274 3.1008 3.7600 3.6535 2.9697 1.8288
+r=0.01  1.1158 1.3799 1.8997 2.4694 2.5273 1.9703 1.7051 1.3104
+r=0.03  1.1050 1.3112 1.6642 1.9412 1.6728 1.5171 1.3957 1.1503
+r=0.05  1.1038 1.2523 1.5057 1.6377 1.3779 1.3573 1.2611 1.0958
+r=0.067 1.0974 1.2072 1.4025 1.4528 1.2553 1.2666 1.1888 1.0695
+r=0.1   1.0625 1.1272 1.2388 1.1925 1.1268 1.1513 1.1147 1.0369
+r=0.2   0.9548 0.9478 0.9322 0.8618 0.9563 0.9920 0.9887 0.9969
+r=0.3   0.9321 0.9027 0.8594 0.8608 0.9016 0.9364 0.9515 0.9841
+theta2 at the sup:
+        c=0.1 c=0.3   c=1   c=3  c=10  c=30  c=100  c=1000
+r=1e-06  5.16  4.94  4.49  4.05  3.76  3.65   3.62    3.65
+r=1e-04  5.16  4.94  4.51  4.08  3.82  3.75   3.78    4.00
+r=0.001  5.17  4.95  4.54  4.15  3.93  3.91   4.01   12.67
+r=0.01   5.19  4.97  4.63  4.30  4.17  6.24  11.81   55.37
+r=0.03   5.20  5.01  4.73  4.45  4.36  9.76  19.17  137.77
+r=0.05   5.20  5.05  4.81  4.54  6.46 11.42  23.52  203.74
+r=0.067  5.20  5.07  4.83  4.59  8.31 12.56  32.20  273.21
+r=0.1    5.22  5.14  4.94  4.64  8.31 15.03  41.08  316.38
+r=0.2    5.25  5.28  5.10 57.38 15.93 40.82  63.73  541.77
+r=0.3   59.26 59.37 59.01 58.87 39.39 27.34 299.97 2028.73
+below nominal (sup > alpha/2):
+        c=0.1 c=0.3 c=1   c=3   c=10  c=30  c=100 c=1000
+r=1e-06 below below below below below below below below 
+r=1e-04 below below below below below below below below 
+r=0.001 below below below below below below below below 
+r=0.01  below below below below below below below below 
+r=0.03  below below below below below below below below 
+r=0.05  below below below below below below below below 
+r=0.067 below below below below below below below below 
+r=0.1   below below below below below below below below 
+r=0.2   -     -     -     -     -     -     -     -     
+r=0.3   -     -     -     -     -     -     -     -     
+c-limit (r -> 0) sup / (alpha/2) for the same c: 1.1472 1.4297 2.2470 3.5159 4.7213 5.2695 5.4953 5.5879 ; h_c increasing in n (K <= 400) for all these c: TRUE 
+elapsed so far 390 s

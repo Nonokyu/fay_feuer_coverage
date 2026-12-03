@@ -1,0 +1,23 @@
+Proposition 1: Arb check of the hand-checkable numerical facts (Berry-Esseen: Korolev & Shevtsova 2012)
+python-flint 0.9.0, FLINT 3.6.0, Python 3.11.12 (CPython), arm64; working precision 128 bits (more where stated)
+sqrt(15) < 3.873  (3.873^2 = 15.000129)                                  OK [3.87298334, 3.87298335]
+3.873^2 = 15.000129 exactly (rational arithmetic)                        OK 
+sqrt(15) + 0.429 < 4.302                                                 OK 
+0.33477 x 4.302 = 1.44018054 exactly (rational arithmetic)               OK 
+0.33477 x 4.302 / 1e4 < 0.000145                                         OK 
+   Berry-Esseen term 0.33477 (sqrt(15) + 0.429)/1e4 in [1.4401e-04, 1.4402e-04]
+Phi(1.96) > 0.975                                                        OK [0.975002104, 0.975002105]
+e < 2.7183                                                               OK 
+e^2 < 2.7183^2 < 7.39                                                    OK 
+pi < 3.1416 and 2 pi < 6.2832 < 2.5067^2                                 OK 
+phi(2) > 1/(7.39 x 2.5067) > 0.0539                                      OK [0.053990, 0.053991]
+0.014 x 0.0539 > 0.000754  (= 0.0007546)                                 OK 
+0.975 + 0.000754 - 0.000145 > 0.975                                      OK 
+direct: Phi(1.974) - 0.33477 (sqrt(15) + 0.429)/1e4 > 0.975              OK margin [6.6511e-04, 6.6512e-04]
+1.975/(1 + 1e-8) > 1.974                                                 OK 
+Chebyshev: 1 - 1e-8/0.005^2 = 0.9996 (rational arithmetic)               OK 
+e^0.02 >= 1.02 and e^3 < 2.7183^3 < 20.086                               OK 
+0.9996 x 1.02/20.086 > 0.9996 x 0.05078 > 0.0507                         OK 
+direct: 0.9996 e^{-2.98} > 0.0507                                        OK [0.050772, 0.050773]
+
+PASS

@@ -1,0 +1,109 @@
+constants: Berry-Esseen 0.33477 (beta3 + 0.429)/sqrt(n); E|Exp(1) - 1|^3 = 12/e - 2 = 2.414553 (numerical integral 2.414553); B = 0.95193634 (exponential), 1.44017496 (gamma), 0.89218481 (Poisson); Euler gamma = 0.5772156649
+
+== T1a. K = 0 peak: exp(-k(1+z)) > alpha/2 iff k(1+z) < -log(alpha/2); for k = 1 the root alpha_0 ==
+alpha_0 (1 + z = -log(alpha/2)) = 0.210114, z there = 1.253252; 2(1 - Phi(1)) = 0.317311
+h(z) = -log(1 - Phi(z)) - 1 - z: h(0) = -0.306853, h(1) = -0.158978, sign changes on [0, 6] (step 0.001): 1
+
+== T1b. sup_K P(Poisson(g(K)) <= K) = exp(-(1+z)) for all alpha in [1e-4, 0.10] (k = 1) ==
+z range [1.644854, 3.890592]; f(z) = exp(-(1+z)) - (1 - Phi(z)) at the ends 0.021016, 0.007467; finite range K = 1..16252
+check f'(z) = phi(z) - exp(-(1+z)) changes sign at most once on the range (grid of 2001): 1 sign change(s); min f on grid 0.007467
+adaptive z grid: 50 points; largest max_K D_K(z)/exp(-(1+z)) over the grid -0.00865 (z = 1.64485, alpha = 0.10000, K = 1); every point covers [z, z + h] with h = |max D|/(2 exp(-(1+z)))
+tail K >= 16252: B_exp / sqrt(K+1) <= 0.00746691 < 0.00746697 = min f(z) on the whole range
+   alpha = 0.1   : exp(-(1+z)) = 0.071016, peaks K = 1, 2, 3: 0.070401 0.069057 0.067858
+   alpha = 0.05  : exp(-(1+z)) = 0.051821, peaks K = 1, 2, 3: 0.048859 0.046503 0.044730
+   alpha = 0.01  : exp(-(1+z)) = 0.027992, peaks K = 1, 2, 3: 0.023536 0.020865 0.019064
+   alpha = 0.001 : exp(-(1+z)) = 0.013698, peaks K = 1, 2, 3: 0.009869 0.007924 0.006729
+   alpha = 0.0001: exp(-(1+z)) = 0.007517, peaks K = 1, 2, 3: 0.004692 0.003429 0.002713
+
+== T1c. large-K peaks: sqrt(K+1) (P(Poisson(g_k(K)) <= K) - alpha/2) vs phi(z)(z^2/3 + 2/3 - k) ==
+alpha = 0.3   k = 1.0000: K=100: 0.001707  K=10000: 0.005333  K=1e+06: 0.005723  K=1e+08: 0.005762   predicted 0.005766
+alpha = 0.3   k = 1.0247: K=100: -0.004254  K=10000: -0.000455  K=1e+06: -0.000046  K=1e+08: -0.000005   predicted -0.000000
+alpha = 0.05  k = 1.0000: K=100: 0.052165  K=10000: 0.055045  K=1e+06: 0.055325  K=1e+08: 0.055353   predicted 0.055356
+alpha = 0.05  k = 1.9472: K=100: -0.014510  K=10000: -0.001677  K=1e+06: -0.000170  K=1e+08: -0.000017   predicted 0.000000
+alpha = 0.01  k = 1.0000: K=100: 0.028544  K=10000: 0.027341  K=1e+06: 0.027178  K=1e+08: 0.027162   predicted 0.027160
+alpha = 0.01  k = 2.8783: K=100: -0.010251  K=10000: -0.001336  K=1e+06: -0.000136  K=1e+08: -0.000014   predicted 0.000000
+
+== T1d. alpha between alpha_0 and 2(1 - Phi(1)): a peak above alpha/2 exists (k = 1), K <= 2e6 ==
+alpha = 0.2    z = 1.28155: max excess +7.588e-03 at K = 4; smallest K with excess > 0: 0
+alpha = 0.22   z = 1.22653: max excess +5.429e-03 at K = 6; smallest K with excess > 0: 1
+alpha = 0.25   z = 1.15035: max excess +2.750e-03 at K = 13; smallest K with excess > 0: 2
+alpha = 0.28   z = 1.08032: max excess +8.940e-04 at K = 42; smallest K with excess > 0: 9
+alpha = 0.3    z = 1.03643: max excess +1.998e-04 at K = 197; smallest K with excess > 0: 47
+alpha = 0.31   z = 1.01522: max excess +3.631e-05 at K = 1101; smallest K with excess > 0: 269
+alpha = 0.315  z = 1.00479: max excess +3.661e-06 at K = 10987; smallest K with excess > 0: 2728
+alpha = 0.317  z = 1.00064: max excess +6.637e-08 at K = 607374; smallest K with excess > 0: 151717
+alpha = 0.3173 z = 1.00002: max excess -1.768e-08 at K = 1999998; smallest K with excess > 0: none
+alpha = 0.318  z = 0.99858: max excess -1.826e-07 at K = 2000000; smallest K with excess > 0: none
+alpha = 0.32   z = 0.99446: max excess -6.538e-07 at K = 2000000; smallest K with excess > 0: none
+alpha = 0.33   z = 0.97411: max excess -3.009e-06 at K = 2000000; smallest K with excess > 0: none
+alpha = 0.35   z = 0.93459: max excess -7.706e-06 at K = 2000000; smallest K with excess > 0: none
+alpha = 0.4    z = 0.84162: max excess -1.926e-05 at K = 2000000; smallest K with excess > 0: none
+
+== T2. finite counterexample r = 1e-4, theta1 = 1e6, theta2 = 3.15, alpha = 0.05 ==
+N2 = 0: first n1 with U(n1, 0) >= mu = 103.15 is 1001709; we use t = 1600 (U < mu on n1 = 0..theta1 + t)
+   min margin mu - U over n1 = 0..theta1 + t: 0.010805 (at n1 = 1001600); second route min P(G <= mu) - 0.975 = 6.139e-04
+   U increasing in n1 on 0..theta1 + t: TRUE
+   P(N2 = 0) = exp(-3.15) = 0.042852; Cantelli P(N1 > theta1 + t) <= 0.280899; lower bound on the miss 0.030815 (> 0.025), coverage <= 0.969185
+   N2 = 1 at N1 = theta1: U - mu = 1.6473 (g(1) = 4.7718 > theta2)
+   truncated sum: N1 in [990975, 1009025], N2 <= 80: miss sum S = 0.0409751424; retained mass 0.999999999999648
+   tail bounds: P(N1 outside) <= 4.360e-18 (exponential tail bounds; floating point), P(N2 > 80) <= 3.852e-81; mass with |U - mu| < 1e-8 mu: 0.000e+00
+   enclosure of the miss: [0.0409751424, 0.0409751424]; one-sided coverage in [0.9590248576, 0.9590248576]
+   miss by N2: N2 = 0: 0.04097514, N2 >= 1: 0.000e+00
+
+== T3a. c-limit reduction: h_c(K) = K+1 + sqrt(K+1) psi((c+K+1)^2/(K+1)), u(K) = K+1 + sqrt(K+1) psi(K+1) ==
+max relative difference of the two formulas (16 points): 2.95e-13; u(K) formula vs qgamma at K = 0..5: 0.00e+00
+
+== T3b. psi_p(a) < psi_p(1) for all a > 1 (hence h_c(0) < u(0) for every c > 0) ==
+alpha = 0.05: u0 = 3.688879, t = 2.688879; D = -0.190816, E = 0.971652; analytic part covers 1 < a <= 1.176745 (eps0 = 0.196383)
+   bracket steps on [1.1767, 4.5677e+03]: 328; min relative gap (alpha/2 - bracket)/(alpha/2) = 3.852e-04
+   BE tail a >= 4.5677e+03: 1 - Phi(t) + B15/sqrt(a) <= 0.0248937 < alpha/2 = 0.0250000
+   R(a)/(alpha/2) at a = 1+1e-6, 1.001, 1.01, 1.1, 1.5, 2, 4, 101^2: 1.000000 0.999759 0.997598 0.976671 0.897197 0.821636 0.648930 0.152302
+   exact R'(1) = exp(-u0)(log u0 + gamma - 1 - t/2) + E1(u0) = -6.024873e-03; numerical (R(1+1e-5) - R(1))/1e-5 = -6.024854e-03
+alpha = 0.01: u0 = 5.298317, t = 4.298317; D = -0.715815, E = 1.131659; analytic part covers 1 < a <= 1.569282 (eps0 = 0.632535)
+   bracket steps on [1.5693, 8.4083e+04]: 507; min relative gap (alpha/2 - bracket)/(alpha/2) = 5.881e-04
+   BE tail a >= 8.4083e+04: 1 - Phi(t) + B15/sqrt(a) <= 0.0049752 < alpha/2 = 0.0050000
+   R(a)/(alpha/2) at a = 1+1e-6, 1.001, 1.01, 1.1, 1.5, 2, 4, 101^2: 0.999999 0.999258 0.992626 0.930539 0.724445 0.562994 0.288307 0.002214
+   exact R'(1) = exp(-u0)(log u0 + gamma - 1 - t/2) + E1(u0) = -3.712574e-03; numerical (R(1+1e-5) - R(1))/1e-5 = -3.712548e-03
+alpha = 0.001: u0 = 7.600902, t = 6.600902; D = -1.563405, E = 1.390894; analytic part covers 1 < a <= 2.000000 (eps0 = 1.124029)
+   bracket steps on [2.0000, 8.3794e+06]: 2464; min relative gap (alpha/2 - bracket)/(alpha/2) = 4.349e-04
+   BE tail a >= 8.3794e+06: 1 - Phi(t) + B15/sqrt(a) <= 0.0004975 < alpha/2 = 0.0005000
+   R(a)/(alpha/2) at a = 1+1e-6, 1.001, 1.01, 1.1, 1.5, 2, 4, 101^2: 0.999998 0.998424 0.984400 0.858278 0.504555 0.294718 0.068648 0.000000
+   exact R'(1) = exp(-u0)(log u0 + gamma - 1 - t/2) + E1(u0) = -7.886849e-04; numerical (R(1+1e-5) - R(1))/1e-5 = -7.886761e-04
+
+== T3c. is psi_p decreasing on a >= 1? (grid a = 10^(0..6 by 0.001)); this is the general-K statement h_c(K) < u(K) ==
+alpha = 0.3  : psi(1) = 0.897120, psi(1e6) = 1.036458, z = 1.036433; increments > 0 on the grid: 2276; first a with increment > 0: 1; psi(a) >= psi(1) for some a > 1: TRUE; R'(1) = +2.1780e-02
+alpha = 0.25 : psi(1) = 1.079442, psi(1e6) = 1.150457, z = 1.150349; increments > 0 on the grid: 1052; first a with increment > 0: 1; psi(a) >= psi(1) for some a > 1: TRUE; R'(1) = +1.5031e-02
+alpha = 0.21 : psi(1) = 1.253795, psi(1e6) = 1.253756, z = 1.253565; increments > 0 on the grid: 605; first a with increment > 0: 1; psi(a) >= psi(1) for some a > 1: TRUE; R'(1) = +9.6928e-03
+alpha = 0.2  : psi(1) = 1.302585, psi(1e6) = 1.281765, z = 1.281552; increments > 0 on the grid: 516; first a with increment > 0: 1; psi(a) >= psi(1) for some a > 1: TRUE; R'(1) = +8.3853e-03
+alpha = 0.15 : psi(1) = 1.590267, psi(1e6) = 1.439889, z = 1.439531; increments > 0 on the grid: 133; first a with increment > 0: 1; psi(a) >= psi(1) for some a > 1: TRUE; R'(1) = +2.1684e-03
+alpha = 0.1  : psi(1) = 1.995732, psi(1e6) = 1.645422, z = 1.644854; increments > 0 on the grid: 0; first a with increment > 0: none; psi(a) >= psi(1) for some a > 1: FALSE; R'(1) = -3.0537e-03
+alpha = 0.05 : psi(1) = 2.688879, psi(1e6) = 1.960911, z = 1.959964; increments > 0 on the grid: 0; first a with increment > 0: none; psi(a) >= psi(1) for some a > 1: FALSE; R'(1) = -6.0249e-03
+alpha = 0.01 : psi(1) = 4.298317, psi(1e6) = 2.577708, z = 2.575829; increments > 0 on the grid: 0; first a with increment > 0: none; psi(a) >= psi(1) for some a > 1: FALSE; R'(1) = -3.7126e-03
+alpha = 0.001: psi(1) = 6.600902, psi(1e6) = 3.293803, z = 3.290527; increments > 0 on the grid: 0; first a with increment > 0: none; psi(a) >= psi(1) for some a > 1: FALSE; R'(1) = -7.8868e-04
+check of the c-limit for all c through K = 0 at alpha = 0.05: h_c(0) for c = 1e-6, 1e-3, 1, 1e3, 1e6: 3.688879 3.688398 3.383637 2.960910 2.959965  u(0) = 3.688879 
+
+== T4. Garwood upper limit u(n) - (n + 1 + z sqrt(n + 1)) -> (z^2 - 1)/3 ==
+alpha = 0.05: (z^2-1)/3 = 0.947153; n = 0, 1, 10, 100, 10000, 1e+06, 1e+08: 0.728915 0.799836 0.889891 0.929400 0.945427 0.946981 0.947136
+   N2 = 0 in the full limit: U - y -> k(1 + z) = 2.959964 (k = 1); exact limit u(0) = -log(alpha/2) = 3.688879; k_0 = 1.246258, k_as = 1.947153
+alpha = 0.01: (z^2-1)/3 = 1.878299; n = 0, 1, 10, 100, 10000, 1e+06, 1e+08: 1.722488 1.787357 1.854768 1.873816 1.878018 1.878273 1.878296
+   N2 = 0 in the full limit: U - y -> k(1 + z) = 3.575829 (k = 1); exact limit u(0) = -log(alpha/2) = 5.298317; k_0 = 1.481703, k_as = 2.878299
+finite check: y = 1e8, v = 0.0001: U - y = 2.960062 (1 + z = 2.959964)
+finite check: y = 1e8, v = 0.01: U - y = 2.969739 (1 + z = 2.959964)
+
+== T5. two-sided coverage in the full limit: inf over theta2, with a Berry-Esseen tail ==
+alpha = 0.05: Theta = 484931 (tail bound 0.052725 there); breakpoints 969862; sup two-sided miss 0.0553101 at theta2 = 2.959964 (upper 0.0518208, lower 0.0034893); inf coverage 0.9446899
+   closed form at theta2 = 1 + z: exp(-(1+z)) + P(Poisson(1+z) >= m*) = 0.0553101, m* = 9; exp(-(1+z)) - alpha = +0.001821
+alpha = 0.01: Theta = 40369 (tail bound 0.019126 there); breakpoints 80737; sup two-sided miss 0.0280859 at theta2 = 3.575829 (upper 0.0279922, lower 0.0000937); inf coverage 0.9719141
+   closed form at theta2 = 1 + z: exp(-(1+z)) + P(Poisson(1+z) >= m*) = 0.0280859, m* = 13; exp(-(1+z)) - alpha = +0.017992
+alpha = 0.001: Theta = 80125 (tail bound 0.007339 there); breakpoints 160249; sup two-sided miss 0.0136979 at theta2 = 4.290527 (upper 0.0136977, lower 0.0000001); inf coverage 0.9863021
+   closed form at theta2 = 1 + z: exp(-(1+z)) + P(Poisson(1+z) >= m*) = 0.0136979, m* = 19; exp(-(1+z)) - alpha = +0.012698
+alpha_2 solving exp(-(1+z)) = alpha: 0.053238 (z = 1.932987)
+alpha solving exp(-(1+z)) + P(Poisson(1+z) >= m*) = alpha (search in [0.05, 0.1]): 0.058456
+
+== T6. joint limit with the increment k = k_as: largest peak over K <= 1e6 ==
+alpha = 0.1   k = k_as: max_{K <= 1e6} peak/(alpha/2) = 0.999997 at K = 1000000; (K+1)(peak - alpha/2) at K = 1e2, 1e4, 1e6: -0.12839 -0.14254 -0.14394
+alpha = 0.05  k = k_as: max_{K <= 1e6} peak/(alpha/2) = 0.999993 at K = 1000000; (K+1)(peak - alpha/2) at K = 1e2, 1e4, 1e6: -0.14582 -0.16772 -0.16971
+alpha = 0.01  k = k_as: max_{K <= 1e6} peak/(alpha/2) = 0.999973 at K = 1000000; (K+1)(peak - alpha/2) at K = 1e2, 1e4, 1e6: -0.10302 -0.13358 -0.13581
+alpha = 0.001 k = k_as: max_{K <= 1e6} peak/(alpha/2) = 0.999900 at K = 1000000; (K+1)(peak - alpha/2) at K = 1e2, 1e4, 1e6: -0.02766 -0.04860 -0.04980
+
+elapsed 3.2 s

@@ -1,0 +1,100 @@
+== 1. Threshold method vs brute-force double sum (as in R/01_two_weight_exact.R) ==
+r = 0.0001, theta1 = 1e+06: U and L increasing in N1 on the brute-force window: TRUE; max |difference| upper 2.81e-16, lower 7.11e-15
+r = 0.01, theta1 = 1000: U and L increasing in N1 on the brute-force window: TRUE; max |difference| upper 1.39e-17, lower 2.06e-16
+r = 0.1, theta1 = 300: U and L increasing in N1 on the brute-force window: TRUE; max |difference| upper 2.43e-17, lower 1.47e-16
+r = 0.3, theta1 = 10: U and L increasing in N1 on the brute-force window: TRUE; max |difference| upper 1.73e-18, lower 6.94e-17
+r = 0.3, theta1 = 1: U and L increasing in N1 on the brute-force window: TRUE; max |difference| upper 3.47e-18, lower 5.90e-17
+r = 1e-4, theta1 = 1e6, theta2 = 3.00: upper coverage 0.970992, two-sided 0.967257 (upper miss 0.029008, lower miss 0.003735)
+r = 1e-4, theta1 = 1e6, theta2 = 3.15: upper coverage 0.959025, two-sided 0.955016 (upper miss 0.040975, lower miss 0.004009)
+r = 1e-4, theta1 = 1e6, theta2 = 3.50: upper coverage 0.969803, two-sided 0.966480 (upper miss 0.030197, lower miss 0.003322)
+
+== 2. Precision ==
+c = 100    r c = 0.01  : max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 5.95e-06 (shape >= 1.12e+03)
+c = 100    r c = 0.0001: max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 5.94e-06 (shape >= 1.12e+03)
+c = 1000   r c = 0.1   : max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 8.11e-09 (shape >= 9.21e+04)
+c = 1000   r c = 0.001 : max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 7.96e-09 (shape >= 9.29e+04)
+c = 10000  r c = 1     : max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 9.09e-12 (shape >= 8.35e+06)
+c = 10000  r c = 0.01  : max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 9.09e-12 (shape >= 9.1e+06)
+c = 1e+06  r c = 100   : max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 1.16e-10 (shape >= 9.01e+09)
+c = 1e+06  r c = 1     : max |qgamma - Cornish-Fisher (3 terms)| of U over n = 0..10: 2.33e-10 (shape >= 8.33e+10)
+lambda = 1e+06, m = lambda -2 sd: ppois 0.022750122940, sum of dpois over [m - 12 sd, m] 0.022750122940, difference 3.8e-17
+lambda = 1e+06, m = lambda +0 sd: ppois 0.500265961486, sum of dpois over [m - 12 sd, m] 0.500265961486, difference 2.2e-16
+lambda = 1e+06, m = lambda +2 sd: ppois 0.977249877040, sum of dpois over [m - 12 sd, m] 0.977249877040, difference 1.2e-15
+lambda = 1e+08, m = lambda -2 sd: ppois 0.022750131858, sum of dpois over [m - 12 sd, m] 0.022750131858, difference 7.6e-17
+lambda = 1e+08, m = lambda +0 sd: ppois 0.500026596152, sum of dpois over [m - 12 sd, m] 0.500026596152, difference 8.9e-16
+lambda = 1e+08, m = lambda +2 sd: ppois 0.977249868142, sum of dpois over [m - 12 sd, m] 0.977249868142, difference -1.3e-15
+lambda = 1e+10, m = lambda -2 sd: ppois 0.022750131947, sum of dpois over [m - 12 sd, m] 0.022750131947, difference 2.0e-16
+lambda = 1e+10, m = lambda +0 sd: ppois 0.500002659615, sum of dpois over [m - 12 sd, m] 0.500002659615, difference 5.6e-16
+lambda = 1e+10, m = lambda +2 sd: ppois 0.977249868053, sum of dpois over [m - 12 sd, m] 0.977249868053, difference 2.6e-14
+neglected N2 mass with n_max = qpois(1 - 1e-15, theta2) + 10, theta2 in [0.002, 60]: max 7.5e-19
+
+== 3. Configurations of R/01: grid minimum (theta2 = 0.5..12 by 0.05) vs refined infimum (theta2 0.02..60, log grid to min(3c, 1e4)) ==
+r = 0.0001 c = 100 : grid min coverage 0.9590 (theta2 3.15); refined inf 0.95902 (theta2 3.149)
+r = 0.001  c = 100 : grid min coverage 0.9695 (theta2 6.75); refined inf 0.96947 (theta2 6.753)
+r = 0.001  c = 30  : grid min coverage 0.9648 (theta2 3.25); refined inf 0.96480 (theta2 3.256)
+r = 0.01   c = 30  : grid min coverage 0.9747 (theta2 11.25); refined inf 0.97464 (theta2 11.264)
+r = 0.01   c = 10  : grid min coverage 0.9732 (theta2 5.30); refined inf 0.97297 (theta2 5.271)
+r = 0.03   c = 10  : grid min coverage 0.9775 (theta2 11.45); refined inf 0.97743 (theta2 10.006)
+r = 0.1    c = 10  : grid min coverage 0.9793 (theta2 11.50); refined inf 0.97789 (theta2 57.819)
+r = 0.1    c = 30  : grid min coverage 0.9788 (theta2 11.50); refined inf 0.97686 (theta2 89.986)
+
+== 4. sup over theta2 (0.02..60 by 0.02, then log grid to min(3c, 1e4)) of the upper miss, exact; nominal 0.025 ==
+sup upper miss (rows r, columns c):
+          c=0.1   c=0.3     c=1     c=3    c=10    c=30   c=100  c=1000 c=10000
+r=1e-07 0.02616 0.02831 0.03388 0.04129 0.04744 0.04996 0.05079 0.05021 0.04762
+r=1e-06 0.02615 0.02828 0.03382 0.04113 0.04711 0.04939 0.04979 0.04758 0.04136
+r=1e-05 0.02612 0.02821 0.03362 0.04068 0.04619 0.04783 0.04718 0.04133 0.03119
+r=1e-04 0.02601 0.02799 0.03306 0.03945 0.04378 0.04390 0.04098 0.03111 0.02775
+r=0.001 0.02568 0.02736 0.03156 0.03631 0.03801 0.03520 0.03053 0.02756 0.02635
+r=0.01  0.02473 0.02561 0.02776 0.02916 0.02703 0.02536 0.02615 0.02593 0.02537
+r=0.03  0.02408 0.02389 0.02447 0.02368 0.02257 0.02417 0.02508 0.02521 0.02510
+r=0.1   0.02371 0.02301 0.02216 0.02175 0.02211 0.02314 0.02408 0.02467 0.02489
+r=0.3   0.02362 0.02300 0.02207 0.02185 0.02190 0.02261 0.02366 0.02458 0.02479
+theta2 at the sup:
+        c=0.1 c=0.3   c=1   c=3  c=10  c=30  c=100  c=1000  c=10000
+r=1e-07  3.64  3.56  3.38  3.19  3.05  3.00   2.98    2.99     3.03
+r=1e-06  3.64  3.57  3.39  3.19  3.05  3.01   3.00    3.03     3.14
+r=1e-05  3.65  3.57  3.39  3.20  3.07  3.03   3.04    3.14     8.24
+r=1e-04  3.65  3.58  3.41  3.23  3.12  3.10   3.15    8.24    30.48
+r=0.001  3.66  3.59  3.45  3.30  3.22  3.26   6.75   28.14   129.28
+r=0.01   3.69  3.65  3.54  3.44  5.27 11.26  22.40  102.77   825.78
+r=0.03  59.18  3.71  3.62  3.56 10.01 18.69  41.55  260.17  2021.50
+r=0.1   59.17 59.27 59.26 59.06 57.82 89.99  89.69 1244.11  8799.42
+r=0.3   58.97 59.08 59.00 59.16 59.50 89.08 294.03 3000.02 10000.01
+below nominal (sup > 0.025):
+        c=0.1 c=0.3 c=1   c=3   c=10  c=30  c=100 c=1000 c=10000
+r=1e-07 below below below below below below below below  below  
+r=1e-06 below below below below below below below below  below  
+r=1e-05 below below below below below below below below  below  
+r=1e-04 below below below below below below below below  below  
+r=0.001 below below below below below below below below  below  
+r=0.01  -     below below below below below below below  below  
+r=0.03  -     -     -     -     -     -     below below  below  
+r=0.1   -     -     -     -     -     -     -     -      -      
+r=0.3   -     -     -     -     -     -     -     -      -      
+c-limit (r -> 0) sup for the same c: 0.02618 0.02833 0.03392 0.04138 0.04762 0.05027 0.05134 0.05177 0.05182 
+r c (tau^2) for each cell:
+       [,1]  [,2]  [,3]  [,4]  [,5]  [,6]  [,7]  [,8]  [,9]
+ [1,] 1e-08 3e-08 1e-07 3e-07 1e-06 3e-06 1e-05 1e-04 1e-03
+ [2,] 1e-07 3e-07 1e-06 3e-06 1e-05 3e-05 1e-04 1e-03 1e-02
+ [3,] 1e-06 3e-06 1e-05 3e-05 1e-04 3e-04 1e-03 1e-02 1e-01
+ [4,] 1e-05 3e-05 1e-04 3e-04 1e-03 3e-03 1e-02 1e-01 1e+00
+ [5,] 1e-04 3e-04 1e-03 3e-03 1e-02 3e-02 1e-01 1e+00 1e+01
+ [6,] 1e-03 3e-03 1e-02 3e-02 1e-01 3e-01 1e+00 1e+01 1e+02
+ [7,] 3e-03 9e-03 3e-02 9e-02 3e-01 9e-01 3e+00 3e+01 3e+02
+ [8,] 1e-02 3e-02 1e-01 3e-01 1e+00 3e+00 1e+01 1e+02 1e+03
+ [9,] 3e-02 9e-02 3e-01 9e-01 3e+00 9e+00 3e+01 3e+02 3e+03
+
+== 5. inf over theta2 of the two-sided coverage (theta2 2.5..4 by 0.001 and 0.05..60 by 0.05) ==
+r = 0.0001 c = 100   theta1 = 1e+06   : two-sided 0.95248 at theta2 = 57.450 (upper miss 0.02823, lower miss 0.01929); upper one-sided min 0.95902
+r = 1e-05  c = 100   theta1 = 1e+07   : two-sided 0.94865 at theta2 = 3.044 (upper miss 0.04717, lower miss 0.00417); upper one-sided min 0.95282
+r = 1e-06  c = 100   theta1 = 1e+08   : two-sided 0.94643 at theta2 = 2.997 (upper miss 0.04979, lower miss 0.00378); upper one-sided min 0.95021
+r = 1e-07  c = 1000  theta1 = 1e+10   : two-sided 0.94608 at theta2 = 2.989 (upper miss 0.05021, lower miss 0.00371); upper one-sided min 0.94979
+r = 1e-05  c = 30    theta1 = 3e+06   : two-sided 0.94808 at theta2 = 3.035 (upper miss 0.04783, lower miss 0.00409); upper one-sided min 0.95217
+r = 1e-06  c = 30    theta1 = 3e+07   : two-sided 0.94676 at theta2 = 3.007 (upper miss 0.04938, lower miss 0.00386); upper one-sided min 0.95062
+r = 1e-05  c = 10    theta1 = 1e+06   : two-sided 0.94532 at theta2 = 4.950 (upper miss 0.04186, lower miss 0.01281); upper one-sided min 0.95381
+r = 1e-06  c = 10    theta1 = 1e+07   : two-sided 0.94504 at theta2 = 4.950 (upper miss 0.04215, lower miss 0.01281); upper one-sided min 0.95290
+r = 0.0001 c = 1000  theta1 = 1e+07   : two-sided 0.95565 at theta2 = 59.600 (upper miss 0.02801, lower miss 0.01634); upper one-sided min 0.96889
+Monte Carlo (seed 20261202, 2e+06 draws) at r = 1e-06, theta1 = 1e+08, theta2 = 2.997: two-sided 0.94624 (SE 0.00016), upper miss 0.04990, lower miss 0.00386; exact 0.94643, 0.04979, 0.00378
+
+elapsed 357 s

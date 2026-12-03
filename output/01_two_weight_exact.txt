@@ -1,0 +1,15 @@
+one-sided coverage of the gamma limits (nominal 0.975 ), weights r and 1, c = r * theta1, theta2 from 0.5 to 12 by 0.05
+r = 0.0001 c = 100  theta1 = 1e+06   : upper limit min 0.9590 at theta2 = 3.15, below nominal on 0.42 of the grid; lower limit min 0.9886; retained mass >= 1.00000000
+r = 0.001  c = 100  theta1 = 100000  : upper limit min 0.9695 at theta2 = 6.75, below nominal on 0.46 of the grid; lower limit min 0.9899; retained mass >= 1.00000000
+r = 0.001  c = 30   theta1 = 30000   : upper limit min 0.9648 at theta2 = 3.25, below nominal on 0.39 of the grid; lower limit min 0.9874; retained mass >= 1.00000000
+r = 0.01   c = 30   theta1 = 3000    : upper limit min 0.9747 at theta2 = 11.25, below nominal on 0.11 of the grid; lower limit min 0.9877; retained mass >= 1.00000000
+r = 0.01   c = 10   theta1 = 1000    : upper limit min 0.9732 at theta2 = 5.30, below nominal on 0.17 of the grid; lower limit min 0.9852; retained mass >= 1.00000000
+r = 0.03   c = 10   theta1 = 333.333 : upper limit min 0.9775 at theta2 = 11.45, below nominal on 0.00 of the grid; lower limit min 0.9848; retained mass >= 1.00000000
+r = 0.1    c = 10   theta1 = 100     : upper limit min 0.9793 at theta2 = 11.50, below nominal on 0.00 of the grid; lower limit min 0.9838; retained mass >= 1.00000000
+r = 0.1    c = 30   theta1 = 300     : upper limit min 0.9788 at theta2 = 11.50, below nominal on 0.00 of the grid; lower limit min 0.9805; retained mass >= 1.00000000
+
+upper limit minus y at N1 = theta1, N2 = 0 (r = 0.0001, c = 100): 2.979; exact Poisson limit from a zero count: 3.689
+r = 0.0001, theta1 = 1e+06, theta2 = 3.00: two-sided coverage 0.9673 (upper error 0.0290, lower error 0.0037)
+r = 0.0001, theta1 = 1e+06, theta2 = 3.15: two-sided coverage 0.9550 (upper error 0.0410, lower error 0.0040)
+r = 0.0001, theta1 = 1e+06, theta2 = 3.50: two-sided coverage 0.9665 (upper error 0.0302, lower error 0.0033)
+Monte Carlo at the worst point (r = 0.0001, theta1 = 1e+06, theta2 = 3.15; 2e+06 draws, qgamma): 0.9592 (SE 0.0001); exact 0.9590
