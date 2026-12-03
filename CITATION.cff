@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Code and outputs for: The Fay–Feuer gamma interval for weighted sums of Poisson counts is not always conservative"
+type: software
+version: 0.1.0
+date-released: 2026-12-03
+license: MIT
+authors:
+  - family-names: Nonomiya
+    given-names: Yuta
+    orcid: "https://orcid.org/0000-0003-0511-0244"
+    affiliation: "Graduate School of Informatics, Osaka Metropolitan University"
+repository-code: "https://github.com/Nonokyu/fay_feuer_coverage"
+keywords:
+  - Confidence interval
+  - Counterexample
+  - Coverage probability
+  - Gamma distribution
+  - Poisson distribution
+  - Skewness

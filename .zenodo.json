@@ -1,0 +1,22 @@
+{
+  "title": "Code and outputs for: The Fay–Feuer gamma interval for weighted sums of Poisson counts is not always conservative",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Nonomiya, Yuta",
+      "affiliation": "Graduate School of Informatics, Osaka Metropolitan University",
+      "orcid": "0000-0003-0511-0244"
+    }
+  ],
+  "description": "R and Python scripts, computed outputs, notes and public aggregated data for the article \"The Fay–Feuer gamma interval for weighted sums of Poisson counts is not always conservative\" by Yuta Nonomiya. The scripts give the counterexamples, the limit theory and the computer-assisted proofs (ball arithmetic with Arb through python-flint) of the article. See README.md for requirements, reproduction steps and the correspondence between scripts and results.",
+  "license": "MIT",
+  "keywords": [
+    "Confidence interval",
+    "Counterexample",
+    "Coverage probability",
+    "Gamma distribution",
+    "Poisson distribution",
+    "Skewness"
+  ]
+}
