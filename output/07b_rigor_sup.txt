@@ -13,4 +13,4 @@ grid points: 28 (the last at z_end); every point z_i covers [z_i, z_i + h_i] wit
 largest upper bound of max_{2<=K<=K_c} D_K(z_i)/e^{-(1+z_i)}: -0.02758 (z = 1.64485, K = 2); smallest |M_i|: 1.958e-03
    check: max relative difference between the upper bounds of pi_K and ppois over all points: 1.87e-05
 
-elapsed 35.1 s
+elapsed 34.1 s

@@ -15,7 +15,7 @@
 #       (N2 = 0) and for n1 in W = [990975, 1009025], 1 <= N2 <= 80; then
 #       P(miss) in [e^{-3.15} P(N1 <= 1001708), same + P(N1 <= 990974) + P(N1 >= 1009026) + P(N2 >= 81)].
 #   (3) the same enclosure without deciding the two boundary points n1 = 1001708, 1001709 (fallback).
-# Probabilities: R/08_rigor_lib.R (no ppois/pgamma/qgamma in the bounds; pgamma/qgamma/ppois appear only in
+# Probabilities: R/07_rigor_lib.R (no ppois/pgamma/qgamma in the bounds; pgamma/qgamma/ppois appear only in
 # lines marked "check").
 # Remaining assumption: (A1) IEEE 754 round-to-nearest for + - * / sqrt (exp, log, log1p are implemented
 # from these operations, Lemma E3 of notes/error_bounds_R.tex; the error analysis uses eps_f = 1e-12 >= their proved error 2^-47).
@@ -23,10 +23,10 @@
 # integers and enclosed (iv_q); theta1 = 1000000 is an integer. Every printed bound and enclosure is rounded
 # outwards (rig_fdn, rig_fup). Known results: K4 (Section S1.1) (stochastic order of the gamma law), Lemmas E1-E3 of notes/error_bounds_R.tex,
 # Cantelli's inequality only for the lower bound of Proposition S2.1.
-# Run from the repository root:  Rscript R/08a_rigor_ratio1e4.R > output/08a_rigor_ratio1e4.txt 2>&1
+# Run from the repository root:  Rscript R/07a_rigor_ratio1e4.R > output/07a_rigor_ratio1e4.txt 2>&1
 # Base R only. Under 1 second.
 
-source("R/08_rigor_lib.R")
+source("R/07_rigor_lib.R")
 t_start <- Sys.time()
 cat(sprintf("assumptions: u = 2^-53; exp, log, log1p from basic operations with relative error <= 2^-47, used as eps_f = %g\n", rig_eps_f))
 st <- rig_selftest_elementary(); rig_selftest_fmt()   # the printing test stops on failure and prints nothing

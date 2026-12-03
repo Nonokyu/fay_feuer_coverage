@@ -453,7 +453,7 @@ alpha = 0.1  : 80 windows, 16023 columns (n2 values), 6.14e+07 lattice points | 
 alpha = 0.05 : 105 windows, 16612 columns (n2 values), 6.64e+08 lattice points | U not nondecreasing in n1: 0 columns (largest decrease 0.00e+00; largest n2 with a decrease none; largest decrease for n2 > 10: 0.00e+00) | L not nondecreasing: 0 columns (largest decrease 0.00e+00) | U not quasi-convex (decrease after an increase): 0 columns (largest 0.00e+00) | points with L > U: 0 | miss set {n1 : U < mu} not an interval at an evaluated mu: 0 of 17777 (column, mu) pairs
 alpha = 0.01 : 80 windows, 6799 columns (n2 values), 4.28e+07 lattice points | U not nondecreasing in n1: 25 columns (largest decrease 1.47e-02; largest n2 with a decrease 0; largest decrease for n2 > 10: 0.00e+00) | L not nondecreasing: 0 columns (largest decrease 0.00e+00) | U not quasi-convex (decrease after an increase): 0 columns (largest 0.00e+00) | points with L > U: 0 | miss set {n1 : U < mu} not an interval at an evaluated mu: 0 of 6799 (column, mu) pairs
 alpha = 0.001: 80 windows, 5772 columns (n2 values), 4.4e+07 lattice points | U not nondecreasing in n1: 75 columns (largest decrease 1.58e-01; largest n2 with a decrease 2; largest decrease for n2 > 10: 0.00e+00) | L not nondecreasing: 0 columns (largest decrease 0.00e+00) | U not quasi-convex (decrease after an increase): 0 columns (largest 0.00e+00) | points with L > U: 0 | miss set {n1 : U < mu} not an interval at an evaluated mu: 0 of 5772 (column, mu) pairs
-job times (s), five largest: r=1e-07 th1=1e+10 a=0.05 173; r=1e-07 th1=1e+11 a=0.05 121; r=1e-06 th1=1e+10 a=0.05 38; r=1e-06 th1=1e+08 a=0.05 20; r=1e-05 th1=1e+09 a=0.05 17 
+job times (s), five largest: r=1e-07 th1=1e+10 a=0.05 6464; r=1e-07 th1=1e+11 a=0.05 6411; r=1e-06 th1=1e+10 a=0.05 4204; r=1e-06 th1=1e+09 a=0.05 2082; r=1e-05 th1=1e+09 a=0.05 2078 
 
 == Summary ==
 values compared (structural vs double sum): 429 (two-weight table A: 8, B: 20; maps by level: 320; 81-cell map: 81); the 56 map cells at alpha = 0.05 with r in R/02b are also 81-cell map cells; plus the independently computed point
@@ -465,4 +465,4 @@ reported undercoverage (value above alpha/2, or two-sided miss above alpha): 267
 values reported at or within nominal (maxima and refined minima): 151; double sum upper bound S + (1 - mass) at or below the threshold: 151; largest S + (1 - mass) - threshold -1.57e-05
 structural checks over all 345 windows (45206 columns): U decreasing somewhere in n1: 100 columns; L decreasing: 0; U not quasi-convex: 0; L > U: 0 points; non-interval miss sets at evaluated mu: 0 of 46371
 
-elapsed 173 s (4 worker processes)
+elapsed 6465 s (4 worker processes)

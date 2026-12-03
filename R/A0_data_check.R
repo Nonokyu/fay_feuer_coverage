@@ -1,5 +1,5 @@
 # Check that the data files a script needs are present in data/, and stop with instructions if not.
-# Read by R/03_realistic_example.R, R/03b_higher_levels.R and R/05_table2_tau_limit.R with
+# Read by R/03_realistic_example.R and R/03b_higher_levels.R with
 # source("R/A0_data_check.R").
 # Three of the data files are not distributed with this repository (their terms of redistribution were not
 # confirmed); data/README.md describes how to obtain and format them.

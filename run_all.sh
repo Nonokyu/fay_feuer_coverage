@@ -5,14 +5,14 @@
 #
 #   sh run_all.sh --list            print the commands, stages and time estimates; runs nothing
 #   sh run_all.sh                   full run (see README.md for the time)
-#   sh run_all.sh --only 08         only the commands whose script name starts with R/08 (here R/08a-R/08e);
-#                                   several prefixes separated by commas: --only 02e,06,08; --only py runs
+#   sh run_all.sh --only 07         only the commands whose script name starts with R/07 (here R/07a-R/07e);
+#                                   several prefixes separated by commas: --only 02e,05,07; --only py runs
 #                                   the Python scripts py/arb_*.py
 #
 # The Python scripts run with .venv/bin/python (or the interpreter named by the environment variable PYTHON).
 # If that interpreter is missing, or cannot import python-flint, they are skipped with a message and their
 # recorded outputs are kept; README.md shows how to create .venv (the script does not install anything).
-#   sh run_all.sh --figures-only    only the figure and table scripts R/07* (under a minute; needs output/)
+#   sh run_all.sh --figures-only    only the figure and table scripts R/06* (under a minute; needs output/)
 #
 # Full run:
 #   1. moves output/ to output_backup_<date-time>/ and creates an empty output/; copies figures/ and tables/
@@ -21,10 +21,10 @@
 #      (default 2); stage 2, one script at a time: the scripts that start 4 worker processes of their own
 #      (R/03b, which reads data/; R/02e, which reads output/ of R/02b and R/02d) and the Python scripts
 #      py/arb_*.py (computer-assisted proofs in ball arithmetic; two of them use ARB_PROCS=4 worker processes); stage 3 (figures and
-#      tables, R/07*, which read output/), MAXJOBS at a time;
+#      tables, R/06*, which read output/), MAXJOBS at a time;
 #   3. writes the comparison with the backup to run_all_diff_<date-time>.txt and prints its summary.
 # With --only, the outputs of the selected commands are moved to output_backup_<date-time>/ (and figures/ and
-# tables/ copied there if an R/07 script is selected), the selected commands are run, and only their outputs
+# tables/ copied there if an R/06 script is selected), the selected commands are run, and only their outputs
 # are compared.
 # A file counts as "same except timing" if it differs only in lines with running times ("elapsed ...",
 # "(... s)", "modification time", "job times"). PDF and EPS figures are not compared (they carry a creation date); the
@@ -55,15 +55,14 @@ output/01_two_weight_exact.txt|1||R/01_two_weight_exact.R
 output/02d_levels_map_a001.txt|7||R/02d_levels_map.R 0.01
 output/02d_levels_map_a0001.txt|7||R/02d_levels_map.R 0.001
 output/02b_finite_exact.txt|6||R/02b_finite_exact.R
-output/08c_rigor_twosided.txt|2||R/08c_rigor_twosided.R
+output/07c_rigor_twosided.txt|2||R/07c_rigor_twosided.R
 output/02c_more_weights.txt|1||R/02c_more_weights.R
-output/08b_rigor_sup.txt|1||R/08b_rigor_sup.R
-output/06_theory_checks.txt|1||R/06_theory_checks.R
-output/08d_rigor_fixed_c.txt|1||R/08d_rigor_fixed_c.R
+output/07b_rigor_sup.txt|1||R/07b_rigor_sup.R
+output/05_theory_checks.txt|1||R/05_theory_checks.R
+output/07d_rigor_fixed_c.txt|1||R/07d_rigor_fixed_c.R
 output/02a_limit_two_weight.txt|1||R/02a_limit_two_weight.R
-output/05_table2_tau_limit.txt|1||R/05_table2_tau_limit.R
-output/08a_rigor_ratio1e4.txt|1||R/08a_rigor_ratio1e4.R
-output/08e_rigor_moderate.txt|1||R/08e_rigor_moderate.R
+output/07a_rigor_ratio1e4.txt|1||R/07a_rigor_ratio1e4.R
+output/07e_rigor_moderate.txt|1||R/07e_rigor_moderate.R
 EOF
 }
 # stage 2: scripts with 4 worker processes of their own (their argument; package parallel of base R), run one
@@ -82,11 +81,11 @@ output/arb_analytic_check.txt|1||py/arb_analytic_check.py
 output/arb_lower_limit.txt|1||py/arb_lower_limit.py
 EOF
 }
-# stage 3: figures and tables (read output/, including output/06_theory_checks.txt; every number checked in the logs)
+# stage 3: figures and tables (read output/, including output/05_theory_checks.txt; every number checked in the logs)
 stage3() { cat <<'EOF'
-figures/logs/07a_stat_fig_limit_log.txt|1||R/07a_stat_fig_limit.R
-figures/logs/07b_stat_fig_maps_log.txt|1||R/07b_stat_fig_maps.R
-tables/logs/07c_stat_tables_log.txt|1||R/07c_stat_tables.R
+figures/logs/06a_stat_fig_limit_log.txt|1||R/06a_stat_fig_limit.R
+figures/logs/06b_stat_fig_maps_log.txt|1||R/06b_stat_fig_maps.R
+tables/logs/06c_stat_tables_log.txt|1||R/06c_stat_tables.R
 EOF
 }
 
@@ -95,7 +94,6 @@ needs_data() {   # $1 script; prints the data files it needs
   case "$1" in
     R/03_realistic_example.R) echo "data/fay1997_table2.csv data/standard_populations.csv data/wb_population_2020.csv data/gho_lifetable_2019.csv data/kwt_population_2022.csv" ;;
     R/03b_higher_levels.R)    echo "data/fay1997_table2.csv data/standard_populations.csv data/wb_population_2020.csv data/gho_lifetable_2019.csv data/kwt_population_2022.csv" ;;
-    R/05_table2_tau_limit.R)  echo "data/fay1997_table2.csv" ;;
   esac
 }
 missing_data() {
@@ -208,7 +206,7 @@ case "$MODE" in
     echo "stage 2 (scripts with worker processes of their own, and the Python scripts; one at a time):"; stage2 | list_stage
     echo "stage 3 (figures and tables; read output/; $MAXJOBS at a time):"; stage3 | list_stage ;;
   --only)
-    if [ -z "$ONLY" ]; then echo "usage: sh run_all.sh --only <prefix>[,<prefix>...]   (for example --only 08)" >&2; exit 1; fi
+    if [ -z "$ONLY" ]; then echo "usage: sh run_all.sh --only <prefix>[,<prefix>...]   (for example --only 07)" >&2; exit 1; fi
     if [ -d "$BACKUP" ]; then echo "$BACKUP exists" >&2; exit 1; fi
     mkdir -p "$BACKUP"
     set -f; { stage1 | select_only; stage2 | select_only; } > "$BACKUP/.only1"; stage3 | select_only > "$BACKUP/.only2"; set +f

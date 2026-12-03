@@ -1,5 +1,5 @@
 # Common functions for the Fay-Feuer gamma interval of a weighted sum of Poisson counts,
-# y = sum_k w_k x_k (x_k ~ Poisson(theta_k)), read by R/06_theory_checks.R with  source("R/A0_core.R").
+# y = sum_k w_k x_k (x_k ~ Poisson(theta_k)), read by R/05_theory_checks.R with  source("R/A0_core.R").
 # Base R only; defines functions only.
 #
 # Data layout: cells are grouped by distinct weight.  w : distinct weights, x : counts per distinct weight

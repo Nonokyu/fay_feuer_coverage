@@ -158,7 +158,7 @@ for (ln in 32:39) {
   add(block = "A", kind = "cand", method = "02b", alpha = 0.05, r = r, c = cc, t1 = cc / r, t_print = th, h = 0.0005 + 1e-9,
       rec = 1 - cov, tol = 0.5e-5 + 1e-12, rec_txt = sprintf("cov %.5f", cov), below = cov < 0.975, src = sprintf("02b l.%d", ln))
 }
-# B: two-weight table, panel B (02b section 5, rows used by R/07c)
+# B: two-weight table, panel B (02b section 5, rows used by R/06c)
 TH_B <- sort(unique(c(seq(2.5, 4, by = 0.001), seq(0.05, 60, by = 0.05))))
 for (ln in c(89, 90, 91, 92, 95)) {
   s <- rl(F02B, ln, "^r = [0-9.e-]+\\s+c = [0-9]+\\s+theta1 = [0-9.e+]+\\s+: two-sided ")

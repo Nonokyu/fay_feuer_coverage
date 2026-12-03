@@ -6,10 +6,10 @@
 # Between breakpoints the error equals P(N <= K) and decreases in theta2; it is drawn piecewise (no vertical
 # segments at the jumps); circles mark the peaks (right limits, approached but not attained), K = 0..6.
 # Black only. Checks against output/02a_limit_two_weight.txt.
-# Run from the repository root:  Rscript R/07a_stat_fig_limit.R > figures/logs/07a_stat_fig_limit_log.txt 2>&1
+# Run from the repository root:  Rscript R/06a_stat_fig_limit.R > figures/logs/06a_stat_fig_limit_log.txt 2>&1
 # Output: figures/Nonomiya_Fig1.pdf and .eps. Base R only; about 1 s.
 
-source("R/07_stat_helpers.R")
+source("R/06_stat_helpers.R")
 alpha <- 0.05; a2 <- alpha / 2; z <- z_of(alpha); TH_MAX <- 40
 n <- 0:200; g <- n + 1 + z * sqrt(n + 1); g <- g[g < TH_MAX]
 pieces_x <- list(c(0, g[1]), NA); pieces_y <- list(c(0, 0), NA)

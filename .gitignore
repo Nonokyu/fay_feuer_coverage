@@ -8,7 +8,7 @@
 output_backup_*/
 run_all_diff_*.txt
 
-# Data files that are not distributed (see data/README.md); place them locally to run R/03, R/03b and R/05
+# Data files that are not distributed (see data/README.md); place them locally to run R/03 and R/03b
 data/gho_lifetable_2019.csv
 data/kwt_population_2022.csv
 data/fay1997_table2.csv

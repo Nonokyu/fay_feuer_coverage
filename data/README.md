@@ -1,13 +1,13 @@
 # Data
 
-Public aggregated data read by `R/03_realistic_example.R`, `R/03b_higher_levels.R` and `R/05_table2_tau_limit.R`.
+Public aggregated data read by `R/03_realistic_example.R` and `R/03b_higher_levels.R`.
 No individual-level data are used. All files were obtained on 2026-12-01.
 
 Two files are distributed here: `standard_populations.csv` and `wb_population_2020.csv`. Three files are not
 distributed, because the terms of redistribution of their sources were not confirmed: `gho_lifetable_2019.csv`,
 `kwt_population_2022.csv` and `fay1997_table2.csv`. The section "Files not distributed" describes how to obtain
-them and how to format them. `R/03`, `R/03b` and `R/05` check for them at the start and stop with a message if one is
-missing; the recorded outputs of these scripts are in `output/`, and `run_all.sh` skips the three scripts
+them and how to format them. `R/03` and `R/03b` check for them at the start and stop with a message if one is
+missing; the recorded outputs of these scripts are in `output/`, and `run_all.sh` skips the two scripts
 (and keeps their recorded outputs) when a file is missing.
 
 The distributed files are not covered by the license of the code in this repository (`LICENSE`). Their use is

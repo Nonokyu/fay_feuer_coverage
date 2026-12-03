@@ -23,10 +23,10 @@
 # All decimal parameters are entered as quotients of integers. Printed bounds are rounded outwards.
 # Assumption: (A1) (exp and log from basic operations, Lemma E3 of notes/error_bounds_R.tex). Known results: K4 (Section S1.1) (monotonicity of the gamma
 # law in the shape), Lemmas E1, E2, E3 of notes/error_bounds_R.tex.
-# Run from the repository root:  Rscript R/08e_rigor_moderate.R > output/08e_rigor_moderate.txt 2>&1
+# Run from the repository root:  Rscript R/07e_rigor_moderate.R > output/07e_rigor_moderate.txt 2>&1
 # Base R only. About 10 seconds.
 
-source("R/08_rigor_lib.R")
+source("R/07_rigor_lib.R")
 t_start <- Sys.time()
 cat(sprintf("assumptions: u = 2^-53; exp, log from basic operations (relative error <= 2^-47, used as eps_f = %g)\n", rig_eps_f))
 

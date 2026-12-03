@@ -18,14 +18,14 @@
 # theta > 1 + z is T(z) (approached, not attained). Every other one-sided limit up to Theta (and the left limit
 # at the first breakpoint beyond Theta) must be < T_lo, a lower bound of T(z); for theta >= Theta the bound of
 # Lemma S1.7 with the Berry-Esseen constant C = 0.7975 of van Beek (1972) in place of the bound of K2 (Section S1.1), evaluated with the error-bounded Phi, must be < T_lo.
-# Probabilities: R/08_rigor_lib.R (no ppois/pnorm in the bounds; ppois appears only in lines marked "check").
+# Probabilities: R/07_rigor_lib.R (no ppois/pnorm in the bounds; ppois appears only in lines marked "check").
 # Remaining assumptions: (A1) (exp and log from basic operations, Lemma E3 of notes/error_bounds_R.tex; eps_f = 1e-12 >= their proved
 # error 2^-47); the Berry-Esseen bound C rho/(sigma^3 sqrt(n)) with C = 0.7975 (van Beek 1972; a larger bound than that of K2 (Section S1.1)), entered as 7975/10000. alpha is entered as a quotient of integers.
 # Printed bounds and enclosures are rounded outwards (rig_fdn, rig_fup).
-# Run from the repository root:  Rscript R/08c_rigor_twosided.R > output/08c_rigor_twosided.txt 2>&1
+# Run from the repository root:  Rscript R/07c_rigor_twosided.R > output/07c_rigor_twosided.txt 2>&1
 # Base R only. About 2 minutes (most of it at alpha = 0.05).
 
-source("R/08_rigor_lib.R")
+source("R/07_rigor_lib.R")
 t_start <- Sys.time()
 cat(sprintf("assumptions: u = 2^-53; exp, log from basic operations (relative error <= 2^-47, used as eps_f = %g); Berry-Esseen constant C = 0.7975\n", rig_eps_f))
 C_iv <- iv_q(7975, 10000)

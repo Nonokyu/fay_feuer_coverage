@@ -1,6 +1,6 @@
 % Error bounds of the independent base-R implementation of the computer-assisted proofs.
 % notes/error_bounds_R.tex of the public repository.
-% It documents the scripts R/08_rigor_lib.R and R/08a-R/08e, the independent base-R check of the computer-assisted
+% It documents the scripts R/07_rigor_lib.R and R/07a-R/07e, the independent base-R check of the computer-assisted
 % proofs cited in Section S2.1 of the Supporting Information. Compile with pdflatex.
 \documentclass[11pt]{article}
 \usepackage[margin=2.5cm]{geometry}
@@ -16,13 +16,13 @@
 \date{}
 \begin{document}
 \maketitle
-\noindent The scripts \texttt{R/08a}--\texttt{R/08e} with \texttt{R/08\_rigor\_lib.R} repeat the finite computations of the
-computer-assisted proofs of the article (Proposition 2, Theorem 2, Theorems S1 and S2 and Proposition S2.1 of
+\noindent The scripts \texttt{R/07a}--\texttt{R/07e} with \texttt{R/07\_rigor\_lib.R} repeat the finite computations of the
+computer-assisted proofs of the article (Proposition 2, Theorem 3, Theorems S1 and S2 and Proposition S2.1 of
 the Supporting Information) in double precision, with explicit bounds on the rounding and truncation
 errors, and without the distribution functions or the mathematical library of R. The Supporting Information
 proves these results with ball arithmetic (Arb) and cites the base-R computation as an independent check;
 this note gives the assumption and the lemmas on which the base-R bounds rest. K1--K6 refer to the tools of
-Appendix S1 of the Supporting Information. The Theorem 2 computation of \texttt{R/08b} covers
+Appendix S1 of the Supporting Information. The Theorem 3 computation of \texttt{R/07b} covers
 $2\le K\le66{,}504$, a range that contains the one used in the Supporting Information.
 
 \section{Arithmetic and error bounds}\label{sec:B1}
@@ -42,7 +42,7 @@ are excluded or bounded as described after Lemma~\ref{lem:R1}.
 \end{description}
 The distribution and quantile functions of R, its \texttt{exp}, \texttt{log}, \texttt{log1p}, power
 function and constant \texttt{pi} enter no step of the proofs; they appear only in output lines marked as
-checks and in candidate values verified afterwards (starting values of $K$ in Theorem~2 and of $A$ in
+checks and in candidate values verified afterwards (starting values of $K$ in Theorem~3 and of $A$ in
 Theorem S2, and a candidate $z_0$ for $z=\Phi^{-1}(p)$ from \texttt{qnorm}). The exponential, the
 logarithm and $\log(1+d)$ are computed from the operations of (A1) (Lemma~\ref{lem:R4}), and the error
 analysis uses the bound $\varepsilon_f=10^{-12}$ for their relative errors. Decimal parameters ($\alpha$,
@@ -115,7 +115,7 @@ argument at least 300.
 
 \begin{lemma}[Elementary functions from the basic operations]\label{lem:R4}
 Under (A1), the functions \texttt{rig\_exp}, \texttt{rig\_log} and \texttt{rig\_log1p} of
-\texttt{R/08\_rigor\_lib.R} use only the operations of (A1), comparisons, \texttt{floor} and
+\texttt{R/07\_rigor\_lib.R} use only the operations of (A1), comparisons, \texttt{floor} and
 multiplication by powers of two, and return $e^x(1+\eta)$, $(\log x)(1+\eta)$ and $\log(1+d)\,(1+\eta)$
 with $|\eta|\le35u$, $38u$ and $41u$, respectively, for doubles $x\in(-700,700)$, $x\ge2^{-1022}$, and
 $d>-1$ with $d=0$ or $|d|\ge2^{-1000}$. In particular $|\eta|\le2^{-47}$. Outside these domains the

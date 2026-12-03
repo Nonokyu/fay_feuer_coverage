@@ -9,14 +9,14 @@
 #         the right side is bounded above by 1 - (lower bound of P(a_{i+1}, x)), x a lower bound of a_i + t sqrt(a_i).
 #   (iii) a >= A: Lemma S1.2(a) with the Berry-Esseen constant C = 0.7975 of van Beek (1972) in place of the bound of K2 (Section S1.1): R(a) <= 1 - Phi(t) + C sqrt(15)/sqrt(a); 1 - Phi(t) from
 #         the error-bounded Phi (and, as an alternative, Mills' inequality K6 (Section S1.1)).
-# Probabilities: R/08_rigor_lib.R (no pgamma/pnorm in the bounds; pgamma appears only in lines marked "check").
+# Probabilities: R/07_rigor_lib.R (no pgamma/pnorm in the bounds; pgamma appears only in lines marked "check").
 # Remaining assumptions: (A1) (exp and log from basic operations, Lemma E3 of notes/error_bounds_R.tex; eps_f = 1e-12 >= their proved
 # error 2^-47); the Berry-Esseen bound C rho/(sigma^3 sqrt(n)) with C = 0.7975 (van Beek 1972; a larger bound than that of K2 (Section S1.1)) (entered as 7975/10000); K4 (Section S1.1), K5 (Section S1.1). alpha is entered as a quotient of
 # integers. Printed bounds and enclosures are rounded outwards (rig_fdn, rig_fup).
-# Run from the repository root:  Rscript R/08d_rigor_fixed_c.R > output/08d_rigor_fixed_c.txt 2>&1
+# Run from the repository root:  Rscript R/07d_rigor_fixed_c.R > output/07d_rigor_fixed_c.txt 2>&1
 # Base R only. About 10 seconds.
 
-source("R/08_rigor_lib.R")
+source("R/07_rigor_lib.R")
 t_start <- Sys.time()
 cat(sprintf("assumptions: u = 2^-53; exp, log from basic operations (relative error <= 2^-47, used as eps_f = %g); Berry-Esseen constant C = 0.7975\n", rig_eps_f))
 C_iv <- iv_q(7975, 10000)

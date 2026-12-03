@@ -1,7 +1,7 @@
-"""Theorem 2 of the article (sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10]) with Arb ball arithmetic.
+"""Theorem 3 of the article (sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10]) with Arb ball arithmetic.
 
 Same claim and the same reduction as the base-R check of the repository (SI, proof of
-Theorem 2):
+Theorem 3):
   D_K(z) := pi_K(z) - e^{-(1+z)} < 0 for every K >= 1 and every z in [z(0.10), z(1e-4)], where
   pi_K(z) = P{Poisson(g(K)) <= K} = Q(K + 1, g(K)), g(K) = K + 1 + z sqrt(K + 1).
   z range: [z_start, z_end] with z_start < z(0.10) and z_end > z(1e-4), certified with erfc.
@@ -58,7 +58,7 @@ VARIANTS = {
 def main():
     variant = sys.argv[1] if len(sys.argv) > 1 else "ks2012"
     c1, c2, vdesc = VARIANTS[variant]
-    header("Theorem 2: sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10] (Arb); Berry-Esseen variant %s: %s"
+    header("Theorem 3: sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10] (Arb); Berry-Esseen variant %s: %s"
            % (variant, vdesc), PREC_SCALAR)
     T = Timer()
     zA = z_enclose(1, 10)

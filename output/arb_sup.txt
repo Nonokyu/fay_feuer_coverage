@@ -1,4 +1,4 @@
-Theorem 2: sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10] (Arb); Berry-Esseen variant ks2012: B = 0.33477 (rho + 0.429) (Korolev & Shevtsova 2012, Theorem 1, i.i.d.)
+Theorem 3: sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10] (Arb); Berry-Esseen variant ks2012: B = 0.33477 (rho + 0.429) (Korolev & Shevtsova 2012, Theorem 1, i.i.d.)
 python-flint 0.9.0, FLINT 3.6.0, Python 3.11.12 (CPython), arm64; working precision 192 bits (more where stated)
 z(0.10) in [1.644853626951472, 1.644853626951473], z(1e-4) in [3.890591886413093, 3.890591886413094]; verified range [z_start, z_end] = [1.644853626951472, 3.890591886413094]
 
@@ -42,5 +42,5 @@ grid points: 28 (the last at z_end); every point z_i covers [z_i, z_i + h_i] wit
 largest upper bound of max_{2<=K<=K_c} D_K(z_i)/e^{-(1+z_i)}: -0.02758 (z = 1.64485, K = 2); smallest |M_i| >= 1.958e-03
    check: Q(K + 1, g(K)) and the ratio series in Arb overlap at z_start for K = 2, 3, 10, 100, 1000, 10000, K_c: True
 
-elapsed 20.4 s
+elapsed 20.7 s
 PASS

@@ -1,16 +1,16 @@
 # Numerical values for the statements of the paper (Fay-Feuer interval only), computed in floating point with
 # the distribution functions of R: Theorems 1-3 and Proposition 3 (peaks of the joint limit, alpha_0, alpha_1,
 # alpha_2, the two-sided infimum of Table 1, the Garwood limit and k_as), with floating-point versions of the
-# finite computations of Proposition S2.1 (ratio 1e4:1 configuration), Theorem 2, Theorem S1 and
+# finite computations of Proposition S2.1 (ratio 1e4:1 configuration), Theorem 3, Theorem S1 and
 # Proposition S3.2 (hence Theorem S2). Result and table numbers appear only in comments.
 # These values are not part of the proofs. The computer-assisted proofs are the ball-arithmetic computations
-# of py/arb_*.py (Supporting Information, Appendix S2); R/08a-R/08e are an independent check of them in base R
+# of py/arb_*.py (Supporting Information, Appendix S2); R/07a-R/07e are an independent check of them in base R
 # with its own error analysis (notes/error_bounds_R.tex).
 # The Berry-Esseen bounds are those of the SI: 0.33477 (beta3 + 0.429)/sqrt(n) (Korolev and Shevtsova 2012,
 # Theorem 1), with beta3 = 12/e - 2 for exponential summands, beta3 <= sqrt(15) for gamma summands and
 # beta3 <= sqrt(5) for Poisson summands.
 # No random numbers are used. Each section prints the values quoted in the paper (section labels == T1a. etc.).
-# Run from the repository root:  Rscript R/06_theory_checks.R > output/06_theory_checks.txt 2>&1
+# Run from the repository root:  Rscript R/05_theory_checks.R > output/05_theory_checks.txt 2>&1
 # Base R only. A few seconds.
 
 source("R/A0_core.R")            # z_of, k_as, k_0, q_gamma_mv, garwood_upper

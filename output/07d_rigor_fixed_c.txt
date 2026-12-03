@@ -19,6 +19,6 @@ RESULT alpha = 0.01: verified (0.3 s)
 (iii) 1 - Phi(t) <= 2.107015e-11 (Mills: 2.088267e-11); for a >= A, A <= 3.85420e+07: 1 - Phi(t) + C sqrt(15)/sqrt(a) <= 0.0004976 < alpha/2 (with Mills, candidate A = 3.85420e+07)
 (ii)  5240 brackets on [a_1, a_end], a_end >= 3.8553e+07; smallest relative gap (alpha/2 - upper bound)/(alpha/2) >= 4.3480e-04; series terms <= 253952
       check: the same brackets with pgamma give the smallest gap 4.3487e-04; largest (bound - pgamma)/(alpha/2) = 8.59e-06
-RESULT alpha = 0.001: verified (17.2 s)
+RESULT alpha = 0.001: verified (16.5 s)
 
-elapsed 17.7 s
+elapsed 17.0 s

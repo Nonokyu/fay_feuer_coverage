@@ -1,6 +1,6 @@
 # Error bounds for `rig_exp`, `rig_log` and `rig_log1p`
 
-This note proves the error bounds of the exponential, the logarithm and $\log(1+d)$ used in the independent base-R check of the computer-assisted proofs. The functions are in `R/08_rigor_lib.R`. The note is the complete version of the condensed proof of Lemma E3 in notes/error_bounds_R.tex. Every constant in that proof is derived here, with the intermediate arithmetic shown, so that each one can be checked by hand or with a few lines of R.
+This note proves the error bounds of the exponential, the logarithm and $\log(1+d)$ used in the independent base-R check of the computer-assisted proofs. The functions are in `R/07_rigor_lib.R`. The note is the complete version of the condensed proof of Lemma E3 in notes/error_bounds_R.tex. Every constant in that proof is derived here, with the intermediate arithmetic shown, so that each one can be checked by hand or with a few lines of R.
 
 The bounds are quoted as multiples of $u = 2^{-53}$. In the notation below, $\mathrm{fl}(\cdot)$ is the computed result of one floating-point operation.
 
@@ -34,7 +34,7 @@ This is how parts (b) and (c) are combined below.
 
 ## 1. Statement (Lemma E3 of notes/error_bounds_R.tex)
 
-Assume (A1). The functions `rig_exp`, `rig_log` and `rig_log1p` of `R/08_rigor_lib.R` use only the following:
+Assume (A1). The functions `rig_exp`, `rig_log` and `rig_log1p` of `R/07_rigor_lib.R` use only the following:
 
 - the operations of (A1);
 - comparisons, including `findInterval` against a table of powers of two;
@@ -519,7 +519,7 @@ Their absolute contributions are bounded in §3.2 (iii) and §3.5 (v). Every oth
 
 The following comparisons support the implementation but are not used in the proof.
 
-- `rig_selftest_elementary()` in `R/08_rigor_lib.R` is called by `R/08a_rigor_ratio1e4.R`. It compares `rig_exp`, `rig_log1p` and `rig_log` with R's `exp`, `log1p` and `log` at 60,000 points each: uniform and small arguments, and the branch points $-1/4$ and $3/8$ of `rig_log1p`. The maximum relative differences, printed in `output/08a_rigor_ratio1e4.txt` (line 2), are $8.9\times10^{-16}$, $7.8\times10^{-16}$ and $6.7\times10^{-16}$, i.e. about $8.0u$, $7.0u$ and $6.0u$. These differences include the error of R's own functions.
+- `rig_selftest_elementary()` in `R/07_rigor_lib.R` is called by `R/07a_rigor_ratio1e4.R`. It compares `rig_exp`, `rig_log1p` and `rig_log` with R's `exp`, `log1p` and `log` at 60,000 points each: uniform and small arguments, and the branch points $-1/4$ and $3/8$ of `rig_log1p`. The maximum relative differences, printed in `output/07a_rigor_ratio1e4.txt` (line 2), are $8.9\times10^{-16}$, $7.8\times10^{-16}$ and $6.7\times10^{-16}$, i.e. about $8.0u$, $7.0u$ and $6.0u$. These differences include the error of R's own functions.
 - A comparison with an 80-digit decimal reference, at about 70,000 arguments per function, found maximum relative errors of $6.53u$ (exp), $5.55u$ (log) and $6.72u$ (log1p). The arguments included the extremes of the domains, arguments near the branch points and near $1$, and powers of two. These are within the proved $35u$, $38u$ and $41u$. The scripts for this comparison are not distributed with the repository.
 - Evaluated with the current code, the constant $\hat\pi$ equals R's `pi`, and $\iota$ equals R's `1/log(2)`.
 - The exactness of $r_1$ and $B$ (remark in §3.5 (ii)) was confirmed at $3\times10^5$ arguments: $r_1+k\ell_1=x$ and $x-r_1=k\ell_1$ hold exactly, $B\,2^{80}$ is an integer, and $\max|k|=1010$.

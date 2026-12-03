@@ -1,5 +1,5 @@
 # Error-bounded evaluation of the probabilities used by the computer-assisted proofs, the independent base-R check of Supporting Information, Section S2.1 (error analysis: notes/error_bounds_R.tex).
-# Read by R/08a_rigor_ratio1e4.R, R/08b_rigor_sup.R, R/08c_rigor_twosided.R, R/08d_rigor_fixed_c.R and R/08e_rigor_moderate.R; not run alone.
+# Read by R/07a_rigor_ratio1e4.R, R/07b_rigor_sup.R, R/07c_rigor_twosided.R, R/07d_rigor_fixed_c.R and R/07e_rigor_moderate.R; not run alone.
 #
 # Every function returns a LOWER or an UPPER bound (or an enclosure [lo, hi]) of the exact mathematical value
 # at the given double-precision arguments. The R distribution functions (ppois, dpois, pgamma, qgamma, pnorm,

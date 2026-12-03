@@ -14,10 +14,10 @@
 #   alpha = 0.001: output/02d_levels_map_a0001.txt lines 9-19, 33-43, 44
 # No tints: white cells, the value printed in each cell, values above 1 in bold inside a thick frame.
 # Checks: the Supporting Information (tables and the statements on the regions).
-# Run from the repository root:  Rscript R/07b_stat_fig_maps.R > figures/logs/07b_stat_fig_maps_log.txt 2>&1
+# Run from the repository root:  Rscript R/06b_stat_fig_maps.R > figures/logs/06b_stat_fig_maps_log.txt 2>&1
 # Output: figures/Nonomiya_Fig2.pdf and .eps. Base R only; about 1 s.
 
-source("R/07_stat_helpers.R")
+source("R/06_stat_helpers.R")
 R_ALL <- c(1e-6, 1e-4, 1e-3, 0.01, 0.03, 0.05, 0.067, 0.1, 0.2, 0.3)
 C_ALL <- c(0.1, 0.3, 1, 3, 10, 30, 100, 1000)
 rlab_of <- function(s) as.numeric(sub("^r=(\\S+).*$", "\\1", s))

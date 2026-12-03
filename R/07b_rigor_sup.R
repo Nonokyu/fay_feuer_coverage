@@ -1,4 +1,4 @@
-# Error-bounded verification of sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10] (Theorem 2;
+# Error-bounded verification of sup F_U = e^{-(1+z)} for alpha in [1e-4, 0.10] (Theorem 3;
 # Supporting Information, Section S2.2).
 #
 # Claim: D_K(z) := pi_K(z) - e^{-(1+z)} < 0 for every K >= 1 and every z in [z(0.10), z(1e-4)], where
@@ -7,19 +7,19 @@
 #   K = 1      analytic (Section S2.2): D_1 < 0 <=> q(z) = log(3 + sqrt(2) z) - 1 - (sqrt(2) - 1) z < 0;
 #              q is concave, so q(z_start) < 0 and q'(z_start) < 0 suffice (two interval evaluations).
 #   K >= K_c   Berry-Esseen bound C rho/sqrt(n), C = 0.7975 (van Beek 1972): pi_K <= 1 - Phi(z) + C rho/sqrt(K + 1), rho = 12/e - 2, and
-#              f(z) = e^{-(1+z)} - (1 - Phi(z)) is smallest at an end of the z range (analytic part of the proof of Theorem 2, Section S1.4);
+#              f(z) = e^{-(1+z)} - (1 - Phi(z)) is smallest at an end of the z range (analytic part of the proof of Theorem 3, Section S1.5);
 #              f at the ends from the error-bounded Phi (no pnorm), and also from Mills' inequality (K6 (Section S1.1)).
 #   2 <= K < K_c   finite computation: at grid points z_i, an upper bound M_i of max_K D_K(z_i) < 0, and
 #              dD_K/dz <= e^{-(1+z)} covers [z_i, z_i + h_i], h_i = |M_i|/(2 E_i), E_i >= e^{-(1+z_i)}.
 # The ends of the z range are enclosures of Phi^{-1}(0.95) and Phi^{-1}(1 - 5e-5) (rig_z_enclose); the grid
 # starts below the lower enclosure and ends above the upper one, so it covers the true range.
-# Probabilities: R/08_rigor_lib.R (no ppois/pnorm in the bounds; ppois appears only in lines marked "check").
+# Probabilities: R/07_rigor_lib.R (no ppois/pnorm in the bounds; ppois appears only in lines marked "check").
 # Remaining assumptions: (A1) (exp and log from basic operations, Lemma E3 of notes/error_bounds_R.tex; eps_f = 1e-12 >= their proved
 # error 2^-47); the Berry-Esseen bound C rho/(sigma^3 sqrt(n)) with C = 0.7975 (van Beek 1972; a larger bound than that of K2 (Section S1.1), so the finite ranges here contain those of the SI), entered as 7975/10000. Printed bounds are rounded outwards.
-# Run from the repository root:  Rscript R/08b_rigor_sup.R > output/08b_rigor_sup.txt 2>&1
+# Run from the repository root:  Rscript R/07b_rigor_sup.R > output/07b_rigor_sup.txt 2>&1
 # Base R only. About 35 seconds.
 
-source("R/08_rigor_lib.R")
+source("R/07_rigor_lib.R")
 t_start <- Sys.time()
 cat(sprintf("assumptions: u = 2^-53; exp, log from basic operations (relative error <= 2^-47, used as eps_f = %g); Berry-Esseen constant C = 0.7975\n", rig_eps_f))
 zA <- rig_z_enclose(1, 10); zB <- rig_z_enclose(1, 10000)

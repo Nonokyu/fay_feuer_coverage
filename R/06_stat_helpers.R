@@ -1,6 +1,6 @@
-# Helpers for the figures and tables of the article: R/07a-R/07c.
+# Helpers for the figures and tables of the article: R/06a, R/06b and R/06c.
 # Self-contained. The
-# statistical functions are the definitions used by R/01-R/05 (Fay-Feuer limits in the chi-square form of
+# statistical functions are the definitions used by R/01-R/04 (Fay-Feuer limits in the chi-square form of
 # Fay and Feuer 1997, eq. (11); gamma quantile with given mean and variance; Garwood limits).
 # Reading of output/ and the checks of recorded values: read_out_line, check_value.
 # Base R only.
