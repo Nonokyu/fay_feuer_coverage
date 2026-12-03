@@ -6,6 +6,9 @@ R and Python scripts and data for the article
 
 Author: Yuta Nonomiya (ORCID [0000-0003-0511-0244](https://orcid.org/0000-0003-0511-0244)).
 
+Archived on Zenodo: [doi:10.5281/zenodo.24782846](https://doi.org/10.5281/zenodo.24782846) (version 0.1.0).
+Citation metadata are in `CITATION.cff`.
+
 The article concerns the gamma confidence interval of Fay and Feuer (1997, *Statistics in Medicine* 16:791–801)
 for a weighted sum of independent Poisson counts, such as a directly standardized rate. Its upper limit adds
 one event of the largest weight, and Fay and Feuer hypothesized that the interval is conservative. The article
