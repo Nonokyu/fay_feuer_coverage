@@ -217,7 +217,7 @@ def pois_ge(m, lam):
 
 def pois_le_series(K, lam, rel=1e-40):
     """CHECK ONLY (not used in the proofs): P{Poisson(lam) <= K} for lam > K from the ratio series
-    p(K) sum_j prod_{i<j} (K - i)/lam with the geometric remainder bound (as in the base-R check)."""
+    p(K) sum_j prod_{i<j} (K - i)/lam with the geometric remainder bound."""
     lam = arb(lam)
     t = arb(1)
     s = arb(1)

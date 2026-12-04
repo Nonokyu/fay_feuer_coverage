@@ -39,17 +39,6 @@ alpha = 0.33   z = 0.97411: max excess -3.009e-06 at K = 2000000; smallest K wit
 alpha = 0.35   z = 0.93459: max excess -7.706e-06 at K = 2000000; smallest K with excess > 0: none
 alpha = 0.4    z = 0.84162: max excess -1.926e-05 at K = 2000000; smallest K with excess > 0: none
 
-== T2. finite counterexample r = 1e-4, theta1 = 1e6, theta2 = 3.15, alpha = 0.05 ==
-N2 = 0: first n1 with U(n1, 0) >= mu = 103.15 is 1001709; we use t = 1600 (U < mu on n1 = 0..theta1 + t)
-   min margin mu - U over n1 = 0..theta1 + t: 0.010805 (at n1 = 1001600); second route min P(G <= mu) - 0.975 = 6.139e-04
-   U increasing in n1 on 0..theta1 + t: TRUE
-   P(N2 = 0) = exp(-3.15) = 0.042852; Cantelli P(N1 > theta1 + t) <= 0.280899; lower bound on the miss 0.030815 (> 0.025), coverage <= 0.969185
-   N2 = 1 at N1 = theta1: U - mu = 1.6473 (g(1) = 4.7718 > theta2)
-   truncated sum: N1 in [990975, 1009025], N2 <= 80: miss sum S = 0.0409751424; retained mass 0.999999999999648
-   tail bounds: P(N1 outside) <= 4.360e-18 (exponential tail bounds; floating point), P(N2 > 80) <= 3.852e-81; mass with |U - mu| < 1e-8 mu: 0.000e+00
-   enclosure of the miss: [0.0409751424, 0.0409751424]; one-sided coverage in [0.9590248576, 0.9590248576]
-   miss by N2: N2 = 0: 0.04097514, N2 >= 1: 0.000e+00
-
 == T3a. c-limit reduction: h_c(K) = K+1 + sqrt(K+1) psi((c+K+1)^2/(K+1)), u(K) = K+1 + sqrt(K+1) psi(K+1) ==
 max relative difference of the two formulas (16 points): 2.95e-13; u(K) formula vs qgamma at K = 0..5: 0.00e+00
 
@@ -106,4 +95,4 @@ alpha = 0.05  k = k_as: max_{K <= 1e6} peak/(alpha/2) = 0.999993 at K = 1000000;
 alpha = 0.01  k = k_as: max_{K <= 1e6} peak/(alpha/2) = 0.999973 at K = 1000000; (K+1)(peak - alpha/2) at K = 1e2, 1e4, 1e6: -0.10302 -0.13358 -0.13581
 alpha = 0.001 k = k_as: max_{K <= 1e6} peak/(alpha/2) = 0.999900 at K = 1000000; (K+1)(peak - alpha/2) at K = 1e2, 1e4, 1e6: -0.02766 -0.04860 -0.04980
 
-elapsed 3.2 s
+elapsed 1.8 s

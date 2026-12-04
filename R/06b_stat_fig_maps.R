@@ -12,7 +12,8 @@
 #                  c = 0.1 ... 1000; output/02d_levels_map_a010_005.txt lines 55-58 (r = 0.05, 0.067, 0.2), 69 (c-limit)
 #   alpha = 0.01:  output/02d_levels_map_a001.txt lines 9-19, 33-43, 44
 #   alpha = 0.001: output/02d_levels_map_a0001.txt lines 9-19, 33-43, 44
-# No tints: white cells, the value printed in each cell, values above 1 in bold inside a thick frame.
+# Black and white only, no tints: white cells, the value printed in each cell; values above 1 in bold, hatched
+# (45-degree black lines, 0.35 pt, white knockout behind the number) inside a thick frame.
 # Checks: the Supporting Information (tables and the statements on the regions).
 # Run from the repository root:  Rscript R/06b_stat_fig_maps.R > figures/logs/06b_stat_fig_maps_log.txt 2>&1
 # Output: figures/Nonomiya_Fig2.pdf and .eps. Base R only; about 1 s.
@@ -86,8 +87,12 @@ C_LAB <- c("0.1", "0.3", "1", "3", "10", "30", "100", "1000")
 draw_map <- function(m, title, xlab, ylab) {
   nr <- nrow(m); nc <- ncol(m)
   plot(NA, xlim = c(0.5, nc + 0.5), ylim = c(0.5, nr + 0.5), xaxs = "i", yaxs = "i", axes = FALSE, xlab = "", ylab = "")
-  abline(h = seq(0.5, nr + 0.5), v = seq(0.5, nc + 0.5), lwd = 0.3)
   over <- m > 1
+  for (i in seq_len(nr)) for (j in seq_len(nc)) if (over[i, j]) {
+    rect(j - 0.5, i - 0.5, j + 0.5, i + 0.5, density = 20, angle = 45, lwd = 0.35, border = NA, col = "black")
+    rect(j - 0.40, i - 0.21, j + 0.40, i + 0.21, col = "white", border = NA)
+  }
+  abline(h = seq(0.5, nr + 0.5), v = seq(0.5, nc + 0.5), lwd = 0.3)
   for (i in seq_len(nr)) for (j in seq_len(nc)) text(j, i, fmt_cell(m[i, j]), font = if (over[i, j]) 2 else 1, cex = 0.92)
   for (i in seq_len(nr)) for (j in seq_len(nc)) if (over[i, j]) {
     if (i == 1 || !over[i - 1, j]) segments(j - 0.5, i - 0.5, j + 0.5, i - 0.5, lwd = 2.2)
@@ -108,9 +113,11 @@ draw <- function() {
   for (k in 1:4) draw_map(M[[lv[k]]], bquote(bold(.(paste0("(", letters[k], ") ", nm[k], " interval, "))) * alpha == .(as.numeric(lv[k]))),
                           xlab = k >= 3, ylab = k %in% c(1, 3))
   par(mar = c(0, 4.0, 0, 0.6), cex = 1); plot.new()
+  rect(0.005, 0.25, 0.045, 0.85, density = 20, angle = 45, lwd = 0.35, border = NA, col = "black")
+  rect(0.007, 0.37, 0.043, 0.73, col = "white", border = NA)
   rect(0.005, 0.25, 0.045, 0.85, lwd = 2.2)
   text(0.025, 0.55, "1.23", font = 2, cex = 0.92)
-  text(0.06, 0.70, adj = 0, "Bold in a thick frame: ratio above 1 (one-sided coverage of the upper limit below nominal).")
+  text(0.06, 0.70, adj = 0, "Bold, hatched, in a thick frame: ratio above 1 (one-sided coverage of the upper limit below nominal).")
   text(0.06, 0.30, adj = 0, expression("Entry: ratio = " * max[theta[M]] * " (upper error)" / (alpha/2) * " over the search grid of " * theta[M] * ", direct summation of Poisson probabilities."))
 }
 stat_figure("Nonomiya_Fig2", 17, 18, draw)

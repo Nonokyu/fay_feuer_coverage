@@ -14,7 +14,7 @@
 #      (alpha = 0.05 rows r = 1e-6 ... 0.3 of R/02b: 02b l. 44-52 and 55-63; other rows and levels: R/02d).
 #   X  The moderate configuration example of Section 3 (Proposition 2) (r = 0.01, c = 3, alpha = 0.05: 0.02916) and an independently computed point
 #      (r = 0.01, theta1 = 300, theta2 = 3.44: 0.0289210428).
-#   S  81-cell map (SI Section S4.1): the 81 cells of R/02b (02b l. 44-52, 55-63).
+#   S  81-cell map (SI Section S3.1): the 81 cells of R/02b (02b l. 44-52, 55-63).
 # The recorded outputs print the maximizing theta2 to 2 decimals (3 in panel A), fewer than the search
 # step 0.0005. For each cell the script rebuilds the search grid of R/02b/R/02d (coarse grid and the +-0.03
 # refinement around every coarse point near the printed theta2), keeps the points that round to the printed

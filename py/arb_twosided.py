@@ -1,6 +1,6 @@
 """Theorem S1 (infimum of the limiting two-sided coverage, alpha = 0.05, 0.01, 0.001) with Arb.
 
-Same claim and the same reduction as the base-R check of the repository (SI, proof of Theorem S1, Steps 1-4):
+Claim and reduction (SI, proof of Theorem S1, Steps 1-4):
   sup_{theta > 0} {F_U(theta) + F_L(theta)} = T(z) := e^{-(1+z)} + P(Poisson(1+z) >= m*), approached as
   theta decreases to 1 + z; F_U(theta) = P_theta(N <= K(theta)), K(theta) = #{n : g(n) < theta} - 1,
   g(n) = n + 1 + z sqrt(n + 1); F_L(theta) = P_theta(N >= m(theta)), m(theta) = min{n : h(n) > theta},
@@ -15,11 +15,14 @@ Step 2: between consecutive breakpoints (doubles, compared exactly) (K_hi, m_lo)
   point), and the left limit at the first breakpoint beyond Theta.
 Step 3: the first peak (m(1+z) = m*, K = 0 on (1+z, b2), G decreasing via b2^{m*-1}/(m*-1)! < 1, and the
   bound v0 on (h_prev, 1+z] with m0 = m*).
-Step 4: every other one-sided limit, and the bound of Lemma S1.7 (Berry-Esseen through Lemma S1.2 (a):
-  Poisson(theta) as the sum of n = ceil(theta) i.i.d. Poisson(beta), beta in (1/2, 1], standardized third absolute
-  moment <= (3 + 1/beta)^{1/2} <= sqrt(5); term 2 B5/sqrt(Theta), B5 = 0.33477 (sqrt(5) + 0.429) for ks2012
-  (default, Korolev & Shevtsova 2012, Theorem 1) or 0.7975 sqrt(5) for vanbeek (comparison))
-  for theta >= Theta, is below T_lo, the lower end of the Arb enclosure of T(z) over z in [zl, zh].
+Step 4: every other one-sided limit with theta <= Theta, and the left limit at the first breakpoint beyond
+  Theta, is below T_lo, the lower end of the Arb enclosure of T(z) over z in [zl, zh].  For theta > g(K_1)
+  the analytic bound F_U + F_L <= alpha + B_E/sqrt(K_1 + 1) applies (F_U <= pi_K <= alpha/2 + B_E/sqrt(K + 1)
+  by Berry-Esseen for the standardized sum of K + 1 i.i.d. standard exponential variables, as in Theorem 3;
+  F_L <= alpha/2 by Garwood's guarantee and Lemma S1.7, l(n) > n - z sqrt(n)).  K_1 is the smallest K with
+  B_E/sqrt(K + 1) < T_lo - alpha (certified), B_E = 0.33477 (rho + 0.429), rho = 12/e - 2, for ks2012 (default,
+  Korolev & Shevtsova 2012, Theorem 1) or 0.7975 rho for vanbeek (comparison), and Theta is an integer
+  >= K_1 + 1 + zh sqrt(K_1 + 1) >= g(K_1) (certified).
 Probabilities: Arb enclosures of the regularized upper incomplete gamma Q (K1); Phi from erfc.
 The evaluation of the one-sided limits is split over worker processes (the maximum is order-independent).
 Run from the repository root:  .venv/bin/python py/arb_twosided.py > output/arb_twosided.txt
@@ -56,14 +59,41 @@ def eval_chunk(args):
     return best, bi
 
 
-def run_level(an, ad, Theta, pool):
+def theta_cut(an, ad, zl_f, zh_f):
+    """K_1 and Theta of Step 4: the smallest K_1 with B_E/sqrt(K_1 + 1) < T_lo - alpha, and the smallest integer
+    Theta >= K_1 + 1 + zh sqrt(K_1 + 1).  T_lo needs m*, found here from the exact breakpoints near 1 + z."""
+    ctx.prec = PREC_SCALAR
+    zl = arb_of(zl_f)
+    zh = arb_of(zh_f)
+    zball = arb_interval(zl_f, zh_f)
+    one_zh = 1 + zh
+    m1 = next(n for n in range(1, 1000) if (n - zl * arb(n).sqrt()) > one_zh)   # candidate m*; checked in run_level
+    T = (-(1 + zball)).exp() + pois_ge(m1, 1 + zball)
+    T_lo = arb(T.lower())
+    rho = 12 / arb.const_e() - 2
+    BE = be_coef(VARIANT, rho)
+    gap = T_lo - arb(fmpq(an, ad))
+    assert gap > 0
+    K1 = int(float(((BE / gap) ** 2).upper())) - 50                 # candidate only; verified below
+    K1 = max(K1, 1)
+    while not (BE / arb(K1 + 1).sqrt() < gap):
+        K1 += 1
+    assert not (BE / arb(K1).sqrt() < gap) or K1 == 1             # K_1 - 1 fails (minimality, information)
+    Theta = int(float((K1 + 1 + zh * arb(K1 + 1).sqrt()).upper())) + 1
+    assert arb(Theta) >= K1 + 1 + zh * arb(K1 + 1).sqrt()
+    return K1, Theta, BE, rho, gap, m1
+
+
+def run_level(an, ad, pool):
     t0 = Timer()
     ctx.prec = PREC_SCALAR
     zl_f, zh_f = z_enclose(an, ad)
     zl = arb_of(zl_f)
     zh = arb_of(zh_f)
     zball = arb_interval(zl_f, zh_f)
-    print("\n== alpha = %s, Theta = %d ==" % (fmpq(an, ad), Theta))
+    K1, Theta, BE, rho, gap0, m1_cut = theta_cut(an, ad, zl_f, zh_f)
+    ctx.prec = PREC_SCALAR
+    print("\n== alpha = %s: K_1 = %d, Theta = %d ==" % (fmpq(an, ad), K1, Theta))
     Nmax = int(math.ceil(Theta + 12 * math.sqrt(Theta) + 60))
     # breakpoints as doubles (certified directions)
     ctx.prec = 128
@@ -132,33 +162,12 @@ def run_level(an, ad, Theta, pool):
             break
         prec *= 2
     _, tw, Kw, mw = items[imax]
-    # Lemma S1.7 for theta >= Theta, evaluated over the enclosure of z
+    # Step 4, theta > g(K_1): B_E/sqrt(K_1 + 1) < T_lo - alpha
     ctx.prec = PREC_SCALAR
-    sT = arb(Theta).sqrt()
-
-    def large_theta_bound(Th, variant):
-        sT = arb(Th).sqrt()
-        B5 = be_coef(variant, arb(5).sqrt())
-        b0 = zball * zball / 2 - 1 + zball * (1 + zball) / sT
-        assert b0 > 0
-        x1 = -zball + b0 / sT                         # Phi(x1) = 1 - Phi(-x1)
-        x2 = zball - 1 / sT
-        return upper_tail_phi(-x1) + upper_tail_phi(x2) + 2 * B5 / sT
-    tb = large_theta_bound(Theta, VARIANT)
-    # information only: the smallest integer Theta' >= max(1 + z, 1) at which the bound is below T_lo
-    # (the bound decreases in Theta); the proof uses Theta as above
-    lo_T, hi_T = 5, Theta                              # 5 > 1 + z for the three levels
-    if (T_lo - large_theta_bound(hi_T, VARIANT)) > 0:
-        while hi_T - lo_T > 1:
-            mid = (lo_T + hi_T) // 2
-            if (T_lo - large_theta_bound(mid, VARIANT)) > 0:
-                hi_T = mid
-            else:
-                lo_T = mid
-        theta_min = hi_T
-    else:
-        theta_min = None
-    ok = (top_ok and dec < 1 and m0 == m1 and (T_lo - arb_of(Bmax)) > 0 and (T_lo - tb) > 0
+    tb = BE / arb(K1 + 1).sqrt()
+    gap = T_lo - arb(fmpq(an, ad))                    # with the certified m* of Step 3
+    ok_tail = (m1_cut == m1) and (gap - tb) > 0
+    ok = (top_ok and dec < 1 and m0 == m1 and (T_lo - arb_of(Bmax)) > 0 and ok_tail
           and (T_lo - v0) > 0)
     print("z in %s; m* = %d (the same for every z in the enclosure: %s); top piece (1 + z, b2), b2 >= %.6f: K = 0 and decreasing (b2^{m*-1}/(m*-1)! <= %s < 1): %s"
           % (fmt_iv(zball, 15), m1, ok_m, b2, fmt_up(dec, 4), top_ok and dec < 1))
@@ -167,9 +176,8 @@ def run_level(an, ad, Theta, pool):
     print("1 - T to seven decimals: %s" % fmt_iv(1 - T, 7))
     print("one-sided limits evaluated: %d (breakpoints <= Theta: %d g_lo, %d h_hi); largest upper bound %s at theta = %.4f (K = %d, m = %d); T_lo - largest >= %s"
           % (len(items), len(gB), len(hB), fmt_up(arb_of(Bmax), 7), tw, Kw, mw, fmt_dn(T_lo - arb_of(Bmax), 4, True)))
-    print("large-theta bound (Lemma S1.7, %s) for theta >= Theta: %s; T_lo - bound >= %s"
-          % (VARIANT, fmt_up(tb, 7), fmt_dn(T_lo - tb, 4, True)))
-    print("   information only: the smallest Theta for which this bound is below T_lo: %s" % theta_min)
+    print("theta > g(K_1): F_U + F_L <= alpha + B_E/sqrt(K_1 + 1); rho = 12/e - 2 in %s, B_E in %s; B_E/sqrt(K_1 + 1) <= %s < T_lo - alpha >= %s (margin >= %s; K_1 - 1 fails); Theta >= K_1 + 1 + zh sqrt(K_1 + 1) >= g(K_1)"
+          % (fmt_iv(rho, 8), fmt_iv(BE, 8), fmt_up(tb, 8), fmt_dn(gap, 8), fmt_dn(gap - tb, 4, True)))
     print("theta in (h_prev, 1 + z]: F_U + F_L <= P(Poisson(1 + zh) >= m0 = %d) <= %s (m0 = m*: %s)"
           % (m0, fmt_up(v0, 3, True), m0 == m1))
     print("RESULT alpha = %s: %s (precision of the limits %d bits; %.1f s)"
@@ -184,9 +192,9 @@ def main():
     T = Timer()
     oks = []
     with mp.Pool(NPROC) as pool:
-        oks.append(run_level(1, 100, 40369, pool))
-        oks.append(run_level(1, 1000, 80125, pool))
-        oks.append(run_level(5, 100, 484931, pool))
+        oks.append(run_level(5, 100, pool))
+        oks.append(run_level(1, 100, pool))
+        oks.append(run_level(1, 1000, pool))
     print("\nelapsed %.1f s" % T.s())
     print("PASS" if all(oks) else "FAIL")
 

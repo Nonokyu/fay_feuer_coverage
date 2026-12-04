@@ -1,6 +1,6 @@
 """Proposition 2 of the article (moderate two-weight counterexample) with Arb ball arithmetic.
 
-Same claim and the same reduction as the base-R check of the repository (SI, Appendix S2):
+Claim and reduction (SI, Appendix S2):
   Y = r N1 + N2, r = 1/100, theta1 = 300 (c = 3), N1 ~ Poisson(theta1), N2 ~ Poisson(theta2) independent.
   U = p-quantile of the gamma law with mean y + 1 and variance v + 1 (y = r n1 + n2, v = r^2 n1 + n2),
   p = 1 - alpha/2, mu = r theta1 + theta2.
@@ -15,8 +15,7 @@ difference from p must have a certified sign (else the precision is raised).
 P(U < mu) = S_in + P(miss, outside the window), with S_in = sum over the window's miss points of
 p(n1; theta1) p(n2; theta2) (an Arb ball, every point decided) and
 0 <= P(miss, outside) <= P(N1 <= 149) + P(N1 >= 501) + P(N2 >= 41).
-Differences from the base-R check: the Poisson probabilities and tails come from Arb (exp/lgamma and the
-regularized incomplete gamma) instead of Stirling bounds, series and a rounding-error analysis; the
+The Poisson probabilities and tails come from Arb (exp/lgamma and the regularized incomplete gamma); the
 monotonicity of p(n; lambda) in lambda is not needed because theta2 is exact.
 Run from the repository root:  .venv/bin/python py/arb_moderate.py > output/arb_moderate.txt
 """

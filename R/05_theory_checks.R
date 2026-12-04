@@ -1,11 +1,10 @@
 # Numerical values for the statements of the paper (Fay-Feuer interval only), computed in floating point with
 # the distribution functions of R: Theorems 1-3 and Proposition 3 (peaks of the joint limit, alpha_0, alpha_1,
 # alpha_2, the two-sided infimum of Table 1, the Garwood limit and k_as), with floating-point versions of the
-# finite computations of Proposition S2.1 (ratio 1e4:1 configuration), Theorem 3, Theorem S1 and
-# Proposition S3.2 (hence Theorem S2). Result and table numbers appear only in comments.
+# finite computations of Theorem 3, Theorem S1 and Proposition S1.10 (hence Theorem S2). Result and table
+# numbers appear only in comments.
 # These values are not part of the proofs. The computer-assisted proofs are the ball-arithmetic computations
-# of py/arb_*.py (Supporting Information, Appendix S2); R/07a-R/07e are an independent check of them in base R
-# with its own error analysis (notes/error_bounds_R.tex).
+# of py/arb_*.py (Supporting Information, Appendix S2).
 # The Berry-Esseen bounds are those of the SI: 0.33477 (beta3 + 0.429)/sqrt(n) (Korolev and Shevtsova 2012,
 # Theorem 1), with beta3 = 12/e - 2 for exponential summands, beta3 <= sqrt(15) for gamma summands and
 # beta3 <= sqrt(5) for Poisson summands.
@@ -85,43 +84,6 @@ for (al in c(0.20, 0.22, 0.25, 0.28, 0.30, 0.31, 0.315, 0.317, 0.3173, 0.318, 0.
   cat(sprintf("alpha = %-6g z = %.5f: max excess %+.3e at K = %d; smallest K with excess > 0: %s\n", al, zz1, max(ex),
               KK[which.max(ex)], if (length(pos)) as.character(KK[pos[1]]) else "none"))
 }
-
-# ======================================================================================================
-cat("\n== T2. finite counterexample r = 1e-4, theta1 = 1e6, theta2 = 3.15, alpha = 0.05 ==\n")
-r <- 1e-4; t1 <- 1e6; t2 <- 3.15; alpha <- 0.05; mu <- r * t1 + t2
-U_tw <- function(n1, n2) { y <- r * n1 + n2; v <- r^2 * n1 + n2; m <- y + 1; s2 <- v + 1
-  qgamma(1 - alpha / 2, shape = m^2 / s2, scale = s2 / m) }
-F_mu <- function(n1, n2) { y <- r * n1 + n2; v <- r^2 * n1 + n2; m <- y + 1; s2 <- v + 1
-  pgamma(mu, shape = m^2 / s2, scale = s2 / m) }
-n1w <- 0:(t1 + 3000); U0 <- U_tw(n1w, 0)
-first_bad <- n1w[which(U0 >= mu)[1]]
-tt <- 1600                       # margin: U(n1, 0) stays at least about 0.01 below mu on 0..theta1 + tt
-cat(sprintf("N2 = 0: first n1 with U(n1, 0) >= mu = %.2f is %d; we use t = %d (U < mu on n1 = 0..theta1 + t)\n", mu, first_bad, tt))
-sel <- n1w <= t1 + tt
-cat(sprintf("   min margin mu - U over n1 = 0..theta1 + t: %.6f (at n1 = %d); second route min P(G <= mu) - 0.975 = %.3e\n",
-            min(mu - U0[sel]), n1w[sel][which.min(mu - U0[sel])], min(F_mu(n1w[sel], 0) - 0.975)))
-cat(sprintf("   U increasing in n1 on 0..theta1 + t: %s\n", all(diff(U0[sel]) > 0)))
-cant <- t1 / (t1 + tt^2)
-lb <- exp(-t2) * (1 - cant)
-cat(sprintf("   P(N2 = 0) = exp(-3.15) = %.6f; Cantelli P(N1 > theta1 + t) <= %.6f; lower bound on the miss %.6f (> 0.025), coverage <= %.6f\n",
-            exp(-t2), cant, lb, 1 - lb))
-cat(sprintf("   N2 = 1 at N1 = theta1: U - mu = %.4f (g(1) = %.4f > theta2)\n", U_tw(t1, 1) - mu, g_k(1, z_of(alpha))))
-# enclosure of the exact value
-sd1 <- sqrt(t1); lo1 <- floor(t1 - 9 * sd1 - 25); hi1 <- ceiling(t1 + 9 * sd1 + 25); n2max <- 80
-n1 <- lo1:hi1; n2 <- 0:n2max
-UU <- outer(n1, n2, U_tw)
-pr <- outer(dpois(n1, t1), dpois(n2, t2))
-S <- sum(pr[UU < mu])
-x_lo <- t1 - lo1; x_hi <- hi1 - t1
-tail1 <- exp(-x_lo^2 / (2 * t1)) + exp(-(x_hi + 1)^2 / (2 * (t1 + (x_hi + 1) / 3)))
-tail2 <- exp(-t2) * (exp(1) * t2 / (n2max + 1))^(n2max + 1)
-band <- sum(pr[abs(UU - mu) < 1e-8 * mu])
-cat(sprintf("   truncated sum: N1 in [%d, %d], N2 <= %d: miss sum S = %.10f; retained mass %.15f\n", lo1, hi1, n2max, S, sum(pr)))
-cat(sprintf("   tail bounds: P(N1 outside) <= %.3e (exponential tail bounds; floating point), P(N2 > %d) <= %.3e; mass with |U - mu| < 1e-8 mu: %.3e\n",
-            tail1, n2max, tail2, band))
-cat(sprintf("   enclosure of the miss: [%.10f, %.10f]; one-sided coverage in [%.10f, %.10f]\n",
-            S - band, S + tail1 + tail2 + band, 1 - S - tail1 - tail2 - band, 1 - S + band))
-cat(sprintf("   miss by N2: N2 = 0: %.8f, N2 >= 1: %.3e\n", sum(pr[, 1][UU[, 1] < mu]), S - sum(pr[, 1][UU[, 1] < mu])))
 
 # ======================================================================================================
 cat("\n== T3a. c-limit reduction: h_c(K) = K+1 + sqrt(K+1) psi((c+K+1)^2/(K+1)), u(K) = K+1 + sqrt(K+1) psi(K+1) ==\n")

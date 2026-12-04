@@ -112,23 +112,3 @@ c        sup miss  argmax K  theta2 at sup  h_c(0)    h_c increasing in n  h_c(K
 10000    0.051816  0         2.9601         2.9601    TRUE                 TRUE
 1e+06    0.051821  0         2.9600         2.9600    TRUE                 TRUE
 h_c(n) decreasing in c for n = 0..50 on c = 10^(-3..6 by 0.05): TRUE 
-
-== 5. tau-limit (c -> infinity at fixed r c = tau^2), alpha = 0.05 ==
-tau^2    sup miss (grid)  theta2 at sup   (theta2 grid 0.5..60 by 0.005, 60..400 by 0.1, then optimize)
-0.0001   0.050261         2.9872
-0.001    0.047625         3.0323
-0.01     0.041365         3.1389
-0.03     0.036630         5.0260
-0.1      0.031199         8.2398
-0.3      0.028416         19.0700
-0.5      0.028106         24.0973
-1        0.027773         30.8518
-2        0.027371         43.3750
-5        0.026801         77.7967
-large theta2 in the tau-limit: sqrt(theta2) (miss - 0.025) vs phi(z)(z^2/3 + 1/6 - 1) = 0.02613 
-   tau^2 = 0.5, theta2 = 1000: 0.02504
-   tau^2 = 0.5, theta2 = 10000: 0.02581
-   tau^2 = 0.5, theta2 = 100000: 0.02604
-   tau^2 = 2, theta2 = 1000: 0.02489
-   tau^2 = 2, theta2 = 10000: 0.02580
-   tau^2 = 2, theta2 = 100000: 0.02603

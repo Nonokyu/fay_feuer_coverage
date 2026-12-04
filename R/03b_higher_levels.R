@@ -1,4 +1,4 @@
-# The configurations calibrated to public data (Section 6 and Appendix S4 of the article) at the 99% and
+# The configurations calibrated to public data (Section 6 and Appendix S3 of the Supporting Information) at the 99% and
 # 99.9% levels, with the 95% level as a reference.  Companion of R/03_realistic_example.R, which computes
 # the 95% level only; that script is not changed.
 #

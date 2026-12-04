@@ -2,8 +2,7 @@
 # in the regime r -> 0, c = r theta1 -> infinity, r c -> 0 (Supporting Information).
 # In this limit, U - c -> N2 + k + z sqrt(N2 + k^2) and L - c -> N2 - z sqrt(N2), so the one-sided
 # miss probabilities become functions of theta2 alone (closed forms below). The script also covers the
-# two intermediate limits: r -> 0 at fixed c (skewness kept, "c-limit") and c -> infinity at fixed
-# r c = tau^2 ("tau-limit").
+# intermediate limit r -> 0 at fixed c (skewness kept, "c-limit").
 # Run from the repository root:  Rscript R/02a_limit_two_weight.R > output/02a_limit_two_weight.txt 2>&1
 # Base R only; a few seconds.
 
@@ -135,24 +134,3 @@ for (c in c(0.01, 0.1, 0.3, 1, 3, 10, 30, 100, 1000, 1e4, 1e6)) {
 cs <- 10^seq(-3, 6, by = 0.05)
 M <- vapply(cs, function(c) h_c(0:50, c), numeric(51))
 cat("h_c(n) decreasing in c for n = 0..50 on c = 10^(-3..6 by 0.05):", all(apply(M, 1, diff) < 0), "\n")
-
-# ---- 5. tau-limit: c -> infinity at fixed r c = tau^2 --------------------------------------------
-# r N1 - c -> tau Z (Z standard normal), v -> N2 + tau^2: miss = sum_n p(n) Phi((t2 - n - 1 - z sqrt(n + 1 + tau^2))/tau).
-cat("\n== 5. tau-limit (c -> infinity at fixed r c = tau^2), alpha = 0.05 ==\n")
-miss_tau <- function(t2, tau, alpha = 0.05, k = 1) {
-  z <- z_of(alpha); n <- 0:(ceiling(t2 + 20 * sqrt(t2) + 40))
-  sum(dpois(n, t2) * pnorm((t2 - n - k - z * sqrt(n + k^2 + tau^2)) / tau))
-}
-th_tau <- c(seq(0.5, 60, by = 0.005), seq(60.1, 400, by = 0.1))
-cat("tau^2    sup miss (grid)  theta2 at sup   (theta2 grid 0.5..60 by 0.005, 60..400 by 0.1, then optimize)\n")
-for (tau2 in c(1e-4, 1e-3, 0.01, 0.03, 0.1, 0.3, 0.5, 1, 2, 5)) {
-  tau <- sqrt(tau2)
-  m <- vapply(th_tau, miss_tau, numeric(1), tau = tau)
-  j <- which.max(m)
-  o <- optimize(miss_tau, c(th_tau[max(1, j - 1)], th_tau[min(length(th_tau), j + 1)]), tau = tau, maximum = TRUE)
-  cat(sprintf("%-8g %.6f         %.4f\n", tau2, max(m[j], o$objective), ifelse(o$objective > m[j], o$maximum, th_tau[j])))
-}
-cat("large theta2 in the tau-limit: sqrt(theta2) (miss - 0.025) vs phi(z)(z^2/3 + 1/6 - 1) =",
-    sprintf("%.5f", dnorm(z_of(0.05)) * (z_of(0.05)^2 / 3 + 1 / 6 - 1)), "\n")
-for (tau2 in c(0.5, 2)) for (t2 in c(1e3, 1e4, 1e5))
-  cat(sprintf("   tau^2 = %g, theta2 = %g: %.5f\n", tau2, t2, sqrt(t2) * (miss_tau(t2, sqrt(tau2)) - 0.025)))

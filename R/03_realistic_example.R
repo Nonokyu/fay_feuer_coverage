@@ -1,6 +1,6 @@
 # Does the gamma upper limit of Fay and Feuer (1997) fall below its one-sided nominal level (0.975) in
 # realistic directly standardized rates with three or more strata?  (Supporting Information,
-# Appendix S4.)
+# Appendix S3.)
 #
 # Notation in rate terms.  Stratum i has person-years (or births) n_i, standard share s_i, rate lambda_i;
 # theta_i = n_i lambda_i, w_i = s_i / n_i, M = argmax w_i.  Relative to M:

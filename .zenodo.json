@@ -9,7 +9,7 @@
       "orcid": "0000-0003-0511-0244"
     }
   ],
-  "description": "R and Python scripts, computed outputs, notes and public aggregated data for the article \"The Fay–Feuer gamma interval for weighted sums of Poisson counts is not always conservative\" by Yuta Nonomiya. The scripts give the counterexamples, the limit theory and the computer-assisted proofs (ball arithmetic with Arb through python-flint) of the article. See README.md for requirements, reproduction steps and the correspondence between scripts and results.",
+  "description": "R and Python scripts, computed outputs and public aggregated data for the article \"The Fay–Feuer gamma interval for weighted sums of Poisson counts is not always conservative\" by Yuta Nonomiya. The scripts give the counterexamples, the limit theory and the computer-assisted proofs (ball arithmetic with Arb through python-flint) of the article. See README.md for requirements, reproduction steps and the correspondence between scripts and results.",
   "license": "MIT",
   "keywords": [
     "Confidence interval",

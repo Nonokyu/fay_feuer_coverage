@@ -5,8 +5,8 @@
 #
 #   sh run_all.sh --list            print the commands, stages and time estimates; runs nothing
 #   sh run_all.sh                   full run (see README.md for the time)
-#   sh run_all.sh --only 07         only the commands whose script name starts with R/07 (here R/07a-R/07e);
-#                                   several prefixes separated by commas: --only 02e,05,07; --only py runs
+#   sh run_all.sh --only 06         only the commands whose script name starts with R/06 (here R/06a-R/06c);
+#                                   several prefixes separated by commas: --only 02e,05,06; --only py runs
 #                                   the Python scripts py/arb_*.py
 #
 # The Python scripts run with .venv/bin/python (or the interpreter named by the environment variable PYTHON).
@@ -55,14 +55,8 @@ output/01_two_weight_exact.txt|1||R/01_two_weight_exact.R
 output/02d_levels_map_a001.txt|7||R/02d_levels_map.R 0.01
 output/02d_levels_map_a0001.txt|7||R/02d_levels_map.R 0.001
 output/02b_finite_exact.txt|6||R/02b_finite_exact.R
-output/07c_rigor_twosided.txt|2||R/07c_rigor_twosided.R
-output/02c_more_weights.txt|1||R/02c_more_weights.R
-output/07b_rigor_sup.txt|1||R/07b_rigor_sup.R
 output/05_theory_checks.txt|1||R/05_theory_checks.R
-output/07d_rigor_fixed_c.txt|1||R/07d_rigor_fixed_c.R
 output/02a_limit_two_weight.txt|1||R/02a_limit_two_weight.R
-output/07a_rigor_ratio1e4.txt|1||R/07a_rigor_ratio1e4.R
-output/07e_rigor_moderate.txt|1||R/07e_rigor_moderate.R
 EOF
 }
 # stage 2: scripts with 4 worker processes of their own (their argument; package parallel of base R), run one
@@ -76,9 +70,7 @@ output/arb_fixed_c.txt|1||py/arb_fixed_c.py
 output/arb_sup.txt|1||py/arb_sup.py
 output/arb_alpha010.txt|1||py/arb_alpha010.py
 output/arb_moderate.txt|1||py/arb_moderate.py
-output/arb_ratio1e4.txt|1||py/arb_ratio1e4.py
 output/arb_analytic_check.txt|1||py/arb_analytic_check.py
-output/arb_lower_limit.txt|1||py/arb_lower_limit.py
 EOF
 }
 # stage 3: figures and tables (read output/, including output/05_theory_checks.txt; every number checked in the logs)
@@ -206,7 +198,7 @@ case "$MODE" in
     echo "stage 2 (scripts with worker processes of their own, and the Python scripts; one at a time):"; stage2 | list_stage
     echo "stage 3 (figures and tables; read output/; $MAXJOBS at a time):"; stage3 | list_stage ;;
   --only)
-    if [ -z "$ONLY" ]; then echo "usage: sh run_all.sh --only <prefix>[,<prefix>...]   (for example --only 07)" >&2; exit 1; fi
+    if [ -z "$ONLY" ]; then echo "usage: sh run_all.sh --only <prefix>[,<prefix>...]   (for example --only 06)" >&2; exit 1; fi
     if [ -d "$BACKUP" ]; then echo "$BACKUP exists" >&2; exit 1; fi
     mkdir -p "$BACKUP"
     set -f; { stage1 | select_only; stage2 | select_only; } > "$BACKUP/.only1"; stage3 | select_only > "$BACKUP/.only2"; set +f
