@@ -5,6 +5,7 @@ type: software
 version: 0.1.2
 date-released: 2026-12-04
 license: MIT
+doi: "10.5281/zenodo.24837627"
 authors:
   - family-names: Nonomiya
     given-names: Yuta

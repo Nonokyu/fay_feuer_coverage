@@ -6,7 +6,7 @@ R and Python scripts and data for the article
 
 Author: Yuta Nonomiya (ORCID [0000-0003-0511-0244](https://orcid.org/0000-0003-0511-0244)).
 
-Archived on Zenodo: [doi:10.5281/zenodo.24793883](https://doi.org/10.5281/zenodo.24793883) (version 0.1.1).
+Archived on Zenodo: [doi:10.5281/zenodo.24837627](https://doi.org/10.5281/zenodo.24837627) (version 0.1.2).
 Citation metadata are in `CITATION.cff`.
 
 The article concerns the gamma confidence interval of Fay and Feuer (1997, *Statistics in Medicine* 16:791–801)
