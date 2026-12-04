@@ -60,10 +60,10 @@ output/02a_limit_two_weight.txt|1||R/02a_limit_two_weight.R
 EOF
 }
 # stage 2: scripts with 4 worker processes of their own (their argument; package parallel of base R), run one
-# at a time so that at most 4 R workers compete: R/03b (99% and 99.9% public-data computations; reads data/);
+# at a time so that at most 4 R workers compete: R/03b (95%, 99% and 99.9% public-data computations; reads data/);
 # R/02e (recomputes the values of output/02b_finite_exact.txt and output/02d_levels_map_*.txt by a double sum)
 stage2() { cat <<'EOF'
-output/03b_higher_levels.txt|11||R/03b_higher_levels.R 4
+output/03b_higher_levels.txt|32||R/03b_higher_levels.R 4
 output/02e_direct_check.txt|3||R/02e_direct_check.R 4
 output/arb_twosided.txt|3||py/arb_twosided.py
 output/arb_fixed_c.txt|1||py/arb_fixed_c.py

@@ -1,14 +1,19 @@
 == 0. Settings ==
 worker processes: 4; RNG: Mersenne-Twister / Inversion / Rejection; seed of a task = base seed of its part + task index
-base seeds: check = 30000, Bi_E = 31000, Bi_P = 32000, Bii = 33000, C_screen = 1000000, C_recheck = 2000000 
-task index: k or theta_M position (B), 100 * configuration + theta_M position (C; configurations numbered in the loop order population, sex, standard, pattern)
+base seeds: check = 30000, Bi_E = 31000, Bi_P = 32000, Bii = 33000, C_screen = 1000000, C_recheck = 2000000, C_screen_fine = 3000000, C_recheck_fine = 4000000 
+task index: k or theta_M position (B); in C, configurations are numbered in the loop order population, sex, standard, pattern:
+  theta_M in TH_C: base seed C_screen or C_recheck + 100 * configuration + position in TH_C (1-15; as before alpha = 0.05 was added);
+  other theta_M (alpha = 0.05 only): base seed C_screen_fine or C_recheck_fine + 1000 * configuration + position in TH_FINE (1-93)
 B(i):  alpha = 0.05, 0.01, 0.001; k = 1 5 10 15 20 22 24 25 26 28 30 35 40 50 60 68 70 85 100 102 150 200 300 500 1000; method E with B = 100000 draws per k (the same draws serve the three levels);
        method P checks at k = 25 30 50 100 1000 with B = 4e+06 each (new draws)
 B(ii): alpha = 0.05, 0.01, 0.001; theta_M = 2 to 12 by 0.25 and 15, 20, 30, 50; method E with B = 100000 per theta_M
-C:     alpha = 0.01, 0.001; theta_M = 3 3.5 4 4.5 5 5.5 6 7 8 9 10 12 15 20 30; screening by method P with B = 500000 per point (upper limit only);
-       recheck of every configuration whose screening estimate exceeds alpha/2 by more than 2 SE at some theta_M
-       (at either level) by method P with B = 4e+06 per point and new draws, at all 15 theta_M; a configuration counts
-       as above nominal at a level when its recheck estimate exceeds alpha/2 by more than 3 SE at some theta_M
+C:     alpha = 0.05, 0.01, 0.001; TH_C = theta_M 3 3.5 4 4.5 5 5.5 6 7 8 9 10 12 15 20 30 (all levels); TH_FINE = theta_M 2 to 7 by 0.05 not in TH_C (93 points, alpha = 0.05 only);
+       screening by method P with B = 500000 per point (upper limit only; one set of draws serves all levels);
+       (a) alpha = 0.01, 0.001 on TH_C: recheck of every configuration whose screening estimate exceeds alpha/2 by more than 2 SE
+       at some theta_M of TH_C (at either level) by method P with B = 4e+06 per point and new draws, at all 15 theta_M of TH_C;
+       (b) alpha = 0.05 on the union of TH_C and TH_FINE (108 points): the same with the screening and the recheck at all 108 points;
+       a configuration counts as above nominal at a level when its recheck estimate exceeds alpha/2 by more than 3 SE at some
+       theta_M of the grid of that level
 ratio = upper one-sided error / (alpha / 2); SE of the ratio = SE of the error / (alpha / 2)
 
 == 1. Miss indicators from the distribution function vs the quantile form (qgamma, as in R/03_realistic_example.R) ==
@@ -172,391 +177,395 @@ summary alpha = 0.001: ratio above 1 by more than 3 SE at 37 of 45 grid values; 
 [elapsed 26 s] 
 
 == C. 180 age-adjusted mortality configurations (populations, rates and standards as in R/03_realistic_example.R, part C) ==
-reference, alpha = 0.05 (R/03_realistic_example.R, part C; not recomputed here): no configuration with estimated upper one-sided
-  coverage below 0.975 at theta_M = 2, 3, 4, 6 (method P, B = 1e5); the six lowest, rechecked, had 0.9759 to 0.9769
+alpha = 0.05 in R/03_realistic_example.R, part C (theta_M = 2, 3, 4, 6, method P, B = 1e5) is superseded here by the grid of 108 points
 scale = factor relative to one year of the tabulated population at the stated theta_M (constant-rate pattern: at a rate of 1e-3)
-screening: flagged (estimate above alpha/2 by more than 2 SE at some theta_M) at alpha = 0.01: 2, at alpha = 0.001: 35; rechecked (union): 35
-[elapsed 656 s] 
--- C, alpha = 0.01: configurations whose recheck exceeds alpha/2 by more than 3 SE at some theta_M: 2 of 180 --
-  QAT both ESP2013 flat (M = 80+): second largest r 0.715, kappa_c 19.00, kappa_V 1.8732, population of stratum M 3894; largest ratio 1.023 (SE 0.007) at theta_M = 30, scale 7.704
+screening: flagged (estimate above alpha/2 by more than 2 SE at some theta_M of the grid of the level) at alpha = 0.05: 0, alpha = 0.01: 2, alpha = 0.001: 35; rechecked: (a) 35 on TH_C, (b) 0 on the 108 points
+[elapsed 1895 s] 
+-- C, alpha = 0.05 (108 theta_M): configurations whose recheck exceeds alpha/2 by more than 3 SE at some theta_M: 0 of 180 --
+  largest screening ratio among the other 180: 0.978 (SE 0.009) at theta_M = 12, JPN male ESP2013 allcause (M = 00-04)
+  kappa_V (min / median / max): above nominal none; others 0.2087 / 2.8730 / 207.8556
+-- C, alpha = 0.01 (15 theta_M): configurations whose recheck exceeds alpha/2 by more than 3 SE at some theta_M: 2 of 180 --
+  QAT both ESP2013 flat (M = 80+): second largest r 0.715, kappa_c 19.00, kappa_V 1.8732, population of stratum M 3894; largest ratio 1.023 (SE 0.007) at theta_M = 30, scale 7.704; above by > 3 SE at 1 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.733   0.788   0.831   0.863   0.875   0.898   0.926   0.939   0.952   0.969   0.973   0.981   1.012   1.017   1.023 
     SE     :   0.006   0.006   0.006   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007 
     scale  :    0.77   0.899    1.03    1.16    1.28    1.41    1.54     1.8    2.05    2.31    2.57    3.08    3.85    5.14     7.7 
     two-sd :  0.9947  0.9943  0.9939  0.9937  0.9935  0.9933  0.9931  0.9929  0.9927  0.9925  0.9925  0.9923  0.9920  0.9917  0.9915 
-  QAT male ESP2013 flat (M = 80+): second largest r 0.674, kappa_c 19.00, kappa_V 1.6213, population of stratum M 2042; largest ratio 1.038 (SE 0.007) at theta_M = 30, scale 14.69
+  QAT male ESP2013 flat (M = 80+): second largest r 0.674, kappa_c 19.00, kappa_V 1.6213, population of stratum M 2042; largest ratio 1.038 (SE 0.007) at theta_M = 30, scale 14.69; above by > 3 SE at 1 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.723   0.786   0.828   0.857   0.896   0.908   0.931   0.960   0.974   0.972   0.987   1.012   1.018   1.019   1.038 
     SE     :   0.006   0.006   0.006   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007   0.007 
     scale  :    1.47    1.71    1.96     2.2    2.45    2.69    2.94    3.43    3.92    4.41     4.9    5.88    7.35    9.79    14.7 
     two-sd :  0.9949  0.9945  0.9941  0.9939  0.9936  0.9934  0.9933  0.9929  0.9928  0.9927  0.9925  0.9923  0.9920  0.9918  0.9914 
   largest screening ratio among the other 178: 1.050 (SE 0.020) at theta_M = 30, KWT-nonKuwaiti male ESP2013 flat (M = 80+); its recheck at that theta_M 0.997 (SE 0.007), largest recheck ratio 0.997 (SE 0.007) at theta_M = 30
+  largest recheck ratio over all rechecked configurations: 1.038 (SE 0.007) at theta_M = 30, QAT male ESP2013 flat (M = 80+)
   kappa_V (min / median / max): above nominal 1.6213 / 1.7472 / 1.8732; others 0.2087 / 2.9803 / 207.8556
--- C, alpha = 0.001: configurations whose recheck exceeds alpha/2 by more than 3 SE at some theta_M: 30 of 180 --
-  QAT both US2000 flat (M = 80+): second largest r 0.724, kappa_c 28.99, kappa_V 2.5440, population of stratum M 3894; largest ratio 1.112 (SE 0.024) at theta_M = 30, scale 7.704
+-- C, alpha = 0.001 (15 theta_M): configurations whose recheck exceeds alpha/2 by more than 3 SE at some theta_M: 30 of 180 --
+  QAT both US2000 flat (M = 80+): second largest r 0.724, kappa_c 28.99, kappa_V 2.5440, population of stratum M 3894; largest ratio 1.112 (SE 0.024) at theta_M = 30, scale 7.704; above by > 3 SE at 8 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.807   0.931   0.941   0.981   1.035   1.050   1.064   1.077   1.103   1.095   1.109   1.099   1.101   1.106   1.112 
     SE     :   0.020   0.022   0.022   0.022   0.023   0.023   0.023   0.023   0.023   0.023   0.024   0.023   0.023   0.024   0.024 
     scale  :    0.77   0.899    1.03    1.16    1.28    1.41    1.54     1.8    2.05    2.31    2.57    3.08    3.85    5.14     7.7 
     two-sd :  0.9995  0.9994  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992 
-  QAT both ESP2013 flat (M = 80+): second largest r 0.715, kappa_c 19.00, kappa_V 1.8732, population of stratum M 3894; largest ratio 1.425 (SE 0.027) at theta_M = 9, scale 2.311
+  QAT both ESP2013 flat (M = 80+): second largest r 0.715, kappa_c 19.00, kappa_V 1.8732, population of stratum M 3894; largest ratio 1.425 (SE 0.027) at theta_M = 9, scale 2.311; above by > 3 SE at 15 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   1.174   1.210   1.287   1.299   1.412   1.419   1.413   1.376   1.414   1.425   1.406   1.344   1.409   1.278   1.314 
     SE     :   0.024   0.025   0.025   0.025   0.027   0.027   0.027   0.026   0.027   0.027   0.027   0.026   0.027   0.025   0.026 
     scale  :    0.77   0.899    1.03    1.16    1.28    1.41    1.54     1.8    2.05    2.31    2.57    3.08    3.85    5.14     7.7 
     two-sd :  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991  0.9992  0.9991  0.9991  0.9991 
-  QAT male US2000 flat (M = 80+): second largest r 0.682, kappa_c 28.99, kappa_V 2.2085, population of stratum M 2042; largest ratio 1.185 (SE 0.024) at theta_M = 12, scale 5.877
+  QAT male US2000 flat (M = 80+): second largest r 0.682, kappa_c 28.99, kappa_V 2.2085, population of stratum M 2042; largest ratio 1.185 (SE 0.024) at theta_M = 12, scale 5.877; above by > 3 SE at 11 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.849   0.913   0.979   0.992   1.077   1.118   1.105   1.162   1.139   1.138   1.173   1.185   1.184   1.182   1.161 
     SE     :   0.021   0.021   0.022   0.022   0.023   0.024   0.023   0.024   0.024   0.024   0.024   0.024   0.024   0.024   0.024 
     scale  :    1.47    1.71    1.96     2.2    2.45    2.69    2.94    3.43    3.92    4.41     4.9    5.88    7.35    9.79    14.7 
     two-sd :  0.9995  0.9994  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9991 
-  QAT male ESP2013 flat (M = 80+): second largest r 0.674, kappa_c 19.00, kappa_V 1.6213, population of stratum M 2042; largest ratio 1.508 (SE 0.027) at theta_M = 8, scale 3.918
+  QAT male ESP2013 flat (M = 80+): second largest r 0.674, kappa_c 19.00, kappa_V 1.6213, population of stratum M 2042; largest ratio 1.508 (SE 0.027) at theta_M = 8, scale 3.918; above by > 3 SE at 15 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   1.156   1.296   1.329   1.380   1.458   1.442   1.440   1.488   1.508   1.452   1.437   1.504   1.442   1.363   1.379 
     SE     :   0.024   0.025   0.026   0.026   0.027   0.027   0.027   0.027   0.027   0.027   0.027   0.027   0.027   0.026   0.026 
     scale  :    1.47    1.71    1.96     2.2    2.45    2.69    2.94    3.43    3.92    4.41     4.9    5.88    7.35    9.79    14.7 
     two-sd :  0.9994  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991  0.9991  0.9992  0.9991  0.9991  0.9991  0.9991 
-  QAT female ESP2013 flat (M = 80+): second largest r 0.767, kappa_c 19.00, kappa_V 2.4371, population of stratum M 1852; largest ratio 1.243 (SE 0.025) at theta_M = 10, scale 5.4
+  QAT female ESP2013 flat (M = 80+): second largest r 0.767, kappa_c 19.00, kappa_V 2.4371, population of stratum M 1852; largest ratio 1.243 (SE 0.025) at theta_M = 10, scale 5.4; above by > 3 SE at 14 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   1.048   1.093   1.123   1.175   1.149   1.192   1.204   1.187   1.236   1.188   1.243   1.223   1.230   1.206   1.153 
     SE     :   0.023   0.023   0.024   0.024   0.024   0.024   0.025   0.024   0.025   0.024   0.025   0.025   0.025   0.025   0.024 
     scale  :    1.62    1.89    2.16    2.43     2.7    2.97    3.24    3.78    4.32    4.86     5.4    6.48     8.1    10.8    16.2 
     two-sd :  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991  0.9991 
-  ARE both US2000 allcause (M = 80+): second largest r 0.675, kappa_c 0.63, kappa_V 0.2250, population of stratum M 13860; largest ratio 1.173 (SE 0.024) at theta_M = 7, scale 0.004736
+  ARE both US2000 allcause (M = 80+): second largest r 0.675, kappa_c 0.63, kappa_V 0.2250, population of stratum M 13860; largest ratio 1.173 (SE 0.024) at theta_M = 7, scale 0.004736; above by > 3 SE at 10 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.000   0.329   1.166   1.092   1.077   1.173   1.140   1.143   1.147   1.141   1.129   1.056   1.071 
     SE     :   0.000   0.000   0.000   0.013   0.024   0.023   0.023   0.024   0.024   0.024   0.024   0.024   0.024   0.023   0.023 
     scale  : 0.00203 0.00237 0.00271 0.00304 0.00338 0.00372 0.00406 0.00474 0.00541 0.00609 0.00677 0.00812  0.0101  0.0135  0.0203 
     two-sd :  0.9998  0.9998  0.9998  0.9996  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992 
-  ARE both WHO allcause (M = 80+): second largest r 0.821, kappa_c 1.03, kappa_V 0.4251, population of stratum M 13860; largest ratio 1.123 (SE 0.024) at theta_M = 15, scale 0.01015
+  ARE both WHO allcause (M = 80+): second largest r 0.821, kappa_c 1.03, kappa_V 0.4251, population of stratum M 13860; largest ratio 1.123 (SE 0.024) at theta_M = 15, scale 0.01015; above by > 3 SE at 8 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.537   0.919   0.978   0.979   1.076   1.056   1.083   1.086   1.114   1.098   1.123   1.094   1.080 
     SE     :   0.000   0.000   0.016   0.021   0.022   0.022   0.023   0.023   0.023   0.023   0.024   0.023   0.024   0.023   0.023 
     scale  : 0.00203 0.00237 0.00271 0.00304 0.00338 0.00372 0.00406 0.00474 0.00541 0.00609 0.00677 0.00812  0.0101  0.0135  0.0203 
     two-sd :  0.9998  0.9998  0.9995  0.9993  0.9993  0.9993  0.9992  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992 
-  ARE both ESP2013 flat (M = 80+): second largest r 0.667, kappa_c 19.00, kappa_V 1.6104, population of stratum M 13860; largest ratio 1.379 (SE 0.026) at theta_M = 7, scale 0.5051
+  ARE both ESP2013 flat (M = 80+): second largest r 0.667, kappa_c 19.00, kappa_V 1.6104, population of stratum M 13860; largest ratio 1.379 (SE 0.026) at theta_M = 7, scale 0.5051; above by > 3 SE at 13 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.994   1.058   1.199   1.254   1.242   1.307   1.317   1.379   1.337   1.377   1.357   1.351   1.351   1.335   1.250 
     SE     :   0.022   0.023   0.024   0.025   0.025   0.026   0.026   0.026   0.026   0.026   0.026   0.026   0.026   0.026   0.025 
     scale  :   0.216   0.253   0.289   0.325   0.361   0.397   0.433   0.505   0.577   0.649   0.722   0.866    1.08    1.44    2.16 
     two-sd :  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991 
-  ARE male US2000 allcause (M = 80+): second largest r 0.636, kappa_c 0.66, kappa_V 0.2133, population of stratum M 7271; largest ratio 1.261 (SE 0.025) at theta_M = 9, scale 0.01119
+  ARE male US2000 allcause (M = 80+): second largest r 0.636, kappa_c 0.66, kappa_V 0.2133, population of stratum M 7271; largest ratio 1.261 (SE 0.025) at theta_M = 9, scale 0.01119; above by > 3 SE at 11 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.000   0.525   1.202   1.198   1.129   1.252   1.242   1.261   1.243   1.187   1.202   1.103   1.097 
     SE     :   0.000   0.000   0.000   0.016   0.025   0.024   0.024   0.025   0.025   0.025   0.025   0.024   0.025   0.023   0.023 
     scale  : 0.00373 0.00435 0.00497 0.00559 0.00621 0.00684 0.00746  0.0087 0.00994  0.0112  0.0124  0.0149  0.0186  0.0249  0.0373 
     two-sd :  0.9998  0.9998  0.9998  0.9995  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9992  0.9991  0.9992  0.9992  0.9991 
-  ARE male US2000 flat (M = 80+): second largest r 0.636, kappa_c 28.99, kappa_V 2.0555, population of stratum M 7271; largest ratio 1.149 (SE 0.024) at theta_M = 15, scale 2.063
+  ARE male US2000 flat (M = 80+): second largest r 0.636, kappa_c 28.99, kappa_V 2.0555, population of stratum M 7271; largest ratio 1.149 (SE 0.024) at theta_M = 15, scale 2.063; above by > 3 SE at 7 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.728   0.818   0.884   0.935   0.960   0.989   1.029   1.082   1.060   1.104   1.122   1.121   1.149   1.144   1.146 
     SE     :   0.019   0.020   0.021   0.022   0.022   0.022   0.023   0.023   0.023   0.023   0.024   0.024   0.024   0.024   0.024 
     scale  :   0.413   0.481    0.55   0.619   0.688   0.756   0.825   0.963     1.1    1.24    1.38    1.65    2.06    2.75    4.13 
     two-sd :  0.9996  0.9995  0.9995  0.9994  0.9994  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9991 
-  ARE male WHO allcause (M = 80+): second largest r 0.773, kappa_c 1.09, kappa_V 0.4040, population of stratum M 7271; largest ratio 1.195 (SE 0.024) at theta_M = 8, scale 0.009943
+  ARE male WHO allcause (M = 80+): second largest r 0.773, kappa_c 1.09, kappa_V 0.4040, population of stratum M 7271; largest ratio 1.195 (SE 0.024) at theta_M = 8, scale 0.009943; above by > 3 SE at 10 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.052   0.655   0.957   1.047   1.081   1.123   1.181   1.195   1.183   1.161   1.182   1.179   1.163   1.100 
     SE     :   0.000   0.005   0.018   0.022   0.023   0.023   0.024   0.024   0.024   0.024   0.024   0.024   0.024   0.024   0.023 
     scale  : 0.00373 0.00435 0.00497 0.00559 0.00621 0.00684 0.00746  0.0087 0.00994  0.0112  0.0124  0.0149  0.0186  0.0249  0.0373 
     two-sd :  0.9998  0.9998  0.9995  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991  0.9991 
-  ARE male ESP2013 allcause (M = 80+): second largest r 0.629, kappa_c 0.61, kappa_V 0.2112, population of stratum M 7271; largest ratio 1.131 (SE 0.024) at theta_M = 10, scale 0.01243
+  ARE male ESP2013 allcause (M = 80+): second largest r 0.629, kappa_c 0.61, kappa_V 0.2112, population of stratum M 7271; largest ratio 1.131 (SE 0.024) at theta_M = 10, scale 0.01243; above by > 3 SE at 8 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.000   0.191   1.015   1.067   1.045   1.097   1.107   1.107   1.131   1.117   1.097   1.089   1.076 
     SE     :   0.000   0.000   0.000   0.010   0.023   0.023   0.023   0.023   0.024   0.024   0.024   0.024   0.023   0.023   0.023 
     scale  : 0.00373 0.00435 0.00497 0.00559 0.00621 0.00684 0.00746  0.0087 0.00994  0.0112  0.0124  0.0149  0.0186  0.0249  0.0373 
     two-sd :  0.9998  0.9998  0.9998  0.9997  0.9993  0.9992  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991 
-  ARE male ESP2013 flat (M = 80+): second largest r 0.629, kappa_c 19.00, kappa_V 1.4577, population of stratum M 7271; largest ratio 1.422 (SE 0.027) at theta_M = 10, scale 1.375
+  ARE male ESP2013 flat (M = 80+): second largest r 0.629, kappa_c 19.00, kappa_V 1.4577, population of stratum M 7271; largest ratio 1.422 (SE 0.027) at theta_M = 10, scale 1.375; above by > 3 SE at 14 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.969   1.074   1.193   1.242   1.279   1.373   1.403   1.392   1.415   1.417   1.422   1.405   1.335   1.377   1.305 
     SE     :   0.022   0.023   0.024   0.025   0.025   0.026   0.026   0.026   0.027   0.027   0.027   0.026   0.026   0.026   0.026 
     scale  :   0.413   0.481    0.55   0.619   0.688   0.756   0.825   0.963     1.1    1.24    1.38    1.65    2.06    2.75    4.13 
     two-sd :  0.9995  0.9994  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9992  0.9991  0.9991 
-  ARE female ESP2013 flat (M = 80+): second largest r 0.716, kappa_c 19.00, kappa_V 1.8697, population of stratum M 6589; largest ratio 1.309 (SE 0.026) at theta_M = 12, scale 1.821
+  ARE female ESP2013 flat (M = 80+): second largest r 0.716, kappa_c 19.00, kappa_V 1.8697, population of stratum M 6589; largest ratio 1.309 (SE 0.026) at theta_M = 12, scale 1.821; above by > 3 SE at 13 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.923   1.015   1.081   1.127   1.169   1.187   1.247   1.268   1.297   1.308   1.276   1.309   1.282   1.240   1.177 
     SE     :   0.021   0.023   0.023   0.024   0.024   0.024   0.025   0.025   0.025   0.026   0.025   0.026   0.025   0.025   0.024 
     scale  :   0.455   0.531   0.607   0.683   0.759   0.835   0.911    1.06    1.21    1.37    1.52    1.82    2.28    3.04    4.55 
     two-sd :  0.9995  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9992 
-  KWT both US2000 allcause (M = 80+): second largest r 0.681, kappa_c 1.04, kappa_V 0.3955, population of stratum M 18718; largest ratio 1.078 (SE 0.023) at theta_M = 10, scale 0.007111
+  KWT both US2000 allcause (M = 80+): second largest r 0.681, kappa_c 1.04, kappa_V 0.3955, population of stratum M 18718; largest ratio 1.078 (SE 0.023) at theta_M = 10, scale 0.007111; above by > 3 SE at 3 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.434   0.746   0.790   0.913   0.968   0.999   1.061   1.046   1.078   1.075   1.035   1.078   1.050 
     SE     :   0.000   0.000   0.015   0.019   0.020   0.021   0.022   0.022   0.023   0.023   0.023   0.023   0.023   0.023   0.023 
     scale  : 0.00213 0.00249 0.00284  0.0032 0.00356 0.00391 0.00427 0.00498 0.00569  0.0064 0.00711 0.00853  0.0107  0.0142  0.0213 
     two-sd :  0.9998  0.9998  0.9996  0.9994  0.9994  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992 
-  KWT male US2000 allcause (M = 80+): second largest r 0.646, kappa_c 1.10, kappa_V 0.3602, population of stratum M 10467; largest ratio 1.215 (SE 0.025) at theta_M = 10, scale 0.01415
+  KWT male US2000 allcause (M = 80+): second largest r 0.646, kappa_c 1.10, kappa_V 0.3602, population of stratum M 10467; largest ratio 1.215 (SE 0.025) at theta_M = 10, scale 0.01415; above by > 3 SE at 9 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.028   0.508   0.865   1.024   1.055   1.140   1.165   1.202   1.212   1.215   1.189   1.144   1.152   1.141 
     SE     :   0.000   0.004   0.016   0.021   0.023   0.023   0.024   0.024   0.025   0.025   0.025   0.024   0.024   0.024   0.024 
     scale  : 0.00424 0.00495 0.00566 0.00637 0.00707 0.00778 0.00849  0.0099  0.0113  0.0127  0.0141   0.017  0.0212  0.0283  0.0424 
     two-sd :  0.9998  0.9998  0.9996  0.9994  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991 
-  KWT male ESP2013 allcause (M = 80+): second largest r 0.638, kappa_c 0.98, kappa_V 0.3370, population of stratum M 10467; largest ratio 1.197 (SE 0.024) at theta_M = 10, scale 0.01415
+  KWT male ESP2013 allcause (M = 80+): second largest r 0.638, kappa_c 0.98, kappa_V 0.3370, population of stratum M 10467; largest ratio 1.197 (SE 0.024) at theta_M = 10, scale 0.01415; above by > 3 SE at 8 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.469   0.800   0.958   1.025   1.020   1.103   1.172   1.150   1.197   1.141   1.129   1.123   1.112 
     SE     :   0.000   0.000   0.015   0.020   0.022   0.023   0.023   0.023   0.024   0.024   0.024   0.024   0.024   0.024   0.024 
     scale  : 0.00424 0.00495 0.00566 0.00637 0.00707 0.00778 0.00849  0.0099  0.0113  0.0127  0.0141   0.017  0.0212  0.0283  0.0424 
     two-sd :  0.9998  0.9998  0.9996  0.9994  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991 
-  BHR male ESP2013 flat (M = 80+): second largest r 0.758, kappa_c 19.00, kappa_V 2.8625, population of stratum M 3562; largest ratio 1.119 (SE 0.024) at theta_M = 10, scale 2.807
+  BHR male ESP2013 flat (M = 80+): second largest r 0.758, kappa_c 19.00, kappa_V 2.8625, population of stratum M 3562; largest ratio 1.119 (SE 0.024) at theta_M = 10, scale 2.807; above by > 3 SE at 5 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.827   0.916   0.965   0.999   1.033   1.064   1.040   1.079   1.061   1.092   1.119   1.099   1.113   1.060   1.056 
     SE     :   0.020   0.021   0.022   0.022   0.023   0.023   0.023   0.023   0.023   0.023   0.024   0.023   0.024   0.023   0.023 
     scale  :   0.842   0.983    1.12    1.26     1.4    1.54    1.68    1.97    2.25    2.53    2.81    3.37    4.21    5.61    8.42 
     two-sd :  0.9995  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991 
-  OMN male ESP2013 flat (M = 80+): second largest r 0.709, kappa_c 19.00, kappa_V 2.8407, population of stratum M 8804; largest ratio 1.143 (SE 0.024) at theta_M = 10, scale 1.136
+  OMN male ESP2013 flat (M = 80+): second largest r 0.709, kappa_c 19.00, kappa_V 2.8407, population of stratum M 8804; largest ratio 1.143 (SE 0.024) at theta_M = 10, scale 1.136; above by > 3 SE at 9 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.837   0.923   0.980   1.045   1.052   1.074   1.073   1.127   1.122   1.125   1.143   1.109   1.103   1.138   1.068 
     SE     :   0.020   0.021   0.022   0.023   0.023   0.023   0.023   0.024   0.024   0.024   0.024   0.024   0.023   0.024   0.023 
     scale  :   0.341   0.398   0.454   0.511   0.568   0.625   0.682   0.795   0.909    1.02    1.14    1.36     1.7    2.27    3.41 
     two-sd :  0.9995  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991 
-  SAU male US2000 allcause (M = 80+): second largest r 0.667, kappa_c 1.17, kappa_V 0.4520, population of stratum M 61884; largest ratio 1.091 (SE 0.023) at theta_M = 15, scale 0.001871
+  SAU male US2000 allcause (M = 80+): second largest r 0.667, kappa_c 1.17, kappa_V 0.4520, population of stratum M 61884; largest ratio 1.091 (SE 0.023) at theta_M = 15, scale 0.001871; above by > 3 SE at 1 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.148   0.497   0.690   0.772   0.855   0.897   0.945   0.997   1.020   1.049   1.016   1.091   1.042   1.042 
     SE     :   0.000   0.009   0.016   0.019   0.020   0.021   0.021   0.022   0.022   0.023   0.023   0.023   0.023   0.023   0.023 
     scale  : 0.000374 0.000437 0.000499 0.000561 0.000624 0.000686 0.000749 0.000873 0.000998 0.00112 0.00125  0.0015 0.00187  0.0025 0.00374 
     two-sd :  0.9998  0.9997  0.9995  0.9995  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9991 
-  SAU male ESP2013 flat (M = 80+): second largest r 0.659, kappa_c 19.00, kappa_V 2.5676, population of stratum M 61884; largest ratio 1.141 (SE 0.024) at theta_M = 20, scale 0.3232
+  SAU male ESP2013 flat (M = 80+): second largest r 0.659, kappa_c 19.00, kappa_V 2.5676, population of stratum M 61884; largest ratio 1.141 (SE 0.024) at theta_M = 20, scale 0.3232; above by > 3 SE at 7 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.847   0.908   0.936   1.022   1.030   1.045   1.073   1.062   1.067   1.103   1.112   1.102   1.125   1.141   1.109 
     SE     :   0.021   0.021   0.022   0.023   0.023   0.023   0.023   0.023   0.023   0.023   0.024   0.023   0.024   0.024   0.024 
     scale  :  0.0485  0.0566  0.0646  0.0727  0.0808  0.0889   0.097   0.113   0.129   0.145   0.162   0.194   0.242   0.323   0.485 
     two-sd :  0.9995  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991 
-  KWT-nonKuwaiti both US2000 allcause (M = 80+): second largest r 0.623, kappa_c 1.04, kappa_V 0.3366, population of stratum M 5607; largest ratio 1.282 (SE 0.025) at theta_M = 9, scale 0.02136
+  KWT-nonKuwaiti both US2000 allcause (M = 80+): second largest r 0.623, kappa_c 1.04, kappa_V 0.3366, population of stratum M 5607; largest ratio 1.282 (SE 0.025) at theta_M = 9, scale 0.02136; above by > 3 SE at 10 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.009   0.622   0.913   1.062   1.099   1.146   1.162   1.258   1.282   1.244   1.275   1.171   1.189   1.133 
     SE     :   0.000   0.002   0.018   0.021   0.023   0.023   0.024   0.024   0.025   0.025   0.025   0.025   0.024   0.024   0.024 
     scale  : 0.00712 0.00831 0.00949  0.0107  0.0119  0.0131  0.0142  0.0166   0.019  0.0214  0.0237  0.0285  0.0356  0.0475  0.0712 
     two-sd :  0.9998  0.9998  0.9995  0.9994  0.9993  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991  0.9991  0.9991  0.9991  0.9991 
-  KWT-nonKuwaiti both WHO allcause (M = 80+): second largest r 0.757, kappa_c 1.75, kappa_V 0.6788, population of stratum M 5607; largest ratio 1.137 (SE 0.024) at theta_M = 15, scale 0.03561
+  KWT-nonKuwaiti both WHO allcause (M = 80+): second largest r 0.757, kappa_c 1.75, kappa_V 0.6788, population of stratum M 5607; largest ratio 1.137 (SE 0.024) at theta_M = 15, scale 0.03561; above by > 3 SE at 7 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.225   0.592   0.756   0.850   0.948   0.964   1.022   1.044   1.076   1.079   1.085   1.077   1.137   1.123   1.091 
     SE     :   0.011   0.017   0.019   0.021   0.022   0.022   0.023   0.023   0.023   0.023   0.023   0.023   0.024   0.024   0.023 
     scale  : 0.00712 0.00831 0.00949  0.0107  0.0119  0.0131  0.0142  0.0166   0.019  0.0214  0.0237  0.0285  0.0356  0.0475  0.0712 
     two-sd :  0.9997  0.9995  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991 
-  KWT-nonKuwaiti both ESP2013 allcause (M = 80+): second largest r 0.615, kappa_c 0.95, kappa_V 0.3313, population of stratum M 5607; largest ratio 1.178 (SE 0.024) at theta_M = 10, scale 0.02374
+  KWT-nonKuwaiti both ESP2013 allcause (M = 80+): second largest r 0.615, kappa_c 0.95, kappa_V 0.3313, population of stratum M 5607; largest ratio 1.178 (SE 0.024) at theta_M = 10, scale 0.02374; above by > 3 SE at 7 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.424   0.750   0.887   0.963   1.044   1.095   1.147   1.093   1.178   1.122   1.140   1.112   1.068 
     SE     :   0.000   0.000   0.015   0.019   0.021   0.022   0.023   0.023   0.024   0.023   0.024   0.024   0.024   0.024   0.023 
     scale  : 0.00712 0.00831 0.00949  0.0107  0.0119  0.0131  0.0142  0.0166   0.019  0.0214  0.0237  0.0285  0.0356  0.0475  0.0712 
     two-sd :  0.9998  0.9998  0.9996  0.9994  0.9994  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992 
-  KWT-nonKuwaiti both ESP2013 flat (M = 80+): second largest r 0.615, kappa_c 19.00, kappa_V 1.6641, population of stratum M 5607; largest ratio 1.285 (SE 0.025) at theta_M = 20, scale 3.567
+  KWT-nonKuwaiti both ESP2013 flat (M = 80+): second largest r 0.615, kappa_c 19.00, kappa_V 1.6641, population of stratum M 5607; largest ratio 1.285 (SE 0.025) at theta_M = 20, scale 3.567; above by > 3 SE at 13 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.884   0.982   1.109   1.136   1.190   1.221   1.217   1.279   1.275   1.240   1.268   1.283   1.274   1.285   1.230 
     SE     :   0.021   0.022   0.024   0.024   0.024   0.025   0.025   0.025   0.025   0.025   0.025   0.025   0.025   0.025   0.025 
     scale  :   0.535   0.624   0.713   0.803   0.892   0.981    1.07    1.25    1.43    1.61    1.78    2.14    2.68    3.57    5.35 
     two-sd :  0.9995  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991 
-  KWT-nonKuwaiti male US2000 allcause (M = 80+): second largest r 0.554, kappa_c 1.10, kappa_V 0.2772, population of stratum M 2869; largest ratio 1.532 (SE 0.028) at theta_M = 8, scale 0.04129
+  KWT-nonKuwaiti male US2000 allcause (M = 80+): second largest r 0.554, kappa_c 1.10, kappa_V 0.2772, population of stratum M 2869; largest ratio 1.532 (SE 0.028) at theta_M = 8, scale 0.04129; above by > 3 SE at 12 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.046   0.691   1.101   1.350   1.365   1.417   1.496   1.532   1.499   1.476   1.504   1.422   1.363   1.257 
     SE     :   0.000   0.005   0.019   0.023   0.026   0.026   0.027   0.027   0.028   0.027   0.027   0.027   0.027   0.026   0.025 
     scale  :  0.0155  0.0181  0.0206  0.0232  0.0258  0.0284   0.031  0.0361  0.0413  0.0464  0.0516  0.0619  0.0774   0.103   0.155 
     two-sd :  0.9999  0.9998  0.9995  0.9993  0.9992  0.9992  0.9991  0.9991  0.9991  0.9991  0.9991  0.9990  0.9991  0.9991  0.9991 
-  KWT-nonKuwaiti male WHO allcause (M = 80+): second largest r 0.673, kappa_c 1.93, kappa_V 0.5775, population of stratum M 2869; largest ratio 1.268 (SE 0.025) at theta_M = 10, scale 0.05161
+  KWT-nonKuwaiti male WHO allcause (M = 80+): second largest r 0.673, kappa_c 1.93, kappa_V 0.5775, population of stratum M 2869; largest ratio 1.268 (SE 0.025) at theta_M = 10, scale 0.05161; above by > 3 SE at 10 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.275   0.634   0.854   1.023   1.060   1.139   1.172   1.213   1.205   1.236   1.268   1.218   1.212   1.254   1.171 
     SE     :   0.012   0.018   0.021   0.023   0.023   0.024   0.024   0.025   0.025   0.025   0.025   0.025   0.025   0.025   0.024 
     scale  :  0.0155  0.0181  0.0206  0.0232  0.0258  0.0284   0.031  0.0361  0.0413  0.0464  0.0516  0.0619  0.0774   0.103   0.155 
     two-sd :  0.9997  0.9995  0.9994  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9991  0.9991 
-  KWT-nonKuwaiti male ESP2013 allcause (M = 80+): second largest r 0.547, kappa_c 0.98, kappa_V 0.2679, population of stratum M 2869; largest ratio 1.407 (SE 0.027) at theta_M = 8, scale 0.04129
+  KWT-nonKuwaiti male ESP2013 allcause (M = 80+): second largest r 0.547, kappa_c 0.98, kappa_V 0.2679, population of stratum M 2869; largest ratio 1.407 (SE 0.027) at theta_M = 8, scale 0.04129; above by > 3 SE at 11 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.000   0.000   0.438   0.929   1.185   1.252   1.261   1.366   1.407   1.388   1.373   1.337   1.272   1.254   1.207 
     SE     :   0.000   0.000   0.015   0.022   0.024   0.025   0.025   0.026   0.027   0.026   0.026   0.026   0.025   0.025   0.025 
     scale  :  0.0155  0.0181  0.0206  0.0232  0.0258  0.0284   0.031  0.0361  0.0413  0.0464  0.0516  0.0619  0.0774   0.103   0.155 
     two-sd :  0.9998  0.9999  0.9996  0.9994  0.9992  0.9992  0.9992  0.9991  0.9991  0.9991  0.9991  0.9991  0.9991  0.9991  0.9991 
-  KWT-nonKuwaiti male ESP2013 flat (M = 80+): second largest r 0.547, kappa_c 19.00, kappa_V 1.3780, population of stratum M 2869; largest ratio 1.377 (SE 0.026) at theta_M = 9, scale 3.137
+  KWT-nonKuwaiti male ESP2013 flat (M = 80+): second largest r 0.547, kappa_c 19.00, kappa_V 1.3780, population of stratum M 2869; largest ratio 1.377 (SE 0.026) at theta_M = 9, scale 3.137; above by > 3 SE at 13 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.852   0.952   1.087   1.189   1.157   1.209   1.272   1.261   1.363   1.377   1.371   1.369   1.309   1.326   1.301 
     SE     :   0.021   0.022   0.023   0.024   0.024   0.025   0.025   0.025   0.026   0.026   0.026   0.026   0.026   0.026   0.025 
     scale  :    1.05    1.22    1.39    1.57    1.74    1.92    2.09    2.44    2.79    3.14    3.49    4.18    5.23    6.97    10.5 
     two-sd :  0.9995  0.9995  0.9994  0.9993  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9991  0.9992  0.9991  0.9991 
-  KWT-nonKuwaiti female ESP2013 flat (M = 80+): second largest r 0.708, kappa_c 19.00, kappa_V 2.2431, population of stratum M 2738; largest ratio 1.266 (SE 0.025) at theta_M = 8, scale 2.922
+  KWT-nonKuwaiti female ESP2013 flat (M = 80+): second largest r 0.708, kappa_c 19.00, kappa_V 2.2431, population of stratum M 2738; largest ratio 1.266 (SE 0.025) at theta_M = 8, scale 2.922; above by > 3 SE at 13 of 15 theta_M
     theta_M:       3     3.5       4     4.5       5     5.5       6       7       8       9      10      12      15      20      30 
     ratio  :   0.954   1.018   1.079   1.119   1.190   1.179   1.207   1.190   1.266   1.256   1.200   1.211   1.255   1.146   1.165 
     SE     :   0.022   0.023   0.023   0.024   0.024   0.024   0.025   0.024   0.025   0.025   0.024   0.025   0.025   0.024   0.024 
     scale  :     1.1    1.28    1.46    1.64    1.83    2.01    2.19    2.56    2.92    3.29    3.65    4.38    5.48     7.3      11 
     two-sd :  0.9994  0.9994  0.9993  0.9993  0.9993  0.9993  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992  0.9992 
   largest screening ratio among the other 150: 1.216 (SE 0.070) at theta_M = 20, KWT-nonKuwaiti male US2000 flat (M = 80+); its recheck at that theta_M 1.046 (SE 0.023), largest recheck ratio 1.053 (SE 0.023) at theta_M = 30
+  largest recheck ratio over all rechecked configurations: 1.532 (SE 0.028) at theta_M = 8, KWT-nonKuwaiti male US2000 allcause (M = 80+)
   kappa_V (min / median / max): above nominal 0.2112 / 1.0284 / 2.8625; others 0.2087 / 4.6729 / 207.8556
--- C, full table sorted by kappa_V: screening maximum of the ratio over theta_M (theta_M at the maximum, SE); recheck maximum if rechecked;
-   'yes' = recheck above alpha/2 by more than 3 SE at some theta_M --
-            pop    sex     std  pattern     M r_2nd kappa_c  kappa_V      scr_0.01      rck_0.01 above_0.01      scr_0.001     rck_0.001 above_0.001
-            QAT   male ESP2013 allcause   80+ 0.674    0.49   0.2087 0.87(30,0.02)             -              1.01(9,0.06)             -            
-            QAT   male  US2000 allcause   80+ 0.682    0.53   0.2095 0.88(30,0.02)             -             1.09(30,0.07)             -            
-            ARE   male ESP2013 allcause   80+ 0.629    0.61   0.2112 0.89(30,0.02) 0.90(30,0.01)              1.27(9,0.07) 1.13(10,0.02)         yes
-            ARE   male  US2000 allcause   80+ 0.636    0.66   0.2133 0.89(30,0.02) 0.91(30,0.01)              1.41(9,0.08)  1.26(9,0.03)         yes
-            ARE   both ESP2013 allcause   80+ 0.667    0.59   0.2230 0.88(30,0.02)             -             1.12(10,0.07)             -            
-            ARE   both  US2000 allcause   80+ 0.675    0.63   0.2250 0.92(30,0.02) 0.90(30,0.01)              1.28(5,0.07)  1.17(7,0.02)         yes
-            ARE female ESP2013 allcause   80+ 0.716    0.53   0.2338 0.84(30,0.02)             -             0.99(30,0.06)             -            
-            ARE female  US2000 allcause   80+ 0.725    0.56   0.2351 0.86(30,0.02)             -            1.07(5.5,0.07)             -            
-            QAT   both  US2000 allcause   80+ 0.724    0.53   0.2354 0.87(30,0.02)             -             1.06(30,0.07)             -            
-            QAT   both ESP2013 allcause   80+ 0.715    0.50   0.2356 0.84(30,0.02)             -             0.99(20,0.06)             -            
- KWT-nonKuwaiti   male ESP2013 allcause   80+ 0.547    0.98   0.2679 0.94(30,0.02) 0.94(30,0.01)              1.40(7,0.07)  1.41(8,0.03)         yes
- KWT-nonKuwaiti   male  US2000 allcause   80+ 0.554    1.10   0.2772 0.94(30,0.02) 0.97(30,0.01)              1.67(9,0.08)  1.53(8,0.03)         yes
-            QAT female  US2000 allcause   80+ 0.776    0.54   0.2793 0.82(30,0.02)             -             0.90(20,0.06)             -            
-            QAT female ESP2013 allcause   80+ 0.767    0.53   0.2811 0.81(30,0.02)             -             0.85(30,0.06)             -            
- KWT-nonKuwaiti   both ESP2013 allcause   80+ 0.615    0.95   0.3313 0.90(30,0.02) 0.91(30,0.01)              1.25(9,0.07) 1.18(10,0.02)         yes
- KWT-nonKuwaiti   both  US2000 allcause   80+ 0.623    1.04   0.3366 0.89(30,0.02) 0.93(30,0.01)              1.36(9,0.07)  1.28(9,0.03)         yes
-            KWT   male ESP2013 allcause   80+ 0.638    0.98   0.3370 0.95(30,0.02) 0.91(30,0.01)             1.19(12,0.07) 1.20(10,0.02)         yes
-            KWT   male  US2000 allcause   80+ 0.646    1.10   0.3602 0.93(30,0.02) 0.92(30,0.01)             1.29(12,0.07) 1.21(10,0.02)         yes
-            KWT   both ESP2013 allcause   80+ 0.673    0.95   0.3812 0.85(20,0.02)             -             1.05(12,0.06)             -            
-            QAT   male     WHO allcause   80+ 0.829    0.85   0.3876 0.90(30,0.02)             -             1.07(15,0.07)             -            
-            KWT   both  US2000 allcause   80+ 0.681    1.04   0.3955 0.89(30,0.02) 0.90(30,0.01)              1.19(9,0.07) 1.08(10,0.02)         yes
-            ARE   male     WHO allcause   80+ 0.773    1.09   0.4040 0.94(30,0.02) 0.91(30,0.01)              1.40(8,0.07)  1.19(8,0.02)         yes
-            ARE   both     WHO allcause   80+ 0.821    1.03   0.4251 0.90(30,0.02) 0.91(30,0.01)              1.34(9,0.07) 1.12(15,0.02)         yes
-            ARE female     WHO allcause   80+ 0.881    0.88   0.4402 0.89(30,0.02)             -             1.06(15,0.07)             -            
-            QAT   both     WHO allcause   80+ 0.880    0.84   0.4404 0.90(30,0.02)             -              1.07(9,0.07)             -            
-            BHR   male ESP2013 allcause   80+ 0.758    0.82   0.4434 0.85(30,0.02)             -             0.96(20,0.06)             -            
- KWT-nonKuwaiti female  US2000 allcause   80+ 0.716    0.98   0.4445 0.85(30,0.02)             -             1.03(15,0.06)             -            
-            BHR   male  US2000 allcause   80+ 0.767    0.86   0.4447 0.84(30,0.02)             -             0.97(30,0.06)             -            
- KWT-nonKuwaiti female ESP2013 allcause   80+ 0.708    0.93   0.4470 0.85(30,0.02)             -             0.96(20,0.06)             -            
-            SAU   male ESP2013 allcause   80+ 0.659    1.08   0.4510 0.88(30,0.02)             -             1.01(10,0.06)             -            
-            SAU   male  US2000 allcause   80+ 0.667    1.17   0.4520 0.89(30,0.02) 0.89(30,0.01)             1.18(10,0.07) 1.09(15,0.02)         yes
-            KWT female ESP2013 allcause   80+ 0.724    0.93   0.4612 0.83(20,0.02)             -             1.02(30,0.06)             -            
-            KWT female  US2000 allcause   80+ 0.733    0.98   0.4638 0.85(30,0.02)             -             0.93(15,0.06)             -            
-            MDV female ESP2013 allcause   80+ 0.839    0.75   0.5152 0.83(30,0.02)             -             0.79(30,0.06)             -            
-            MDV female  US2000 allcause   80+ 0.849    0.78   0.5245 0.82(30,0.02)             -             0.80(15,0.06)             -            
-            MDV   both ESP2013 allcause   80+ 0.821    0.82   0.5257 0.81(30,0.02)             -             0.86(20,0.06)             -            
-            SAU   both ESP2013 allcause   80+ 0.729    1.08   0.5282 0.84(30,0.02)             -             0.85(10,0.06)             -            
-            SAU   both  US2000 allcause   80+ 0.738    1.16   0.5295 0.89(30,0.02)             -             1.08(20,0.07)             -            
-            MDV   male ESP2013 allcause   80+ 0.807    0.87   0.5321 0.79(30,0.02)             -             0.88(30,0.06)             -            
-            MDV   both  US2000 allcause   80+ 0.818    0.87   0.5348 0.83(30,0.02)             -             0.82(30,0.06)             -            
-            BHR   both ESP2013 allcause   80+ 0.801    1.03   0.5361 0.85(30,0.02)             -              0.98(9,0.06)             -            
-            MDV   male  US2000 allcause   80+ 0.791    0.93   0.5394 0.87(30,0.02)             -             1.00(30,0.06)             -            
-            QAT female     WHO allcause   80+ 0.943    0.84   0.5400 0.83(30,0.02)             -             0.87(12,0.06)             -            
-            BHR   both  US2000 allcause   80+ 0.811    1.10   0.5406 0.89(30,0.02)             -             1.02(15,0.06)             -            
- KWT-nonKuwaiti   male     WHO allcause   80+ 0.673    1.93   0.5775 0.97(30,0.02) 0.95(30,0.01)              1.36(8,0.07) 1.27(10,0.03)         yes
-            SAU female ESP2013 allcause   80+ 0.813    1.06   0.6271 0.85(30,0.02)             -             0.86(12,0.06)             -            
-            SAU female  US2000 allcause   80+ 0.822    1.12   0.6285 0.83(30,0.02)             -             0.84(20,0.06)             -            
-            OMN   male  US2000 allcause   80+ 0.717    1.55   0.6293 0.90(30,0.02)             -             1.10(30,0.07)             -            
-            OMN   male ESP2013 allcause   80+ 0.709    1.43   0.6310 0.85(30,0.02)             -             1.05(20,0.06)             -            
- KWT-nonKuwaiti   both     WHO allcause   80+ 0.757    1.75   0.6788 0.91(30,0.02) 0.90(30,0.01)              1.20(9,0.07) 1.14(15,0.02)         yes
-            BHR female ESP2013 allcause   80+ 0.846    1.36   0.6854 0.87(20,0.02)             -             0.96(30,0.06)             -            
-            BHR female  US2000 allcause   80+ 0.856    1.49   0.7130 0.88(30,0.02)             -             0.95(12,0.06)             -            
-            OMN   both ESP2013 allcause   80+ 0.757    1.48   0.7237 0.87(30,0.02)             -              0.96(8,0.06)             -            
-            OMN   both  US2000 allcause   80+ 0.766    1.59   0.7291 0.84(30,0.02)             -             1.05(30,0.06)             -            
-            OMN female ESP2013 allcause   80+ 0.802    1.39   0.7936 0.85(30,0.02)             -             0.86(30,0.06)             -            
-            OMN female  US2000 allcause   80+ 0.812    1.48   0.8044 0.83(30,0.02)             -             0.88(12,0.06)             -            
-            USA   male ESP2013 allcause   80+ 0.881    1.20   0.8266 0.83(30,0.02)             -             0.82(30,0.06)             -            
-            KWT   male     WHO allcause   80+ 0.785    1.93   0.8452 0.88(30,0.02)             -              1.01(9,0.06)             -            
-            KWT   both     WHO allcause   80+ 0.828    1.75   0.8651 0.83(30,0.02)             -             0.98(15,0.06)             -            
- KWT-nonKuwaiti female     WHO allcause   80+ 0.870    1.57   0.8911 0.88(30,0.02)             -             0.92(10,0.06)             -            
-            BHR   male     WHO allcause   80+ 0.932    1.36   0.8997 0.85(30,0.02)             -             0.91(20,0.06)             -            
-            KWT female     WHO allcause   80+ 0.890    1.57   0.9651 0.84(20,0.02)             -             0.96(30,0.06)             -            
-            SAU   male     WHO allcause   80+ 0.810    1.98   1.0302 0.85(30,0.02)             -             1.00(15,0.06)             -            
-            SAU   both     WHO allcause   80+ 0.897    1.94   1.2048 0.85(20,0.02)             -             0.92(12,0.06)             -            
-            BHR   both     WHO allcause   80+ 0.985    1.82   1.2075 0.88(30,0.02)             -             0.91(30,0.06)             -            
- KWT-nonKuwaiti   male ESP2013     flat   80+ 0.547   19.00   1.3780 1.05(30,0.02) 1.00(30,0.01)              1.42(9,0.08)  1.38(9,0.03)         yes
-            SAU female     WHO allcause   80+ 0.999    1.82   1.4297 0.86(30,0.02)             -             0.95(30,0.06)             -            
-            ARE   male ESP2013     flat   80+ 0.629   19.00   1.4577 1.03(20,0.02) 1.01(30,0.01)              1.44(7,0.08) 1.42(10,0.03)         yes
-            OMN   male     WHO allcause   80+ 0.871    2.66   1.4970 0.86(30,0.02)             -             0.92(12,0.06)             -            
-            ARE   both ESP2013     flat   80+ 0.667   19.00   1.6104 1.01(20,0.02) 1.01(30,0.01)             1.45(20,0.08)  1.38(7,0.03)         yes
-            QAT   male ESP2013     flat   80+ 0.674   19.00   1.6213 1.04(20,0.02) 1.04(30,0.01)        yes   1.66(7,0.08)  1.51(8,0.03)         yes
- KWT-nonKuwaiti   both ESP2013     flat   80+ 0.615   19.00   1.6641 1.00(30,0.02) 0.99(30,0.01)             1.36(10,0.07) 1.29(20,0.03)         yes
-            OMN   both     WHO allcause   80+ 0.931    2.73   1.7870 0.88(30,0.02)             -             0.97(30,0.06)             -            
-            ARE female ESP2013     flat   80+ 0.716   19.00   1.8697 1.00(30,0.02) 0.99(30,0.01)              1.48(8,0.08) 1.31(12,0.03)         yes
-            QAT   both ESP2013     flat   80+ 0.715   19.00   1.8732 1.02(15,0.02) 1.02(30,0.01)        yes  1.46(12,0.08)  1.43(9,0.03)         yes
-            OMN female     WHO allcause   80+ 0.986    2.50   2.0078 0.86(30,0.02)             -             0.88(30,0.06)             -            
-            ARE   male  US2000     flat   80+ 0.636   28.99   2.0555 0.96(30,0.02) 0.96(30,0.01)              1.22(9,0.07) 1.15(15,0.02)         yes
-            QAT   male  US2000     flat   80+ 0.682   28.99   2.2085 0.97(30,0.02) 0.96(30,0.01)             1.33(10,0.07) 1.19(12,0.02)         yes
- KWT-nonKuwaiti female ESP2013     flat   80+ 0.708   19.00   2.2431 0.99(30,0.02) 0.98(30,0.01)              1.28(6,0.07)  1.27(8,0.03)         yes
- KWT-nonKuwaiti   male  US2000     flat   80+ 0.554   28.99   2.2616 0.93(30,0.02) 0.92(30,0.01)             1.22(20,0.07) 1.05(30,0.02)            
-            ARE   both  US2000     flat   80+ 0.675   28.99   2.2713 0.95(30,0.02)             -             1.13(15,0.07)             -            
-            KWT   male ESP2013     flat   80+ 0.638   19.00   2.2719 0.93(30,0.02)             -             1.12(10,0.07)             -            
-            QAT female ESP2013     flat   80+ 0.767   19.00   2.4371 1.01(30,0.02) 0.99(30,0.01)              1.33(5,0.07) 1.24(10,0.02)         yes
-            KWT   both ESP2013     flat   80+ 0.673   19.00   2.4781 0.92(30,0.02)             -             1.13(15,0.07)             -            
-            QAT   both  US2000     flat   80+ 0.724   28.99   2.5440 0.96(30,0.02) 0.95(30,0.01)             1.22(20,0.07) 1.11(30,0.02)         yes
-            SAU   male ESP2013     flat   80+ 0.659   19.00   2.5676 0.95(30,0.02) 0.95(30,0.01)             1.27(30,0.07) 1.14(20,0.02)         yes
- KWT-nonKuwaiti   both  US2000     flat   80+ 0.623   28.99   2.6200 0.91(20,0.02)             -             1.06(20,0.07)             -            
-            ARE female  US2000     flat   80+ 0.725   28.99   2.6815 0.93(30,0.02) 0.94(30,0.01)             1.19(30,0.07) 1.05(30,0.02)            
-            OMN   male ESP2013     flat   80+ 0.709   19.00   2.8407 0.97(30,0.02) 0.95(30,0.01)             1.22(20,0.07) 1.14(10,0.02)         yes
-            BHR   male ESP2013     flat   80+ 0.758   19.00   2.8625 0.95(20,0.02) 0.95(30,0.01)             1.22(10,0.07) 1.12(10,0.02)         yes
-            KWT female ESP2013     flat   80+ 0.724   19.00   2.8835 0.93(20,0.02)             -             1.10(12,0.07)             -            
-            SAU   both ESP2013     flat   80+ 0.729   19.00   3.0770 0.94(15,0.02)             -             1.13(15,0.07)             -            
-            BHR   both ESP2013     flat   80+ 0.801   19.00   3.3275 0.97(30,0.02)             -             1.12(10,0.07)             -            
- KWT-nonKuwaiti female  US2000     flat   80+ 0.716   28.99   3.3593 0.91(30,0.02)             -             1.09(15,0.07)             -            
-            QAT female  US2000     flat   80+ 0.776   28.99   3.4180 0.93(15,0.02) 0.92(30,0.01)             1.14(15,0.07) 1.04(20,0.02)            
-            OMN   both ESP2013     flat   80+ 0.757   19.00   3.4446 0.95(30,0.02) 0.94(30,0.01)             1.16(15,0.07) 1.06(15,0.02)            
-            SAU   male  US2000     flat   80+ 0.667   28.99   3.9014 0.94(30,0.02)             -             1.07(30,0.07)             -            
-            SAU female ESP2013     flat   80+ 0.813   19.00   3.9344 0.95(30,0.02)             -              1.11(7,0.07)             -            
-            BHR female ESP2013     flat   80+ 0.846   19.00   4.0574 0.93(30,0.02)             -             1.05(30,0.06)             -            
-            KWT   male  US2000     flat   80+ 0.646   28.99   4.1705 0.85(30,0.02)             -             0.91(30,0.06)             -            
-            OMN   male  US2000     flat   80+ 0.717   28.99   4.2331 0.89(30,0.02)             -             1.08(12,0.07)             -            
-            KWT   both  US2000     flat   80+ 0.681   28.99   4.3990 0.90(30,0.02)             -             0.95(30,0.06)             -            
-            OMN female ESP2013     flat   80+ 0.802   19.00   4.4322 0.94(30,0.02)             -              1.09(9,0.07)             -            
-            MDV   male ESP2013     flat   80+ 0.807   19.00   4.5429 0.95(20,0.02)             -              1.10(8,0.07)             -            
-            BHR   male  US2000     flat   80+ 0.767   28.99   4.6487 0.92(30,0.02)             -             1.00(30,0.06)             -            
-            SAU   both  US2000     flat   80+ 0.738   28.99   4.6971 0.90(30,0.02)             -             0.98(20,0.06)             -            
-            MDV   both ESP2013     flat   80+ 0.821   19.00   4.8677 0.94(20,0.02)             -             1.10(12,0.07)             -            
-            KWT female  US2000     flat   80+ 0.733   28.99   4.8789 0.87(30,0.02)             -             0.99(20,0.06)             -            
-            OMN   both  US2000     flat   80+ 0.766   28.99   5.2982 0.90(30,0.02)             -             0.92(20,0.06)             -            
-            MDV female ESP2013     flat   80+ 0.839   19.00   5.3847 0.92(30,0.02)             -              1.07(7,0.07)             -            
-            MDV   male     WHO allcause 70-74 0.911    7.24   5.4832 0.90(20,0.02)             -             0.92(15,0.06)             -            
-            BHR   both  US2000     flat   80+ 0.811   28.99   5.5051 0.89(30,0.02)             -             0.98(20,0.06)             -            
-            JPN female     WHO     flat 00-04 0.868   10.29   5.6262 0.91(20,0.02)             -             1.00(30,0.06)             -            
-            JPN   both     WHO     flat 00-04 0.866   10.29   5.6616 0.93(30,0.02)             -             0.94(30,0.06)             -            
-            JPN   male     WHO     flat 00-04 0.864   10.29   5.6992 0.90(30,0.02)             -             0.96(15,0.06)             -            
-            MDV   both     WHO allcause 70-74 0.923    7.41   5.7048 0.90(30,0.02)             -             0.99(30,0.06)             -            
-            USA   both ESP2013 allcause 75-79 0.989    6.56   5.8230 0.89(30,0.02)             -             0.88(30,0.06)             -            
-            USA female ESP2013 allcause 75-79 0.918    6.78   5.8508 0.91(30,0.02)             -             0.93(30,0.06)             -            
-            BHR female     WHO allcause 75-79 0.969    8.19   5.8828 0.90(30,0.02)             -             0.96(10,0.06)             -            
-            MDV female     WHO allcause 70-74 0.936    7.55   5.9588 0.88(20,0.02)             -             0.89(30,0.06)             -            
-            SAU female  US2000     flat   80+ 0.822   28.99   6.1317 0.92(30,0.02)             -             1.02(30,0.06)             -            
-            BHR female  US2000     flat   80+ 0.856   28.99   6.9641 0.90(30,0.02)             -              0.90(9,0.06)             -            
-            USA   both     WHO     flat 00-04 0.918   10.29   7.0334 0.89(15,0.02)             -             0.88(10,0.06)             -            
-            USA female     WHO     flat 00-04 0.921   10.29   7.0377 0.89(20,0.02)             -             1.03(30,0.06)             -            
-            USA   male     WHO     flat 00-04 0.914   10.29   7.0392 0.87(30,0.02)             -             0.86(20,0.06)             -            
-            OMN female  US2000     flat   80+ 0.812   28.99   7.1707 0.88(30,0.02)             -             0.95(20,0.06)             -            
-            MDV   male  US2000     flat   80+ 0.791   28.99   7.5830 0.93(30,0.02)             -             0.99(30,0.06)             -            
-            JPN female     WHO allcause 00-04 0.868   51.13   7.6812 0.93(30,0.02)             -             1.03(15,0.06)             -            
-            ARE   male     WHO     flat   80+ 0.773   63.75   7.9853 0.88(20,0.02)             -             1.02(20,0.06)             -            
-            JPN female  US2000     flat 00-04 0.928   13.46   8.2720 0.94(20,0.02)             -             1.00(20,0.06)             -            
-            MDV   both  US2000     flat   80+ 0.818   28.99   8.3205 0.87(30,0.02)             -             1.00(30,0.06)             -            
-            JPN   both  US2000     flat 00-04 0.926   13.46   8.3697 0.92(30,0.02)             -             1.07(30,0.07)             -            
-            QAT   male     WHO     flat   80+ 0.829   63.75   8.4041 0.92(15,0.02)             -             1.00(30,0.06)             -            
-            JPN   male  US2000     flat 00-04 0.924   13.46   8.4853 0.92(30,0.02)             -             0.95(30,0.06)             -            
-            ARE   both     WHO     flat   80+ 0.821   63.75   8.7214 0.90(20,0.02)             -             0.98(15,0.06)             -            
-            USA female  US2000     flat 40-44 0.935   11.22   8.7326 0.88(30,0.02)             -             0.92(30,0.06)             -            
-            USA   both  US2000     flat 40-44 0.937   11.22   8.8436 0.93(20,0.02)             -             0.90(30,0.06)             -            
-            USA   male  US2000     flat 40-44 0.940   11.22   8.9929 0.94(30,0.02)             -             0.96(15,0.06)             -            
-            MDV female  US2000     flat   80+ 0.849   28.99   9.5646 0.90(30,0.02)             -             0.92(30,0.06)             -            
-            QAT   both     WHO     flat   80+ 0.880   63.75   9.6136 0.90(30,0.02)             -            0.95(5.5,0.06)             -            
-            ARE female     WHO     flat   80+ 0.881   63.75  10.2109 0.92(30,0.02)             -              0.94(7,0.06)             -            
- KWT-nonKuwaiti   male     WHO     flat   80+ 0.673   63.75  10.3634 0.90(30,0.02)             -             1.02(20,0.06)             -            
-            USA   male ESP2013     flat   80+ 0.881   19.00  10.9187 0.90(20,0.02)             -             0.89(30,0.06)             -            
-            JPN   both     WHO allcause 00-04 0.866   65.54  11.2458 0.94(30,0.02)             -             1.00(15,0.06)             -            
- KWT-nonKuwaiti   both     WHO     flat   80+ 0.757   63.75  11.6234 0.90(30,0.02)             -             0.98(12,0.06)             -            
-            QAT female     WHO     flat   80+ 0.943   63.75  13.0899 0.92(30,0.02)             -             1.02(15,0.06)             -            
-            USA female     WHO allcause 00-04 0.921   38.31  13.6098 0.89(30,0.02)             -             1.02(15,0.06)             -            
-            JPN female ESP2013     flat 00-04 0.973   19.00  14.2503 0.95(30,0.02)             -             0.96(15,0.06)             -            
- KWT-nonKuwaiti female     WHO     flat   80+ 0.870   63.75  14.3314 0.94(30,0.02)             -             1.00(30,0.06)             -            
-            JPN   both ESP2013     flat 00-04 0.971   19.00  14.5588 0.94(20,0.02)             -             1.06(20,0.07)             -            
-            JPN   male ESP2013     flat 00-04 0.969   19.00  14.9468 0.95(30,0.02)             -             1.06(30,0.06)             -            
-            JPN   male     WHO allcause 00-04 0.864   82.30  15.5724 0.93(30,0.02)             -             0.94(15,0.06)             -            
-            SAU   male     WHO     flat   80+ 0.810   63.75  16.2030 0.93(30,0.02)             -             0.98(12,0.06)             -            
-            USA   both     WHO allcause 00-04 0.918   41.49  16.5863 0.93(30,0.02)             -             0.96(30,0.06)             -            
-            USA   both ESP2013     flat 75-79 0.989   24.00  17.3501 0.94(30,0.02)             -             0.94(20,0.06)             -            
-            OMN   male     WHO     flat   80+ 0.871   63.75  17.4141 0.94(30,0.02)             -             0.98(30,0.06)             -            
-            USA female ESP2013     flat 75-79 0.918   24.00  18.9303 0.96(30,0.02)             -             0.97(30,0.06)             -            
-            SAU   both     WHO     flat   80+ 0.897   63.75  19.2409 0.94(30,0.02)             -             1.01(12,0.06)             -            
-            MDV   male     WHO     flat 70-74 0.911   44.27  19.6812 0.94(30,0.02)             -              1.01(8,0.06)             -            
-            USA   male     WHO allcause 00-04 0.914   44.76  19.8554 0.93(15,0.02)             -             0.92(15,0.06)             -            
-            BHR   male     WHO     flat   80+ 0.932   63.75  20.2358 0.93(30,0.02)             -              1.02(9,0.06)             -            
-            KWT   male     WHO     flat   80+ 0.785   63.75  20.2480 0.96(30,0.02)             -             0.96(20,0.06)             -            
-            KWT   both     WHO     flat   80+ 0.828   63.75  20.7524 0.93(30,0.02)             -             0.91(12,0.06)             -            
-            MDV   both     WHO     flat 70-74 0.923   44.27  21.3049 0.92(30,0.02)             -             0.95(15,0.06)             -            
-            OMN   both     WHO     flat   80+ 0.931   63.75  21.9219 0.94(30,0.02)             -             0.98(30,0.06)             -            
-            KWT female     WHO     flat   80+ 0.890   63.75  22.0642 0.94(30,0.02)             -             0.90(12,0.06)             -            
-            BHR   both     WHO     flat   80+ 0.985   63.75  23.9163 0.92(30,0.02)             -             0.94(30,0.06)             -            
-            MDV female     WHO     flat 70-74 0.936   44.27  24.2404 0.97(30,0.02)             -             0.99(12,0.06)             -            
-            SAU female     WHO     flat   80+ 0.999   63.75  24.6764 0.93(30,0.02)             -             1.02(20,0.06)             -            
-            JPN female  US2000 allcause 00-04 0.928  113.05  24.7093 0.93(20,0.02)             -             0.95(20,0.06)             -            
-            USA   both  US2000 allcause 40-44 0.937   42.30  28.9851 0.93(15,0.02)             -             0.99(30,0.06)             -            
-            BHR female     WHO     flat 75-79 0.969   64.81  29.4061 0.94(30,0.02)             -             0.98(30,0.06)             -            
-            USA female  US2000 allcause 40-44 0.935   49.16  29.4722 0.96(30,0.02)             -             0.99(30,0.06)             -            
-            OMN female     WHO     flat   80+ 0.986   63.75  29.7037 0.96(30,0.02)             -             1.03(30,0.06)             -            
-            USA   male  US2000 allcause 40-44 0.940   39.20  31.2100 0.96(30,0.02)             -             1.04(30,0.06)             -            
-            JPN   both  US2000 allcause 00-04 0.926  139.55  36.3172 0.96(12,0.02)             -             1.01(30,0.06)             -            
-            JPN   male  US2000 allcause 00-04 0.924  172.94  53.7274 0.94(12,0.02)             -             0.99(20,0.06)             -            
-            JPN female ESP2013 allcause 00-04 0.973  227.74  91.5286 0.98(30,0.02)             -              0.97(9,0.06)             -            
-            JPN   both ESP2013 allcause 00-04 0.971  280.95 136.9966 0.96(30,0.02)             -              0.97(3,0.06)             -            
-            JPN   male ESP2013 allcause 00-04 0.969  348.68 207.8556  0.99(6,0.02) 0.98(30,0.01)              1.17(6,0.07) 1.03(30,0.02)            
+-- C, full table sorted by kappa_V: screening maximum of the ratio over the grid of the level (theta_M at the maximum, SE); recheck maximum
+   if rechecked at that level; 'yes' = recheck above alpha/2 by more than 3 SE at some theta_M --
+            pop    sex     std  pattern     M r_2nd kappa_c  kappa_V      scr_0.05 rck_0.05 above_0.05      scr_0.01      rck_0.01 above_0.01      scr_0.001     rck_0.001 above_0.001
+            QAT   male ESP2013 allcause   80+ 0.674    0.49   0.2087 0.83(30,0.01)        -            0.87(30,0.02)             -              1.01(9,0.06)             -            
+            QAT   male  US2000 allcause   80+ 0.682    0.53   0.2095 0.84(30,0.01)        -            0.88(30,0.02)             -             1.09(30,0.07)             -            
+            ARE   male ESP2013 allcause   80+ 0.629    0.61   0.2112 0.83(30,0.01)        -            0.89(30,0.02) 0.90(30,0.01)              1.27(9,0.07) 1.13(10,0.02)         yes
+            ARE   male  US2000 allcause   80+ 0.636    0.66   0.2133 0.86(30,0.01)        -            0.89(30,0.02) 0.91(30,0.01)              1.41(9,0.08)  1.26(9,0.03)         yes
+            ARE   both ESP2013 allcause   80+ 0.667    0.59   0.2230 0.83(30,0.01)        -            0.88(30,0.02)             -             1.12(10,0.07)             -            
+            ARE   both  US2000 allcause   80+ 0.675    0.63   0.2250 0.85(30,0.01)        -            0.92(30,0.02) 0.90(30,0.01)              1.28(5,0.07)  1.17(7,0.02)         yes
+            ARE female ESP2013 allcause   80+ 0.716    0.53   0.2338 0.82(30,0.01)        -            0.84(30,0.02)             -             0.99(30,0.06)             -            
+            ARE female  US2000 allcause   80+ 0.725    0.56   0.2351 0.84(30,0.01)        -            0.86(30,0.02)             -            1.07(5.5,0.07)             -            
+            QAT   both  US2000 allcause   80+ 0.724    0.53   0.2354 0.84(30,0.01)        -            0.87(30,0.02)             -             1.06(30,0.07)             -            
+            QAT   both ESP2013 allcause   80+ 0.715    0.50   0.2356 0.84(30,0.01)        -            0.84(30,0.02)             -             0.99(20,0.06)             -            
+ KWT-nonKuwaiti   male ESP2013 allcause   80+ 0.547    0.98   0.2679 0.86(30,0.01)        -            0.94(30,0.02) 0.94(30,0.01)              1.40(7,0.07)  1.41(8,0.03)         yes
+ KWT-nonKuwaiti   male  US2000 allcause   80+ 0.554    1.10   0.2772 0.86(30,0.01)        -            0.94(30,0.02) 0.97(30,0.01)              1.67(9,0.08)  1.53(8,0.03)         yes
+            QAT female  US2000 allcause   80+ 0.776    0.54   0.2793 0.82(30,0.01)        -            0.82(30,0.02)             -             0.90(20,0.06)             -            
+            QAT female ESP2013 allcause   80+ 0.767    0.53   0.2811 0.81(30,0.01)        -            0.81(30,0.02)             -             0.85(30,0.06)             -            
+ KWT-nonKuwaiti   both ESP2013 allcause   80+ 0.615    0.95   0.3313 0.85(30,0.01)        -            0.90(30,0.02) 0.91(30,0.01)              1.25(9,0.07) 1.18(10,0.02)         yes
+ KWT-nonKuwaiti   both  US2000 allcause   80+ 0.623    1.04   0.3366 0.84(30,0.01)        -            0.89(30,0.02) 0.93(30,0.01)              1.36(9,0.07)  1.28(9,0.03)         yes
+            KWT   male ESP2013 allcause   80+ 0.638    0.98   0.3370 0.86(30,0.01)        -            0.95(30,0.02) 0.91(30,0.01)             1.19(12,0.07) 1.20(10,0.02)         yes
+            KWT   male  US2000 allcause   80+ 0.646    1.10   0.3602 0.87(30,0.01)        -            0.93(30,0.02) 0.92(30,0.01)             1.29(12,0.07) 1.21(10,0.02)         yes
+            KWT   both ESP2013 allcause   80+ 0.673    0.95   0.3812 0.82(30,0.01)        -            0.85(20,0.02)             -             1.05(12,0.06)             -            
+            QAT   male     WHO allcause   80+ 0.829    0.85   0.3876 0.85(30,0.01)        -            0.90(30,0.02)             -             1.07(15,0.07)             -            
+            KWT   both  US2000 allcause   80+ 0.681    1.04   0.3955 0.84(30,0.01)        -            0.89(30,0.02) 0.90(30,0.01)              1.19(9,0.07) 1.08(10,0.02)         yes
+            ARE   male     WHO allcause   80+ 0.773    1.09   0.4040 0.86(30,0.01)        -            0.94(30,0.02) 0.91(30,0.01)              1.40(8,0.07)  1.19(8,0.02)         yes
+            ARE   both     WHO allcause   80+ 0.821    1.03   0.4251 0.87(30,0.01)        -            0.90(30,0.02) 0.91(30,0.01)              1.34(9,0.07) 1.12(15,0.02)         yes
+            ARE female     WHO allcause   80+ 0.881    0.88   0.4402 0.84(30,0.01)        -            0.89(30,0.02)             -             1.06(15,0.07)             -            
+            QAT   both     WHO allcause   80+ 0.880    0.84   0.4404 0.84(30,0.01)        -            0.90(30,0.02)             -              1.07(9,0.07)             -            
+            BHR   male ESP2013 allcause   80+ 0.758    0.82   0.4434 0.84(30,0.01)        -            0.85(30,0.02)             -             0.96(20,0.06)             -            
+ KWT-nonKuwaiti female  US2000 allcause   80+ 0.716    0.98   0.4445 0.84(30,0.01)        -            0.85(30,0.02)             -             1.03(15,0.06)             -            
+            BHR   male  US2000 allcause   80+ 0.767    0.86   0.4447 0.85(30,0.01)        -            0.84(30,0.02)             -             0.97(30,0.06)             -            
+ KWT-nonKuwaiti female ESP2013 allcause   80+ 0.708    0.93   0.4470 0.83(30,0.01)        -            0.85(30,0.02)             -             0.96(20,0.06)             -            
+            SAU   male ESP2013 allcause   80+ 0.659    1.08   0.4510 0.85(30,0.01)        -            0.88(30,0.02)             -             1.01(10,0.06)             -            
+            SAU   male  US2000 allcause   80+ 0.667    1.17   0.4520 0.84(30,0.01)        -            0.89(30,0.02) 0.89(30,0.01)             1.18(10,0.07) 1.09(15,0.02)         yes
+            KWT female ESP2013 allcause   80+ 0.724    0.93   0.4612 0.84(30,0.01)        -            0.83(20,0.02)             -             1.02(30,0.06)             -            
+            KWT female  US2000 allcause   80+ 0.733    0.98   0.4638 0.82(30,0.01)        -            0.85(30,0.02)             -             0.93(15,0.06)             -            
+            MDV female ESP2013 allcause   80+ 0.839    0.75   0.5152 0.83(30,0.01)        -            0.83(30,0.02)             -             0.79(30,0.06)             -            
+            MDV female  US2000 allcause   80+ 0.849    0.78   0.5245 0.83(30,0.01)        -            0.82(30,0.02)             -             0.80(15,0.06)             -            
+            MDV   both ESP2013 allcause   80+ 0.821    0.82   0.5257 0.83(30,0.01)        -            0.81(30,0.02)             -             0.86(20,0.06)             -            
+            SAU   both ESP2013 allcause   80+ 0.729    1.08   0.5282 0.85(30,0.01)        -            0.84(30,0.02)             -             0.85(10,0.06)             -            
+            SAU   both  US2000 allcause   80+ 0.738    1.16   0.5295 0.83(30,0.01)        -            0.89(30,0.02)             -             1.08(20,0.07)             -            
+            MDV   male ESP2013 allcause   80+ 0.807    0.87   0.5321 0.82(30,0.01)        -            0.79(30,0.02)             -             0.88(30,0.06)             -            
+            MDV   both  US2000 allcause   80+ 0.818    0.87   0.5348 0.83(30,0.01)        -            0.83(30,0.02)             -             0.82(30,0.06)             -            
+            BHR   both ESP2013 allcause   80+ 0.801    1.03   0.5361 0.84(30,0.01)        -            0.85(30,0.02)             -              0.98(9,0.06)             -            
+            MDV   male  US2000 allcause   80+ 0.791    0.93   0.5394 0.84(30,0.01)        -            0.87(30,0.02)             -             1.00(30,0.06)             -            
+            QAT female     WHO allcause   80+ 0.943    0.84   0.5400 0.84(30,0.01)        -            0.83(30,0.02)             -             0.87(12,0.06)             -            
+            BHR   both  US2000 allcause   80+ 0.811    1.10   0.5406 0.86(30,0.01)        -            0.89(30,0.02)             -             1.02(15,0.06)             -            
+ KWT-nonKuwaiti   male     WHO allcause   80+ 0.673    1.93   0.5775 0.88(30,0.01)        -            0.97(30,0.02) 0.95(30,0.01)              1.36(8,0.07) 1.27(10,0.03)         yes
+            SAU female ESP2013 allcause   80+ 0.813    1.06   0.6271 0.83(30,0.01)        -            0.85(30,0.02)             -             0.86(12,0.06)             -            
+            SAU female  US2000 allcause   80+ 0.822    1.12   0.6285 0.84(30,0.01)        -            0.83(30,0.02)             -             0.84(20,0.06)             -            
+            OMN   male  US2000 allcause   80+ 0.717    1.55   0.6293 0.85(30,0.01)        -            0.90(30,0.02)             -             1.10(30,0.07)             -            
+            OMN   male ESP2013 allcause   80+ 0.709    1.43   0.6310 0.83(30,0.01)        -            0.85(30,0.02)             -             1.05(20,0.06)             -            
+ KWT-nonKuwaiti   both     WHO allcause   80+ 0.757    1.75   0.6788 0.85(30,0.01)        -            0.91(30,0.02) 0.90(30,0.01)              1.20(9,0.07) 1.14(15,0.02)         yes
+            BHR female ESP2013 allcause   80+ 0.846    1.36   0.6854 0.85(30,0.01)        -            0.87(20,0.02)             -             0.96(30,0.06)             -            
+            BHR female  US2000 allcause   80+ 0.856    1.49   0.7130 0.84(30,0.01)        -            0.88(30,0.02)             -             0.95(12,0.06)             -            
+            OMN   both ESP2013 allcause   80+ 0.757    1.48   0.7237 0.86(30,0.01)        -            0.87(30,0.02)             -              0.96(8,0.06)             -            
+            OMN   both  US2000 allcause   80+ 0.766    1.59   0.7291 0.84(30,0.01)        -            0.84(30,0.02)             -             1.05(30,0.06)             -            
+            OMN female ESP2013 allcause   80+ 0.802    1.39   0.7936 0.84(30,0.01)        -            0.85(30,0.02)             -             0.86(30,0.06)             -            
+            OMN female  US2000 allcause   80+ 0.812    1.48   0.8044 0.85(30,0.01)        -            0.83(30,0.02)             -             0.88(12,0.06)             -            
+            USA   male ESP2013 allcause   80+ 0.881    1.20   0.8266 0.84(30,0.01)        -            0.83(30,0.02)             -             0.82(30,0.06)             -            
+            KWT   male     WHO allcause   80+ 0.785    1.93   0.8452 0.85(30,0.01)        -            0.88(30,0.02)             -              1.01(9,0.06)             -            
+            KWT   both     WHO allcause   80+ 0.828    1.75   0.8651 0.85(30,0.01)        -            0.83(30,0.02)             -             0.98(15,0.06)             -            
+ KWT-nonKuwaiti female     WHO allcause   80+ 0.870    1.57   0.8911 0.86(30,0.01)        -            0.88(30,0.02)             -             0.92(10,0.06)             -            
+            BHR   male     WHO allcause   80+ 0.932    1.36   0.8997 0.84(30,0.01)        -            0.85(30,0.02)             -             0.91(20,0.06)             -            
+            KWT female     WHO allcause   80+ 0.890    1.57   0.9651 0.83(30,0.01)        -            0.84(20,0.02)             -             0.96(30,0.06)             -            
+            SAU   male     WHO allcause   80+ 0.810    1.98   1.0302 0.86(30,0.01)        -            0.85(30,0.02)             -             1.00(15,0.06)             -            
+            SAU   both     WHO allcause   80+ 0.897    1.94   1.2048 0.86(30,0.01)        -            0.85(20,0.02)             -             0.92(12,0.06)             -            
+            BHR   both     WHO allcause   80+ 0.985    1.82   1.2075 0.87(30,0.01)        -            0.88(30,0.02)             -             0.91(30,0.06)             -            
+ KWT-nonKuwaiti   male ESP2013     flat   80+ 0.547   19.00   1.3780 0.91(30,0.01)        -            1.05(30,0.02) 1.00(30,0.01)              1.42(9,0.08)  1.38(9,0.03)         yes
+            SAU female     WHO allcause   80+ 0.999    1.82   1.4297 0.87(30,0.01)        -            0.86(30,0.02)             -             0.95(30,0.06)             -            
+            ARE   male ESP2013     flat   80+ 0.629   19.00   1.4577 0.90(30,0.01)        -            1.03(20,0.02) 1.01(30,0.01)              1.44(7,0.08) 1.42(10,0.03)         yes
+            OMN   male     WHO allcause   80+ 0.871    2.66   1.4970 0.87(30,0.01)        -            0.86(30,0.02)             -             0.92(12,0.06)             -            
+            ARE   both ESP2013     flat   80+ 0.667   19.00   1.6104 0.91(30,0.01)        -            1.01(20,0.02) 1.01(30,0.01)             1.45(20,0.08)  1.38(7,0.03)         yes
+            QAT   male ESP2013     flat   80+ 0.674   19.00   1.6213 0.92(30,0.01)        -            1.04(20,0.02) 1.04(30,0.01)        yes   1.66(7,0.08)  1.51(8,0.03)         yes
+ KWT-nonKuwaiti   both ESP2013     flat   80+ 0.615   19.00   1.6641 0.91(30,0.01)        -            1.00(30,0.02) 0.99(30,0.01)             1.36(10,0.07) 1.29(20,0.03)         yes
+            OMN   both     WHO allcause   80+ 0.931    2.73   1.7870 0.88(30,0.01)        -            0.88(30,0.02)             -             0.97(30,0.06)             -            
+            ARE female ESP2013     flat   80+ 0.716   19.00   1.8697 0.92(30,0.01)        -            1.00(30,0.02) 0.99(30,0.01)              1.48(8,0.08) 1.31(12,0.03)         yes
+            QAT   both ESP2013     flat   80+ 0.715   19.00   1.8732 0.90(30,0.01)        -            1.02(15,0.02) 1.02(30,0.01)        yes  1.46(12,0.08)  1.43(9,0.03)         yes
+            OMN female     WHO allcause   80+ 0.986    2.50   2.0078 0.86(30,0.01)        -            0.86(30,0.02)             -             0.88(30,0.06)             -            
+            ARE   male  US2000     flat   80+ 0.636   28.99   2.0555 0.88(30,0.01)        -            0.96(30,0.02) 0.96(30,0.01)              1.22(9,0.07) 1.15(15,0.02)         yes
+            QAT   male  US2000     flat   80+ 0.682   28.99   2.2085 0.88(30,0.01)        -            0.97(30,0.02) 0.96(30,0.01)             1.33(10,0.07) 1.19(12,0.02)         yes
+ KWT-nonKuwaiti female ESP2013     flat   80+ 0.708   19.00   2.2431 0.91(30,0.01)        -            0.99(30,0.02) 0.98(30,0.01)              1.28(6,0.07)  1.27(8,0.03)         yes
+ KWT-nonKuwaiti   male  US2000     flat   80+ 0.554   28.99   2.2616 0.88(30,0.01)        -            0.93(30,0.02) 0.92(30,0.01)             1.22(20,0.07) 1.05(30,0.02)            
+            ARE   both  US2000     flat   80+ 0.675   28.99   2.2713 0.90(30,0.01)        -            0.95(30,0.02)             -             1.13(15,0.07)             -            
+            KWT   male ESP2013     flat   80+ 0.638   19.00   2.2719 0.89(30,0.01)        -            0.93(30,0.02)             -             1.12(10,0.07)             -            
+            QAT female ESP2013     flat   80+ 0.767   19.00   2.4371 0.90(30,0.01)        -            1.01(30,0.02) 0.99(30,0.01)              1.33(5,0.07) 1.24(10,0.02)         yes
+            KWT   both ESP2013     flat   80+ 0.673   19.00   2.4781 0.89(30,0.01)        -            0.92(30,0.02)             -             1.13(15,0.07)             -            
+            QAT   both  US2000     flat   80+ 0.724   28.99   2.5440 0.89(30,0.01)        -            0.96(30,0.02) 0.95(30,0.01)             1.22(20,0.07) 1.11(30,0.02)         yes
+            SAU   male ESP2013     flat   80+ 0.659   19.00   2.5676 0.88(30,0.01)        -            0.95(30,0.02) 0.95(30,0.01)             1.27(30,0.07) 1.14(20,0.02)         yes
+ KWT-nonKuwaiti   both  US2000     flat   80+ 0.623   28.99   2.6200 0.87(30,0.01)        -            0.91(20,0.02)             -             1.06(20,0.07)             -            
+            ARE female  US2000     flat   80+ 0.725   28.99   2.6815 0.88(30,0.01)        -            0.93(30,0.02) 0.94(30,0.01)             1.19(30,0.07) 1.05(30,0.02)            
+            OMN   male ESP2013     flat   80+ 0.709   19.00   2.8407 0.91(30,0.01)        -            0.97(30,0.02) 0.95(30,0.01)             1.22(20,0.07) 1.14(10,0.02)         yes
+            BHR   male ESP2013     flat   80+ 0.758   19.00   2.8625 0.91(30,0.01)        -            0.95(20,0.02) 0.95(30,0.01)             1.22(10,0.07) 1.12(10,0.02)         yes
+            KWT female ESP2013     flat   80+ 0.724   19.00   2.8835 0.89(30,0.01)        -            0.93(20,0.02)             -             1.10(12,0.07)             -            
+            SAU   both ESP2013     flat   80+ 0.729   19.00   3.0770 0.91(30,0.01)        -            0.94(15,0.02)             -             1.13(15,0.07)             -            
+            BHR   both ESP2013     flat   80+ 0.801   19.00   3.3275 0.91(30,0.01)        -            0.97(30,0.02)             -             1.12(10,0.07)             -            
+ KWT-nonKuwaiti female  US2000     flat   80+ 0.716   28.99   3.3593 0.89(30,0.01)        -            0.91(30,0.02)             -             1.09(15,0.07)             -            
+            QAT female  US2000     flat   80+ 0.776   28.99   3.4180 0.89(30,0.01)        -            0.93(15,0.02) 0.92(30,0.01)             1.14(15,0.07) 1.04(20,0.02)            
+            OMN   both ESP2013     flat   80+ 0.757   19.00   3.4446 0.91(30,0.01)        -            0.95(30,0.02) 0.94(30,0.01)             1.16(15,0.07) 1.06(15,0.02)            
+            SAU   male  US2000     flat   80+ 0.667   28.99   3.9014 0.88(30,0.01)        -            0.94(30,0.02)             -             1.07(30,0.07)             -            
+            SAU female ESP2013     flat   80+ 0.813   19.00   3.9344 0.90(30,0.01)        -            0.95(30,0.02)             -              1.11(7,0.07)             -            
+            BHR female ESP2013     flat   80+ 0.846   19.00   4.0574 0.91(30,0.01)        -            0.93(30,0.02)             -             1.05(30,0.06)             -            
+            KWT   male  US2000     flat   80+ 0.646   28.99   4.1705 0.86(30,0.01)        -            0.85(30,0.02)             -             0.91(30,0.06)             -            
+            OMN   male  US2000     flat   80+ 0.717   28.99   4.2331 0.90(30,0.01)        -            0.89(30,0.02)             -             1.08(12,0.07)             -            
+            KWT   both  US2000     flat   80+ 0.681   28.99   4.3990 0.88(30,0.01)        -            0.90(30,0.02)             -             0.95(30,0.06)             -            
+            OMN female ESP2013     flat   80+ 0.802   19.00   4.4322 0.91(30,0.01)        -            0.94(30,0.02)             -              1.09(9,0.07)             -            
+            MDV   male ESP2013     flat   80+ 0.807   19.00   4.5429 0.90(30,0.01)        -            0.95(20,0.02)             -              1.10(8,0.07)             -            
+            BHR   male  US2000     flat   80+ 0.767   28.99   4.6487 0.89(30,0.01)        -            0.92(30,0.02)             -             1.00(30,0.06)             -            
+            SAU   both  US2000     flat   80+ 0.738   28.99   4.6971 0.88(30,0.01)        -            0.90(30,0.02)             -             0.98(20,0.06)             -            
+            MDV   both ESP2013     flat   80+ 0.821   19.00   4.8677 0.89(30,0.01)        -            0.94(20,0.02)             -             1.10(12,0.07)             -            
+            KWT female  US2000     flat   80+ 0.733   28.99   4.8789 0.88(30,0.01)        -            0.87(30,0.02)             -             0.99(20,0.06)             -            
+            OMN   both  US2000     flat   80+ 0.766   28.99   5.2982 0.89(30,0.01)        -            0.90(30,0.02)             -             0.92(20,0.06)             -            
+            MDV female ESP2013     flat   80+ 0.839   19.00   5.3847 0.91(30,0.01)        -            0.92(30,0.02)             -              1.07(7,0.07)             -            
+            MDV   male     WHO allcause 70-74 0.911    7.24   5.4832 0.90(30,0.01)        -            0.90(20,0.02)             -             0.92(15,0.06)             -            
+            BHR   both  US2000     flat   80+ 0.811   28.99   5.5051 0.90(30,0.01)        -            0.89(30,0.02)             -             0.98(20,0.06)             -            
+            JPN female     WHO     flat 00-04 0.868   10.29   5.6262 0.91(30,0.01)        -            0.91(20,0.02)             -             1.00(30,0.06)             -            
+            JPN   both     WHO     flat 00-04 0.866   10.29   5.6616 0.91(30,0.01)        -            0.93(30,0.02)             -             0.94(30,0.06)             -            
+            JPN   male     WHO     flat 00-04 0.864   10.29   5.6992 0.90(30,0.01)        -            0.90(30,0.02)             -             0.96(15,0.06)             -            
+            MDV   both     WHO allcause 70-74 0.923    7.41   5.7048 0.91(30,0.01)        -            0.90(30,0.02)             -             0.99(30,0.06)             -            
+            USA   both ESP2013 allcause 75-79 0.989    6.56   5.8230 0.92(30,0.01)        -            0.89(30,0.02)             -             0.88(30,0.06)             -            
+            USA female ESP2013 allcause 75-79 0.918    6.78   5.8508 0.91(30,0.01)        -            0.91(30,0.02)             -             0.93(30,0.06)             -            
+            BHR female     WHO allcause 75-79 0.969    8.19   5.8828 0.92(30,0.01)        -            0.90(30,0.02)             -             0.96(10,0.06)             -            
+            MDV female     WHO allcause 70-74 0.936    7.55   5.9588 0.90(30,0.01)        -            0.88(20,0.02)             -             0.89(30,0.06)             -            
+            SAU female  US2000     flat   80+ 0.822   28.99   6.1317 0.90(30,0.01)        -            0.92(30,0.02)             -             1.02(30,0.06)             -            
+            BHR female  US2000     flat   80+ 0.856   28.99   6.9641 0.90(30,0.01)        -            0.90(30,0.02)             -              0.90(9,0.06)             -            
+            USA   both     WHO     flat 00-04 0.918   10.29   7.0334 0.91(30,0.01)        -            0.89(15,0.02)             -             0.88(10,0.06)             -            
+            USA female     WHO     flat 00-04 0.921   10.29   7.0377 0.91(30,0.01)        -            0.89(20,0.02)             -             1.03(30,0.06)             -            
+            USA   male     WHO     flat 00-04 0.914   10.29   7.0392 0.90(30,0.01)        -            0.87(30,0.02)             -             0.86(20,0.06)             -            
+            OMN female  US2000     flat   80+ 0.812   28.99   7.1707 0.91(30,0.01)        -            0.88(30,0.02)             -             0.95(20,0.06)             -            
+            MDV   male  US2000     flat   80+ 0.791   28.99   7.5830 0.90(30,0.01)        -            0.93(30,0.02)             -             0.99(30,0.06)             -            
+            JPN female     WHO allcause 00-04 0.868   51.13   7.6812 0.91(30,0.01)        -            0.93(30,0.02)             -             1.03(15,0.06)             -            
+            ARE   male     WHO     flat   80+ 0.773   63.75   7.9853 0.90(30,0.01)        -            0.88(20,0.02)             -             1.02(20,0.06)             -            
+            JPN female  US2000     flat 00-04 0.928   13.46   8.2720 0.93(30,0.01)        -            0.94(20,0.02)             -             1.00(20,0.06)             -            
+            MDV   both  US2000     flat   80+ 0.818   28.99   8.3205 0.91(30,0.01)        -            0.87(30,0.02)             -             1.00(30,0.06)             -            
+            JPN   both  US2000     flat 00-04 0.926   13.46   8.3697 0.92(30,0.01)        -            0.92(30,0.02)             -             1.07(30,0.07)             -            
+            QAT   male     WHO     flat   80+ 0.829   63.75   8.4041 0.91(30,0.01)        -            0.92(15,0.02)             -             1.00(30,0.06)             -            
+            JPN   male  US2000     flat 00-04 0.924   13.46   8.4853 0.92(30,0.01)        -            0.92(30,0.02)             -             0.95(30,0.06)             -            
+            ARE   both     WHO     flat   80+ 0.821   63.75   8.7214 0.90(20,0.01)        -            0.90(20,0.02)             -             0.98(15,0.06)             -            
+            USA female  US2000     flat 40-44 0.935   11.22   8.7326 0.92(30,0.01)        -            0.88(30,0.02)             -             0.92(30,0.06)             -            
+            USA   both  US2000     flat 40-44 0.937   11.22   8.8436 0.92(20,0.01)        -            0.93(20,0.02)             -             0.90(30,0.06)             -            
+            USA   male  US2000     flat 40-44 0.940   11.22   8.9929 0.93(30,0.01)        -            0.94(30,0.02)             -             0.96(15,0.06)             -            
+            MDV female  US2000     flat   80+ 0.849   28.99   9.5646 0.91(30,0.01)        -            0.90(30,0.02)             -             0.92(30,0.06)             -            
+            QAT   both     WHO     flat   80+ 0.880   63.75   9.6136 0.91(30,0.01)        -            0.90(30,0.02)             -            0.95(5.5,0.06)             -            
+            ARE female     WHO     flat   80+ 0.881   63.75  10.2109 0.92(30,0.01)        -            0.92(30,0.02)             -              0.94(7,0.06)             -            
+ KWT-nonKuwaiti   male     WHO     flat   80+ 0.673   63.75  10.3634 0.90(30,0.01)        -            0.90(30,0.02)             -             1.02(20,0.06)             -            
+            USA   male ESP2013     flat   80+ 0.881   19.00  10.9187 0.92(30,0.01)        -            0.90(20,0.02)             -             0.89(30,0.06)             -            
+            JPN   both     WHO allcause 00-04 0.866   65.54  11.2458 0.92(30,0.01)        -            0.94(30,0.02)             -             1.00(15,0.06)             -            
+ KWT-nonKuwaiti   both     WHO     flat   80+ 0.757   63.75  11.6234 0.92(30,0.01)        -            0.90(30,0.02)             -             0.98(12,0.06)             -            
+            QAT female     WHO     flat   80+ 0.943   63.75  13.0899 0.93(30,0.01)        -            0.92(30,0.02)             -             1.02(15,0.06)             -            
+            USA female     WHO allcause 00-04 0.921   38.31  13.6098 0.92(30,0.01)        -            0.89(30,0.02)             -             1.02(15,0.06)             -            
+            JPN female ESP2013     flat 00-04 0.973   19.00  14.2503 0.95(30,0.01)        -            0.95(30,0.02)             -             0.96(15,0.06)             -            
+ KWT-nonKuwaiti female     WHO     flat   80+ 0.870   63.75  14.3314 0.92(30,0.01)        -            0.94(30,0.02)             -             1.00(30,0.06)             -            
+            JPN   both ESP2013     flat 00-04 0.971   19.00  14.5588 0.94(20,0.01)        -            0.94(20,0.02)             -             1.06(20,0.07)             -            
+            JPN   male ESP2013     flat 00-04 0.969   19.00  14.9468 0.95(30,0.01)        -            0.95(30,0.02)             -             1.06(30,0.06)             -            
+            JPN   male     WHO allcause 00-04 0.864   82.30  15.5724 0.92(30,0.01)        -            0.93(30,0.02)             -             0.94(15,0.06)             -            
+            SAU   male     WHO     flat   80+ 0.810   63.75  16.2030 0.94(30,0.01)        -            0.93(30,0.02)             -             0.98(12,0.06)             -            
+            USA   both     WHO allcause 00-04 0.918   41.49  16.5863 0.93(30,0.01)        -            0.93(30,0.02)             -             0.96(30,0.06)             -            
+            USA   both ESP2013     flat 75-79 0.989   24.00  17.3501 0.93(30,0.01)        -            0.94(30,0.02)             -             0.94(20,0.06)             -            
+            OMN   male     WHO     flat   80+ 0.871   63.75  17.4141 0.92(30,0.01)        -            0.94(30,0.02)             -             0.98(30,0.06)             -            
+            USA female ESP2013     flat 75-79 0.918   24.00  18.9303 0.95(30,0.01)        -            0.96(30,0.02)             -             0.97(30,0.06)             -            
+            SAU   both     WHO     flat   80+ 0.897   63.75  19.2409 0.93(30,0.01)        -            0.94(30,0.02)             -             1.01(12,0.06)             -            
+            MDV   male     WHO     flat 70-74 0.911   44.27  19.6812 0.93(30,0.01)        -            0.94(30,0.02)             -              1.01(8,0.06)             -            
+            USA   male     WHO allcause 00-04 0.914   44.76  19.8554 0.94(30,0.01)        -            0.93(15,0.02)             -             0.92(15,0.06)             -            
+            BHR   male     WHO     flat   80+ 0.932   63.75  20.2358 0.94(30,0.01)        -            0.93(30,0.02)             -              1.02(9,0.06)             -            
+            KWT   male     WHO     flat   80+ 0.785   63.75  20.2480 0.92(30,0.01)        -            0.96(30,0.02)             -             0.96(20,0.06)             -            
+            KWT   both     WHO     flat   80+ 0.828   63.75  20.7524 0.92(20,0.01)        -            0.93(30,0.02)             -             0.91(12,0.06)             -            
+            MDV   both     WHO     flat 70-74 0.923   44.27  21.3049 0.94(30,0.01)        -            0.92(30,0.02)             -             0.95(15,0.06)             -            
+            OMN   both     WHO     flat   80+ 0.931   63.75  21.9219 0.93(30,0.01)        -            0.94(30,0.02)             -             0.98(30,0.06)             -            
+            KWT female     WHO     flat   80+ 0.890   63.75  22.0642 0.93(30,0.01)        -            0.94(30,0.02)             -             0.90(12,0.06)             -            
+            BHR   both     WHO     flat   80+ 0.985   63.75  23.9163 0.95(30,0.01)        -            0.92(30,0.02)             -             0.94(30,0.06)             -            
+            MDV female     WHO     flat 70-74 0.936   44.27  24.2404 0.95(30,0.01)        -            0.97(30,0.02)             -             0.99(12,0.06)             -            
+            SAU female     WHO     flat   80+ 0.999   63.75  24.6764 0.95(30,0.01)        -            0.93(30,0.02)             -             1.02(20,0.06)             -            
+            JPN female  US2000 allcause 00-04 0.928  113.05  24.7093 0.93(30,0.01)        -            0.93(20,0.02)             -             0.95(20,0.06)             -            
+            USA   both  US2000 allcause 40-44 0.937   42.30  28.9851 0.95(30,0.01)        -            0.93(15,0.02)             -             0.99(30,0.06)             -            
+            BHR female     WHO     flat 75-79 0.969   64.81  29.4061 0.95(30,0.01)        -            0.94(30,0.02)             -             0.98(30,0.06)             -            
+            USA female  US2000 allcause 40-44 0.935   49.16  29.4722 0.95(30,0.01)        -            0.96(30,0.02)             -             0.99(30,0.06)             -            
+            OMN female     WHO     flat   80+ 0.986   63.75  29.7037 0.94(20,0.01)        -            0.96(30,0.02)             -             1.03(30,0.06)             -            
+            USA   male  US2000 allcause 40-44 0.940   39.20  31.2100 0.97(30,0.01)        -            0.96(30,0.02)             -             1.04(30,0.06)             -            
+            JPN   both  US2000 allcause 00-04 0.926  139.55  36.3172 0.95(30,0.01)        -            0.96(12,0.02)             -             1.01(30,0.06)             -            
+            JPN   male  US2000 allcause 00-04 0.924  172.94  53.7274 0.94(12,0.01)        -            0.94(12,0.02)             -             0.99(20,0.06)             -            
+            JPN female ESP2013 allcause 00-04 0.973  227.74  91.5286 0.98(30,0.01)        -            0.98(30,0.02)             -              0.97(9,0.06)             -            
+            JPN   both ESP2013 allcause 00-04 0.971  280.95 136.9966 0.98(15,0.01)        -            0.96(30,0.02)             -              0.97(3,0.06)             -            
+            JPN   male ESP2013 allcause 00-04 0.969  348.68 207.8556 0.98(12,0.01)        -             0.99(6,0.02) 0.98(30,0.01)              1.17(6,0.07) 1.03(30,0.02)            
 
-[total elapsed 656 s]
+[total elapsed 1895 s]

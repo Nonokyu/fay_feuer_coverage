@@ -1,6 +1,6 @@
-# The configurations calibrated to public data (Section 6 and Appendix S3 of the Supporting Information) at the 99% and
-# 99.9% levels, with the 95% level as a reference.  Companion of R/03_realistic_example.R, which computes
-# the 95% level only; that script is not changed.
+# The configurations calibrated to public data (Section 6 and Appendix S3 of the Supporting Information) at the 95%, 99% and
+# 99.9% levels.  Companion of R/03_realistic_example.R, which computes the 95% level only (part C there on
+# the grid theta_M = 2, 3, 4, 6); that script is not changed.
 #
 # Fay-Feuer gamma interval for y = sum w_i x_i, v = sum w_i^2 x_i, x_i ~ Poisson(theta_i) independent:
 #   upper U = p-quantile of the gamma law with mean y + w_M and variance v + w_M^2, p = 1 - alpha / 2;
@@ -23,11 +23,18 @@
 #      qpois(1 - 1e-13)), Monte Carlo over the other strata; the error given the Monte Carlo strata is
 #      averaged and its SE is the between-draw SD / sqrt(B).  Method P: plain Monte Carlo over all strata.
 #   C  the 180 age-adjusted mortality configurations of R/03_realistic_example.R, part C (10 populations x
-#      3 sex categories x 3 standards x 2 rate patterns; same data and processing), alpha = 0.01, 0.001,
-#      each configuration scaled so that theta_M runs over a grid.  Screening by method P; every
-#      configuration whose screening estimate exceeds nominal by more than 2 SE at some theta_M, at either
-#      level, is recomputed with new independent draws and a larger B at every theta_M of the grid, and only
-#      the recomputed values are used to decide whether a configuration lies above nominal.
+#      3 sex categories x 3 standards x 2 rate patterns; same data and processing), alpha = 0.05, 0.01, 0.001,
+#      each configuration scaled so that theta_M runs over a grid: at alpha = 0.01 and 0.001 the 15 points
+#      TH_C; at alpha = 0.05 the union of TH_C and theta_M = 2 to 7 by 0.05 (108 points).  Screening by
+#      method P (one set of draws per point serves all levels).  The two families are decided separately:
+#      (a) alpha = 0.01, 0.001 on TH_C: every configuration whose screening estimate exceeds nominal by more
+#      than 2 SE at some theta_M of TH_C, at either level, is recomputed with new independent draws and a
+#      larger B at every theta_M of TH_C; (b) alpha = 0.05 on the 108 points: every configuration whose
+#      screening estimate exceeds nominal by more than 2 SE at some of the 108 points is recomputed in the
+#      same way at all 108 points.  Only the recomputed values decide whether a configuration lies above
+#      nominal (by more than 3 SE at some theta_M of the grid of the level).  The draws at the points of
+#      TH_C and the seeds of family (a) are those of the version with alpha = 0.01 and 0.001 only, so the
+#      results at these two levels are unchanged by the addition of alpha = 0.05.
 #   Throughout, "ratio" is the upper one-sided error divided by its nominal value alpha / 2, and the
 #   computations use the Poisson model of the original simulation.
 #
@@ -54,14 +61,17 @@ pmap <- function(X, FUN) {
 }
 
 ALPHAS_B <- c(0.05, 0.01, 0.001)
-ALPHAS_C <- c(0.01, 0.001)
+ALPHAS_C <- c(0.05, 0.01, 0.001)
 K_GRID <- c(1, 5, 10, 15, 20, 22, 24, 25, 26, 28, 30, 35, 40, 50, 60, 68, 70, 85, 100, 102, 150, 200, 300, 500, 1000)
 B_E <- 1e5                         # method E, part B
 K_CHECK_P <- c(25, 30, 50, 100, 1000); B_P <- 4e6    # method P checks in part B (i)
 TH_COMMON <- c(seq(2, 12, by = 0.25), 15, 20, 30, 50)
-TH_C <- c(3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 9, 10, 12, 15, 20, 30)
+TH_C <- c(3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 9, 10, 12, 15, 20, 30)     # part C, all levels
+TH_FINE <- setdiff(round(seq(2, 7, by = 0.05), 2), TH_C)               # part C, alpha = 0.05 only (93 points)
+TH_U <- sort(c(TH_C, TH_FINE))                                         # grid of part C at alpha = 0.05 (108 points)
 B_SCREEN <- 5e5; B_RECHECK <- 4e6
-SEED <- c(check = 30000, Bi_E = 31000, Bi_P = 32000, Bii = 33000, C_screen = 1000000, C_recheck = 2000000)
+SEED <- c(check = 30000, Bi_E = 31000, Bi_P = 32000, Bii = 33000, C_screen = 1000000, C_recheck = 2000000,
+          C_screen_fine = 3000000, C_recheck_fine = 4000000)
 
 ## ---------------------------------------------------------------- coverage functions
 # Miss indicators of the upper and lower limits for matrices y, v (w_M = 1).
@@ -166,17 +176,22 @@ for (iso in isos) for (sex in c("both", "male", "female")) for (sn in names(stds
 cat("== 0. Settings ==\n")
 cat(sprintf("worker processes: %d; RNG: Mersenne-Twister / Inversion / Rejection; seed of a task = base seed of its part + task index\n", CORES))
 cat("base seeds:", paste(names(SEED), format(SEED, scientific = FALSE, trim = TRUE), sep = " = ", collapse = ", "), "\n")
-cat("task index: k or theta_M position (B), 100 * configuration + theta_M position (C; configurations numbered in the loop order population, sex, standard, pattern)\n")
+cat("task index: k or theta_M position (B); in C, configurations are numbered in the loop order population, sex, standard, pattern:\n")
+cat("  theta_M in TH_C: base seed C_screen or C_recheck + 100 * configuration + position in TH_C (1-15; as before alpha = 0.05 was added);\n")
+cat("  other theta_M (alpha = 0.05 only): base seed C_screen_fine or C_recheck_fine + 1000 * configuration + position in TH_FINE (1-93)\n")
 cat(sprintf("B(i):  alpha = %s; k = %s; method E with B = %g draws per k (the same draws serve the three levels);\n",
             paste(ALPHAS_B, collapse = ", "), paste(K_GRID, collapse = " "), B_E))
 cat(sprintf("       method P checks at k = %s with B = %g each (new draws)\n", paste(K_CHECK_P, collapse = " "), B_P))
 cat(sprintf("B(ii): alpha = %s; theta_M = 2 to 12 by 0.25 and %s; method E with B = %g per theta_M\n",
             paste(ALPHAS_B, collapse = ", "), paste(tail(TH_COMMON, 4), collapse = ", "), B_E))
-cat(sprintf("C:     alpha = %s; theta_M = %s; screening by method P with B = %g per point (upper limit only);\n",
-            paste(ALPHAS_C, collapse = ", "), paste(TH_C, collapse = " "), B_SCREEN))
-cat(sprintf("       recheck of every configuration whose screening estimate exceeds alpha/2 by more than 2 SE at some theta_M\n"))
-cat(sprintf("       (at either level) by method P with B = %g per point and new draws, at all %d theta_M; a configuration counts\n", B_RECHECK, length(TH_C)))
-cat("       as above nominal at a level when its recheck estimate exceeds alpha/2 by more than 3 SE at some theta_M\n")
+cat(sprintf("C:     alpha = %s; TH_C = theta_M %s (all levels); TH_FINE = theta_M 2 to 7 by 0.05 not in TH_C (%d points, alpha = 0.05 only);\n",
+            paste(ALPHAS_C, collapse = ", "), paste(TH_C, collapse = " "), length(TH_FINE)))
+cat(sprintf("       screening by method P with B = %g per point (upper limit only; one set of draws serves all levels);\n", B_SCREEN))
+cat("       (a) alpha = 0.01, 0.001 on TH_C: recheck of every configuration whose screening estimate exceeds alpha/2 by more than 2 SE\n")
+cat(sprintf("       at some theta_M of TH_C (at either level) by method P with B = %g per point and new draws, at all %d theta_M of TH_C;\n", B_RECHECK, length(TH_C)))
+cat(sprintf("       (b) alpha = 0.05 on the union of TH_C and TH_FINE (%d points): the same with the screening and the recheck at all %d points;\n", length(TH_U), length(TH_U)))
+cat("       a configuration counts as above nominal at a level when its recheck estimate exceeds alpha/2 by more than 3 SE at some\n")
+cat("       theta_M of the grid of that level\n")
 cat("ratio = upper one-sided error / (alpha / 2); SE of the ratio = SE of the error / (alpha / 2)\n\n")
 
 ## ---------------------------------------------------------------- 1: agreement check
@@ -268,75 +283,98 @@ cat(elapsed(), "\n\n")
 
 ## ---------------------------------------------------------------- C: 180 age-adjusted configurations
 cat("== C. 180 age-adjusted mortality configurations (populations, rates and standards as in R/03_realistic_example.R, part C) ==\n")
-cat("reference, alpha = 0.05 (R/03_realistic_example.R, part C; not recomputed here): no configuration with estimated upper one-sided\n")
-cat("  coverage below 0.975 at theta_M = 2, 3, 4, 6 (method P, B = 1e5); the six lowest, rechecked, had 0.9759 to 0.9769\n")
+cat("alpha = 0.05 in R/03_realistic_example.R, part C (theta_M = 2, 3, 4, 6, method P, B = 1e5) is superseded here by the grid of 108 points\n")
 cat("scale = factor relative to one year of the tabulated population at the stated theta_M (constant-rate pattern: at a rate of 1e-3)\n")
-nT <- length(TH_C); nA <- length(ALPHAS_C)
+nU <- length(TH_U); nA <- length(ALPHAS_C)
+in_C <- TH_U %in% TH_C
+grid_ok <- vapply(ALPHAS_C, function(a) if (a == 0.05) rep(TRUE, nU) else in_C, logical(nU))   # nU x nA: point in the grid of the level
+task_seed <- function(base, cj, u) if (in_C[u]) SEED[[base]] + 100 * cj + match(TH_U[u], TH_C) else
+  SEED[[paste0(base, "_fine")]] + 1000 * cj + match(TH_U[u], TH_FINE)
 scr <- pmap(seq_along(cfgs), function(j) {
   x <- cfgs[[j]]
-  t(vapply(seq_len(nT), function(t) unlist(cov_mc(x$w, x$unit * TH_C[t], B_SCREEN, ALPHAS_C, SEED[["C_screen"]] + 100 * j + t, lower = FALSE)),
-           numeric(2 * nA)))           # columns: up (levels), up_se (levels)
+  m <- t(vapply(seq_len(nU), function(u) unlist(cov_mc(x$w, x$unit * TH_U[u], B_SCREEN, ALPHAS_C, task_seed("C_screen", j, u), lower = FALSE)),
+                numeric(2 * nA)))      # columns: up (levels), up_se (levels)
+  m[cbind(!grid_ok, !grid_ok)] <- NA   # points outside the grid of a level are not used
+  m
 })
-flag <- vapply(scr, function(m) vapply(seq_len(nA), function(i) any(m[, i] - ALPHAS_C[i] / 2 > 2 * m[, nA + i]), TRUE), logical(nA))
-rck_idx <- which(apply(flag, 2, any))
-cat(sprintf("screening: flagged (estimate above alpha/2 by more than 2 SE at some theta_M) at alpha = 0.01: %d, at alpha = 0.001: %d; rechecked (union): %d\n",
-            sum(flag[1, ]), sum(flag[2, ]), length(rck_idx)))
-jobs <- expand.grid(t = seq_len(nT), c = rck_idx)
+flag <- vapply(scr, function(m) vapply(seq_len(nA), function(i) any(m[, i] - ALPHAS_C[i] / 2 > 2 * m[, nA + i], na.rm = TRUE), TRUE), logical(nA))
+fam_a <- which(apply(flag[ALPHAS_C != 0.05, , drop = FALSE], 2, any)); fam_b <- which(flag[ALPHAS_C == 0.05, ])
+cat(sprintf("screening: flagged (estimate above alpha/2 by more than 2 SE at some theta_M of the grid of the level) at %s; rechecked: (a) %d on TH_C, (b) %d on the %d points\n",
+            paste(sprintf("alpha = %g: %d", ALPHAS_C, rowSums(flag)), collapse = ", "), length(fam_a), length(fam_b), nU))
+jobs <- unique(rbind(expand.grid(u = which(in_C), c = fam_a), expand.grid(u = seq_len(nU), c = fam_b)))
+jobs <- jobs[order(jobs$c, jobs$u), ]
 rck_list <- pmap(seq_len(nrow(jobs)), function(q) {
   x <- cfgs[[jobs$c[q]]]
-  cov_mc(x$w, x$unit * TH_C[jobs$t[q]], B_RECHECK, ALPHAS_C, SEED[["C_recheck"]] + 100 * jobs$c[q] + jobs$t[q])
+  cov_mc(x$w, x$unit * TH_U[jobs$u[q]], B_RECHECK, ALPHAS_C, task_seed("C_recheck", jobs$c[q], jobs$u[q]))
 })
-rck <- list()                          # per configuration: matrices nT x nA
-for (cj in rck_idx) {
-  qs <- which(jobs$c == cj)
-  g <- function(f) t(vapply(qs, function(q) rck_list[[q]][[f]], numeric(nA)))
+rck <- list()                          # per configuration: matrices nU x nA, NA where not rechecked for that level
+for (cj in sort(unique(jobs$c))) {
+  qs <- which(jobs$c == cj); us <- jobs$u[qs]
+  use <- matrix(FALSE, nU, nA); if (cj %in% fam_a) use[, ALPHAS_C != 0.05] <- grid_ok[, ALPHAS_C != 0.05]
+  if (cj %in% fam_b) use[, ALPHAS_C == 0.05] <- TRUE
+  g <- function(f) { out <- matrix(NA_real_, nU, nA); out[us, ] <- t(vapply(qs, function(q) rck_list[[q]][[f]], numeric(nA))); out[!use] <- NA; out }
   rck[[as.character(cj)]] <- list(up = g("up"), up_se = g("up_se"), lo = g("lo"), two = g("two"), two_se = g("two_se"))
 }
 cat(elapsed(), "\n")
 conf <- matrix(FALSE, nA, length(cfgs))
-for (cj in rck_idx) { z <- rck[[as.character(cj)]]
-  conf[, cj] <- vapply(seq_len(nA), function(i) any(z$up[, i] - ALPHAS_C[i] / 2 > 3 * z$up_se[, i]), TRUE) }
+for (cj in sort(unique(jobs$c))) { z <- rck[[as.character(cj)]]
+  conf[, cj] <- vapply(seq_len(nA), function(i) any(z$up[, i] - ALPHAS_C[i] / 2 > 3 * z$up_se[, i], na.rm = TRUE), TRUE) }
 lab <- function(x) sprintf("%s %s %s %s (M = %s)", x$iso, x$sex, x$std, x$pattern, ages17[x$M])
 scale_at <- function(x, tm) tm / (x$n[x$M] * x$lam[x$M])
 for (i in seq_len(nA)) {
-  a <- ALPHAS_C[i]
-  cat(sprintf("-- C, alpha = %g: configurations whose recheck exceeds alpha/2 by more than 3 SE at some theta_M: %d of %d --\n",
-              a, sum(conf[i, ]), length(cfgs)))
+  a <- ALPHAS_C[i]; gi <- which(grid_ok[, i])
+  cat(sprintf("-- C, alpha = %g (%d theta_M): configurations whose recheck exceeds alpha/2 by more than 3 SE at some theta_M: %d of %d --\n",
+              a, length(gi), sum(conf[i, ]), length(cfgs)))
   for (cj in which(conf[i, ])) {
-    x <- cfgs[[cj]]; z <- rck[[as.character(cj)]]; ratio <- z$up[, i] / (a / 2); se <- z$up_se[, i] / (a / 2); km <- which.max(ratio)
-    cat(sprintf("  %s: second largest r %.3f, kappa_c %.2f, kappa_V %.4f, population of stratum M %d; largest ratio %.3f (SE %.3f) at theta_M = %g, scale %.4g\n",
-                lab(x), x$r2, x$kc, x$kV, round(x$n[x$M]), ratio[km], se[km], TH_C[km], scale_at(x, TH_C[km])))
-    cat("    theta_M:", sprintf("%7g", TH_C), "\n")
-    cat("    ratio  :", sprintf("%7.3f", ratio), "\n")
-    cat("    SE     :", sprintf("%7.3f", se), "\n")
-    cat("    scale  :", sprintf("%7.3g", scale_at(x, TH_C)), "\n")
-    cat("    two-sd :", sprintf("%7.4f", z$two[, i]), "\n")
+    x <- cfgs[[cj]]; z <- rck[[as.character(cj)]]; ratio <- z$up[gi, i] / (a / 2); se <- z$up_se[gi, i] / (a / 2); km <- which.max(ratio)
+    ex <- ratio - 1 > 3 * se
+    cat(sprintf("  %s: second largest r %.3f, kappa_c %.2f, kappa_V %.4f, population of stratum M %d; largest ratio %.3f (SE %.3f) at theta_M = %g, scale %.4g; above by > 3 SE at %d of %d theta_M\n",
+                lab(x), x$r2, x$kc, x$kV, round(x$n[x$M]), ratio[km], se[km], TH_U[gi][km], scale_at(x, TH_U[gi][km]), sum(ex), length(gi)))
+    if (length(gi) <= 20) {
+      cat("    theta_M:", sprintf("%7g", TH_U[gi]), "\n")
+      cat("    ratio  :", sprintf("%7.3f", ratio), "\n")
+      cat("    SE     :", sprintf("%7.3f", se), "\n")
+      cat("    scale  :", sprintf("%7.3g", scale_at(x, TH_U[gi])), "\n")
+      cat("    two-sd :", sprintf("%7.4f", z$two[gi, i]), "\n")
+    } else {                            # alpha = 0.05: the points above nominal by more than 3 SE and the maximum
+      sh <- sort(unique(c(which(ex), km)))
+      cat("    theta_M:", sprintf("%7g", TH_U[gi][sh]), "\n")
+      cat("    ratio  :", sprintf("%7.3f", ratio[sh]), "\n")
+      cat("    SE     :", sprintf("%7.3f", se[sh]), "\n")
+      cat("    two-sd :", sprintf("%7.4f", z$two[gi, i][sh]), "\n")
+    }
   }
   oth <- which(!conf[i, ])
-  sr <- vapply(oth, function(cj) max(scr[[cj]][, i]) / (a / 2), 0)
-  o <- oth[which.max(sr)]; m <- scr[[o]]; km <- which.max(m[, i])
+  sr <- vapply(oth, function(cj) max(scr[[cj]][gi, i]) / (a / 2), 0)
+  o <- oth[which.max(sr)]; m <- scr[[o]][gi, , drop = FALSE]; km <- which.max(m[, i])
   cat(sprintf("  largest screening ratio among the other %d: %.3f (SE %.3f) at theta_M = %g, %s", length(oth), m[km, i] / (a / 2),
-              m[km, nA + i] / (a / 2), TH_C[km], lab(cfgs[[o]])))
-  if (o %in% rck_idx) { z <- rck[[as.character(o)]]
+              m[km, nA + i] / (a / 2), TH_U[gi][km], lab(cfgs[[o]])))
+  if (!is.null(rck[[as.character(o)]]) && !all(is.na(rck[[as.character(o)]]$up[gi, i]))) { z <- rck[[as.character(o)]]; zu <- z$up[gi, i]; zs <- z$up_se[gi, i]
     cat(sprintf("; its recheck at that theta_M %.3f (SE %.3f), largest recheck ratio %.3f (SE %.3f) at theta_M = %g",
-                z$up[km, i] / (a / 2), z$up_se[km, i] / (a / 2), max(z$up[, i]) / (a / 2), z$up_se[which.max(z$up[, i]), i] / (a / 2),
-                TH_C[which.max(z$up[, i])])) }
+                zu[km] / (a / 2), zs[km] / (a / 2), max(zu) / (a / 2), zs[which.max(zu)] / (a / 2), TH_U[gi][which.max(zu)])) }
   cat("\n")
+  if (any(!is.na(unlist(lapply(rck, function(z) z$up[gi, i]))))) {
+    rr <- vapply(rck, function(z) if (all(is.na(z$up[gi, i]))) NA_real_ else max(z$up[gi, i]) / (a / 2), 0)
+    ob <- names(rr)[which.max(rr)]; z <- rck[[ob]]; ku <- which.max(z$up[gi, i])
+    cat(sprintf("  largest recheck ratio over all rechecked configurations: %.3f (SE %.3f) at theta_M = %g, %s\n", rr[[ob]],
+                z$up_se[gi, i][ku] / (a / 2), TH_U[gi][ku], lab(cfgs[[as.integer(ob)]])))
+  }
   kv <- vapply(cfgs, `[[`, 0, "kV")
   q <- function(v) if (length(v)) sprintf("%.4f / %.4f / %.4f", min(v), median(v), max(v)) else "none"
   cat(sprintf("  kappa_V (min / median / max): above nominal %s; others %s\n", q(kv[conf[i, ]]), q(kv[!conf[i, ]])))
 }
-cat("-- C, full table sorted by kappa_V: screening maximum of the ratio over theta_M (theta_M at the maximum, SE); recheck maximum if rechecked;\n")
-cat("   'yes' = recheck above alpha/2 by more than 3 SE at some theta_M --\n")
+cat("-- C, full table sorted by kappa_V: screening maximum of the ratio over the grid of the level (theta_M at the maximum, SE); recheck maximum\n")
+cat("   if rechecked at that level; 'yes' = recheck above alpha/2 by more than 3 SE at some theta_M --\n")
 ft <- do.call(rbind, lapply(seq_along(cfgs), function(cj) {
   x <- cfgs[[cj]]; m <- scr[[cj]]
   row <- data.frame(pop = x$iso, sex = x$sex, std = x$std, pattern = x$pattern, M = ages17[x$M], r_2nd = round(x$r2, 3),
                     kappa_c = round(x$kc, 2), kappa_V = round(x$kV, 4))
   for (i in seq_len(nA)) {
     a <- ALPHAS_C[i]; km <- which.max(m[, i])
-    row[[sprintf("scr_%g", a)]] <- sprintf("%.2f(%g,%.2f)", m[km, i] / (a / 2), TH_C[km], m[km, nA + i] / (a / 2))
-    row[[sprintf("rck_%g", a)]] <- if (cj %in% rck_idx) { z <- rck[[as.character(cj)]]; kr <- which.max(z$up[, i])
-      sprintf("%.2f(%g,%.2f)", z$up[kr, i] / (a / 2), TH_C[kr], z$up_se[kr, i] / (a / 2)) } else "-"
+    row[[sprintf("scr_%g", a)]] <- sprintf("%.2f(%g,%.2f)", m[km, i] / (a / 2), TH_U[km], m[km, nA + i] / (a / 2))
+    z <- rck[[as.character(cj)]]
+    row[[sprintf("rck_%g", a)]] <- if (!is.null(z) && !all(is.na(z$up[, i]))) { kr <- which.max(z$up[, i])
+      sprintf("%.2f(%g,%.2f)", z$up[kr, i] / (a / 2), TH_U[kr], z$up_se[kr, i] / (a / 2)) } else "-"
     row[[sprintf("above_%g", a)]] <- if (conf[i, cj]) "yes" else ""
   }
   row
